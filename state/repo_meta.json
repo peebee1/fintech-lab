@@ -51,6 +51,11 @@
       "repo": "dispute-clocks",
       "description": "A chargeback runs on three clocks, not one. A simulator that scores dispute policies against an analyst budget: 21.3% of the recoverable value with a status tracker, 94.0% with the clocks, an evidence gate and a value per minute queue.",
       "topics": ["chargebacks", "fintech", "payments", "python", "risk", "simulation", "disputes"]
+    },
+    {
+      "repo": "correspondent-fees",
+      "description": "The charge code is a cost allocation, not a cost. A replay of 2,000 cross-border supplier invoices that prices OUR, SHA and BEN on the payer's ledger and on what the supplier actually receives.",
+      "topics": ["correspondent-banking", "cross-border", "fintech", "payments", "python", "remittance", "swift"]
     }
   ]
 }

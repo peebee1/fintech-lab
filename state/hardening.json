@@ -192,6 +192,18 @@
       "status": "shipped",
       "shipped": "2026-11-24",
       "resolution": "Defect confirmed by measurement, not by reading. tools/repro.py copies an artifact into a scratch tree, deletes the committed outputs, runs the documented command there, and compares. Without the deletion step a committed file survives the copy and a stale file passes, which the tool's own test caught. Three comparison classes: byte must match exactly, structure must keep the JSON key tree and leaf types while wall clock values are printed as drift, volatile must be produced but is declared ungated because it renders a timing column. gate.py G3 now calls it and fails when an artifact has no entry in tools/repro_manifest.json, so a new artifact cannot ship without saying how its numbers are re-derived. Result: 18 of 18 artifacts reproduce, 41 committed files match byte for byte, 2 match by structure with 7 timing values drifting, 1 is declared volatile. The first run found two real defects: recon's results/bench.md came from a second subcommand (recon.cli bench) that the manifest had not listed, and mandate-sim's results/demo.txt was a captured console log that no committed command writes. demo.txt is deleted; recon's bench.md is now produced by recon.cli bench and declared volatile because it prints milliseconds. Proven to bind: setting one seed in a committed summary.json from 20261123 to 20261124 makes gate.py exit 1 with 'results do not reproduce: results/summary.json: committed file does not reproduce from code', and removing a key from the idempotency overhead file fails the structural check. 745 tests, 0 failures (731 before, 14 new in tests/test_repro.py)."
+    },
+    {
+      "id": "h-repo-meta-unlisted",
+      "repo": "fintech-lab",
+      "title": "A new public repo passes the surface check until someone declares it",
+      "defect": "repo_meta.py --live walked only the repos declared in state/repo_meta.json, so a repo created today (correspondent-fees) reported live ok with no description and no topics until it was added by hand. The guard catches a rename or a delete because a declared repo goes missing from GitHub, but it cannot catch an addition, which is the other half of the same drift.",
+      "fintech_angle": "Discovery by a stranger is the point of the public surface. A promoted repo with an empty description is invisible in the same way an undeclared topic is.",
+      "impact": 3,
+      "confidence": 5,
+      "effort": 1,
+      "status": "queued",
+      "added": "2026-11-29"
     }
   ]
 }
