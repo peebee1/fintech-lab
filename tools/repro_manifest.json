@@ -199,5 +199,13 @@
         "byte": ["results/summary.json", "results/summary.md"]
       }
     ]
+  },
+  "artifacts/2026-11-30-duplicate-invoices/": {
+    "steps": [
+      {
+        "argv": ["python", "-m", "duppay.cli", "bench"],
+        "byte": ["results/summary.json", "results/summary.md"]
+      }
+    ]
   }
 }

@@ -2,7 +2,7 @@
   "version": 1,
   "repo": "peebee1/fintech-lab",
   "started": "2026-10-23",
-  "sequence": 25,
+  "sequence": 26,
   "shipped": [
     {
       "date": "2026-10-23",
@@ -574,6 +574,22 @@
         "failed": 0
       },
       "url": "https://github.com/peebee1/fintech-lab/tree/main/artifacts/2026-11-28-deposit-sweep",
+      "promoted": false
+    },
+    {
+      "date": "2026-11-30",
+      "id": "duplicate-invoices",
+      "lane": "build",
+      "title": "Duplicate invoice detection priced against the recurring bill it resembles",
+      "thesis": "On 32,340 synthetic invoices worth USD 127,199,010.22 over 180 days, 477 duplicate pairs carry USD 1,798,470.55, 1.41 percent of value, and 22.06 percent of it arrives more than 30 days after the first record. The same supplier and invoice number rule is 100 percent precise and catches 44.77 percent. Same supplier and amount inside 30 days catches 64.46 percent, and 51.82 percent of its queue is standing bills, 298 recurring invoices worth USD 336,966.04. Same bank and amount catches 77.93 percent at 56.01 percent precision. A composite that discounts a pair only when the earlier record is itself one month after a matching bill, so a re-sent invoice a month later is not mistaken for rent, catches 93.77 percent at 77.44 percent precision, and 85.46 percent at three reviews a day with 92.61 percent precision, USD 27.04 of duplicate value per review minute against USD 25.37 for the number rule. Ordering that queue by score times amount is worth USD 235,353.48 over arrival order at the same 379 reviews. Cross-supplier duplicates, a fraudster record on a real vendor bank account, are 18.75 percent of the value and the number rule sees none of them. 22 tests, gate green at 1,341 python lines, both results files re-derived by tools/repro.py.",
+      "path": "artifacts/2026-11-30-duplicate-invoices/",
+      "theme": "payables",
+      "score": 4.6,
+      "tests": {
+        "passed": 22,
+        "failed": 0
+      },
+      "url": "https://github.com/peebee1/fintech-lab/tree/main/artifacts/2026-11-30-duplicate-invoices",
       "promoted": false
     }
   ],

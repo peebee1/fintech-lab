@@ -504,6 +504,27 @@
       "added": "2026-11-28",
       "shipped": "2026-11-28",
       "artifact": "artifacts/2026-11-28-deposit-sweep/"
+    },
+    {
+      "id": "duplicate-invoices",
+      "title": "Duplicate invoice detection priced against the recurring bill it resembles",
+      "thesis": "The rule that catches the second payment is the rule that flags the rent, so the control has to tell a standing bill from a duplicate before it can be affordable.",
+      "theme": "payables",
+      "type": "artifact",
+      "status": "shipped",
+      "scores": {
+        "s1": 5,
+        "s2": 5,
+        "s3": 4,
+        "s4": 4,
+        "s5": 5,
+        "s6": 5,
+        "s7": 4
+      },
+      "notes": "Queue was empty: every backlog item was shipped or parked and every hardening item was shipped, so this was scored and built in the same run. Shipped 2026-11-30, scored 4.60, promotion candidate. 32,340 synthetic invoices, USD 127,199,010.22 over 180 days, 960 supplier records, 477 duplicate pairs worth USD 1,798,470.55, 1.41 percent of value, 2.65 a day, 114 pairs (USD 396,769.04, 22.06 percent) arriving more than 30 days after the first record. Classes: exact resend 219 pairs USD 805,188.68, rekeyed number 163 pairs USD 655,986.47, cross supplier 95 pairs USD 337,295.40. Unlimited review: number rule 44.77 percent at 100 percent precision, amount rule 64.46 percent at 50.43 percent with 298 of its 575 flags recurring bills, bank and amount 77.93 percent at 56.01 percent, bank multi payee 7,168 flags at 2.13 percent. Composite at 45 basis points: 572 flags, 77.44 percent precision, 93.77 percent recall. At three reviews a day: 379 reviewed, 92.61 percent precision, 85.46 percent recall, USD 27.04 per review minute. Thresholds 30 to 40 all catch 99.97 percent at about 53 percent precision with 890 flags, so the plateau is real. Capacity sweep 1 to 40 reviews a day proves the budget binds at 3 and stops binding at 40. Order at 379 reviews: score times amount USD 1,537,110.75, score alone USD 1,340,327.05, arrival USD 1,301,757.27. Stress 75 and 300 bps: composite 92.94 and 94.53 percent recall at 66.06 and 87.64 percent precision. The monthly discount needs a third month, so a rekeyed duplicate hidden in a series month is lost, which is most of the 6.23 percent the composite misses, pinned in a test rather than hidden. 22 tests, gate green at 1,341 python lines, both results files re-derived by tools/repro.py.",
+      "added": "2026-11-30",
+      "shipped": "2026-11-30",
+      "artifact": "artifacts/2026-11-30-duplicate-invoices/"
     }
   ]
 }

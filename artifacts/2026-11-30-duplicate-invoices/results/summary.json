@@ -1,0 +1,697 @@
+{
+  "book": {
+    "duplicate_cents": 179847055,
+    "duplicate_pairs": 477,
+    "duplicate_share_bps": 141,
+    "duplicates_per_day_x100": 265,
+    "invoices": 32340,
+    "invoices_per_day_x100": 17966,
+    "late_duplicate_cents": 39676904,
+    "late_duplicate_share_bps": 2206,
+    "late_duplicates": 114,
+    "max_cents": 4000000,
+    "mean_cents": 393317,
+    "median_cents": 272238,
+    "recurring_exact_pairs_30d": 298,
+    "recurring_invoices": 967,
+    "shared_banks": 111,
+    "suppliers": 960,
+    "total_cents": 12719901022
+  },
+  "budget_queue": [
+    {
+      "binding_days": 9,
+      "caught_cents": 78403145,
+      "cents_per_review_minute": 253731,
+      "class_caught_cents": {
+        "cross_supplier": 0,
+        "exact_resend": 78403145,
+        "rekeyed_number": 0
+      },
+      "class_pairs_caught": {
+        "cross_supplier": 0,
+        "exact_resend": 206,
+        "rekeyed_number": 0
+      },
+      "false_positive_cents": 0,
+      "false_positives": 0,
+      "flagged": 219,
+      "hits": 206,
+      "policy": "number_only",
+      "precision_bps": 10000,
+      "recall_bps": 4359,
+      "review_seconds": 18540,
+      "reviewed": 206,
+      "turned_away": 13
+    },
+    {
+      "binding_days": 49,
+      "caught_cents": 109889806,
+      "cents_per_review_minute": 250033,
+      "class_caught_cents": {
+        "cross_supplier": 0,
+        "exact_resend": 59903173,
+        "rekeyed_number": 49986633
+      },
+      "class_pairs_caught": {
+        "cross_supplier": 0,
+        "exact_resend": 137,
+        "rekeyed_number": 105
+      },
+      "false_positive_cents": 10141527,
+      "false_positives": 51,
+      "flagged": 575,
+      "hits": 242,
+      "policy": "amount_30d",
+      "precision_bps": 8259,
+      "recall_bps": 6110,
+      "review_seconds": 26370,
+      "reviewed": 293,
+      "turned_away": 282
+    },
+    {
+      "binding_days": 57,
+      "caught_cents": 131240384,
+      "cents_per_review_minute": 257334,
+      "class_caught_cents": {
+        "cross_supplier": 23510330,
+        "exact_resend": 58745420,
+        "rekeyed_number": 48984634
+      },
+      "class_pairs_caught": {
+        "cross_supplier": 67,
+        "exact_resend": 132,
+        "rekeyed_number": 99
+      },
+      "false_positive_cents": 8542305,
+      "false_positives": 42,
+      "flagged": 648,
+      "hits": 298,
+      "policy": "bank_amount_30d",
+      "precision_bps": 8764,
+      "recall_bps": 7297,
+      "review_seconds": 30600,
+      "reviewed": 340,
+      "turned_away": 308
+    },
+    {
+      "binding_days": 180,
+      "caught_cents": 14830679,
+      "cents_per_review_minute": 18309,
+      "class_caught_cents": {
+        "cross_supplier": 3799164,
+        "exact_resend": 3798609,
+        "rekeyed_number": 7232906
+      },
+      "class_pairs_caught": {
+        "cross_supplier": 3,
+        "exact_resend": 3,
+        "rekeyed_number": 2
+      },
+      "false_positive_cents": 740141821,
+      "false_positives": 532,
+      "flagged": 7168,
+      "hits": 8,
+      "policy": "bank_multi_payee",
+      "precision_bps": 148,
+      "recall_bps": 824,
+      "review_seconds": 48600,
+      "reviewed": 540,
+      "turned_away": 6628
+    },
+    {
+      "binding_days": 65,
+      "caught_cents": 153711075,
+      "cents_per_review_minute": 270380,
+      "class_caught_cents": {
+        "cross_supplier": 29415257,
+        "exact_resend": 74916854,
+        "rekeyed_number": 49378964
+      },
+      "class_pairs_caught": {
+        "cross_supplier": 72,
+        "exact_resend": 180,
+        "rekeyed_number": 99
+      },
+      "false_positive_cents": 4228448,
+      "false_positives": 28,
+      "flagged": 572,
+      "hits": 351,
+      "policy": "composite@45.00",
+      "precision_bps": 9261,
+      "recall_bps": 8546,
+      "review_seconds": 34110,
+      "reviewed": 379,
+      "turned_away": 193
+    }
+  ],
+  "capacity_sweep": [
+    {
+      "amount_30d": {
+        "binding_days": 94,
+        "caught_cents": 80025678,
+        "precision_bps": 9477,
+        "recall_bps": 4449,
+        "reviewed": 134,
+        "turned_away": 441
+      },
+      "composite": {
+        "binding_days": 127,
+        "caught_cents": 99036740,
+        "precision_bps": 9873,
+        "recall_bps": 5506,
+        "reviewed": 158,
+        "turned_away": 414
+      },
+      "per_day": 1
+    },
+    {
+      "amount_30d": {
+        "binding_days": 65,
+        "caught_cents": 102220344,
+        "precision_bps": 9035,
+        "recall_bps": 5683,
+        "reviewed": 228,
+        "turned_away": 347
+      },
+      "composite": {
+        "binding_days": 94,
+        "caught_cents": 135357429,
+        "precision_bps": 9578,
+        "recall_bps": 7526,
+        "reviewed": 285,
+        "turned_away": 287
+      },
+      "per_day": 2
+    },
+    {
+      "amount_30d": {
+        "binding_days": 49,
+        "caught_cents": 109889806,
+        "precision_bps": 8259,
+        "recall_bps": 6110,
+        "reviewed": 293,
+        "turned_away": 282
+      },
+      "composite": {
+        "binding_days": 65,
+        "caught_cents": 153711075,
+        "precision_bps": 9261,
+        "recall_bps": 8546,
+        "reviewed": 379,
+        "turned_away": 193
+      },
+      "per_day": 3
+    },
+    {
+      "amount_30d": {
+        "binding_days": 30,
+        "caught_cents": 114281237,
+        "precision_bps": 7184,
+        "recall_bps": 6354,
+        "reviewed": 380,
+        "turned_away": 195
+      },
+      "composite": {
+        "binding_days": 23,
+        "caught_cents": 165192864,
+        "precision_bps": 8726,
+        "recall_bps": 9185,
+        "reviewed": 479,
+        "turned_away": 93
+      },
+      "per_day": 5
+    },
+    {
+      "amount_30d": {
+        "binding_days": 15,
+        "caught_cents": 115618431,
+        "precision_bps": 5685,
+        "recall_bps": 6428,
+        "reviewed": 503,
+        "turned_away": 72
+      },
+      "composite": {
+        "binding_days": 5,
+        "caught_cents": 168073074,
+        "precision_bps": 7963,
+        "recall_bps": 9345,
+        "reviewed": 550,
+        "turned_away": 22
+      },
+      "per_day": 10
+    },
+    {
+      "amount_30d": {
+        "binding_days": 0,
+        "caught_cents": 115929541,
+        "precision_bps": 5043,
+        "recall_bps": 6446,
+        "reviewed": 575,
+        "turned_away": 0
+      },
+      "composite": {
+        "binding_days": 0,
+        "caught_cents": 168651961,
+        "precision_bps": 7744,
+        "recall_bps": 9377,
+        "reviewed": 572,
+        "turned_away": 0
+      },
+      "per_day": 40
+    }
+  ],
+  "checks": [
+    {
+      "detail": "duplicate value by class sums to the injected total",
+      "name": "class_partition_sums",
+      "ok": true
+    },
+    {
+      "detail": "a new invoice number cannot match the number key",
+      "name": "number_rule_is_blind_to_rekeyed",
+      "ok": true
+    },
+    {
+      "detail": "a different supplier record cannot match the supplier key",
+      "name": "number_rule_is_blind_to_fraudster_supplier",
+      "ok": true
+    },
+    {
+      "detail": "the amount rule queues more than 3 candidates on some days",
+      "name": "review_budget_binds",
+      "ok": true
+    },
+    {
+      "detail": "the composite catches less at 3 reviews a day than with unlimited time",
+      "name": "budget_costs_recall",
+      "ok": true
+    }
+  ],
+  "classes": [
+    {
+      "cents": 80518868,
+      "class": "exact_resend",
+      "pairs": 219,
+      "share_bps": 4477
+    },
+    {
+      "cents": 65598647,
+      "class": "rekeyed_number",
+      "pairs": 163,
+      "share_bps": 3647
+    },
+    {
+      "cents": 33729540,
+      "class": "cross_supplier",
+      "pairs": 95,
+      "share_bps": 1875
+    }
+  ],
+  "duplicate_rate_bps": 150,
+  "full_queue": [
+    {
+      "binding_days": 0,
+      "caught_cents": 80518868,
+      "cents_per_review_minute": 245110,
+      "class_caught_cents": {
+        "cross_supplier": 0,
+        "exact_resend": 80518868,
+        "rekeyed_number": 0
+      },
+      "class_pairs_caught": {
+        "cross_supplier": 0,
+        "exact_resend": 219,
+        "rekeyed_number": 0
+      },
+      "false_positive_cents": 0,
+      "false_positives": 0,
+      "flagged": 219,
+      "hits": 219,
+      "policy": "number_only",
+      "precision_bps": 10000,
+      "recall_bps": 4477,
+      "review_seconds": 19710,
+      "reviewed": 219,
+      "turned_away": 0
+    },
+    {
+      "binding_days": 0,
+      "caught_cents": 115929541,
+      "cents_per_review_minute": 134411,
+      "class_caught_cents": {
+        "cross_supplier": 0,
+        "exact_resend": 63002013,
+        "rekeyed_number": 52927528
+      },
+      "class_pairs_caught": {
+        "cross_supplier": 0,
+        "exact_resend": 163,
+        "rekeyed_number": 127
+      },
+      "false_positive_cents": 32507281,
+      "false_positives": 285,
+      "flagged": 575,
+      "hits": 290,
+      "policy": "amount_30d",
+      "precision_bps": 5043,
+      "recall_bps": 6446,
+      "review_seconds": 51750,
+      "reviewed": 575,
+      "turned_away": 0
+    },
+    {
+      "binding_days": 0,
+      "caught_cents": 140170151,
+      "cents_per_review_minute": 144207,
+      "class_caught_cents": {
+        "cross_supplier": 24240610,
+        "exact_resend": 63002013,
+        "rekeyed_number": 52927528
+      },
+      "class_pairs_caught": {
+        "cross_supplier": 73,
+        "exact_resend": 163,
+        "rekeyed_number": 127
+      },
+      "false_positive_cents": 32507281,
+      "false_positives": 285,
+      "flagged": 648,
+      "hits": 363,
+      "policy": "bank_amount_30d",
+      "precision_bps": 5601,
+      "recall_bps": 7793,
+      "review_seconds": 58320,
+      "reviewed": 648,
+      "turned_away": 0
+    },
+    {
+      "binding_days": 0,
+      "caught_cents": 60915106,
+      "cents_per_review_minute": 5665,
+      "class_caught_cents": {
+        "cross_supplier": 33729540,
+        "exact_resend": 13547529,
+        "rekeyed_number": 13638037
+      },
+      "class_pairs_caught": {
+        "cross_supplier": 95,
+        "exact_resend": 38,
+        "rekeyed_number": 20
+      },
+      "false_positive_cents": 2763093097,
+      "false_positives": 7015,
+      "flagged": 7168,
+      "hits": 153,
+      "policy": "bank_multi_payee",
+      "precision_bps": 213,
+      "recall_bps": 3387,
+      "review_seconds": 645120,
+      "reviewed": 7168,
+      "turned_away": 0
+    },
+    {
+      "binding_days": 0,
+      "caught_cents": 168651961,
+      "cents_per_review_minute": 196564,
+      "class_caught_cents": {
+        "cross_supplier": 33729540,
+        "exact_resend": 80518868,
+        "rekeyed_number": 54403553
+      },
+      "class_pairs_caught": {
+        "cross_supplier": 95,
+        "exact_resend": 219,
+        "rekeyed_number": 129
+      },
+      "false_positive_cents": 14760779,
+      "false_positives": 129,
+      "flagged": 572,
+      "hits": 443,
+      "policy": "composite@45.00",
+      "precision_bps": 7744,
+      "recall_bps": 9377,
+      "review_seconds": 51480,
+      "reviewed": 572,
+      "turned_away": 0
+    }
+  ],
+  "headline_threshold_bps": 4500,
+  "horizon_days": 180,
+  "order_test": {
+    "amount_30d": {
+      "arrival_order_cents": 91394748,
+      "chosen_order_cents": 109889806,
+      "delta_vs_arrival_cents": 18495058,
+      "delta_vs_score_cents": 0,
+      "reviews": 293,
+      "score_order_cents": 109889806
+    },
+    "composite": {
+      "arrival_order_cents": 130175727,
+      "chosen_order_cents": 153711075,
+      "delta_vs_arrival_cents": 23535348,
+      "delta_vs_score_cents": 19678370,
+      "reviews": 379,
+      "score_order_cents": 134032705
+    }
+  },
+  "recurring_floor": {
+    "duplicates_in_queue": 290,
+    "queue_size": 575,
+    "recurring_cents_in_queue": 33696604,
+    "recurring_in_queue": 298,
+    "recurring_share_bps": 5182
+  },
+  "review_per_day": 3,
+  "seconds_per_review": 90,
+  "seed": 20261130,
+  "stress": [
+    {
+      "book": {
+        "duplicate_cents": 94404682,
+        "duplicate_pairs": 241,
+        "duplicate_share_bps": 73,
+        "duplicates_per_day_x100": 133,
+        "invoices": 32506,
+        "invoices_per_day_x100": 18058,
+        "late_duplicate_cents": 17877210,
+        "late_duplicate_share_bps": 1893,
+        "late_duplicates": 49,
+        "max_cents": 4000000,
+        "mean_cents": 393266,
+        "median_cents": 270428,
+        "recurring_exact_pairs_30d": 321,
+        "recurring_invoices": 1107,
+        "shared_banks": 112,
+        "suppliers": 960,
+        "total_cents": 12783517624
+      },
+      "duplicate_rate_bps": 75,
+      "policies": [
+        {
+          "caught_cents": 40944357,
+          "flagged": 110,
+          "policy": "number_only",
+          "precision_bps": 10000,
+          "recall_bps": 4337
+        },
+        {
+          "caught_cents": 59360409,
+          "flagged": 465,
+          "policy": "amount_30d",
+          "precision_bps": 3268,
+          "recall_bps": 6287
+        },
+        {
+          "caught_cents": 76527472,
+          "flagged": 505,
+          "policy": "bank_amount_30d",
+          "precision_bps": 3801,
+          "recall_bps": 8106
+        },
+        {
+          "caught_cents": 87740629,
+          "flagged": 333,
+          "policy": "composite",
+          "precision_bps": 6606,
+          "recall_bps": 9294
+        }
+      ]
+    },
+    {
+      "book": {
+        "duplicate_cents": 360070859,
+        "duplicate_pairs": 937,
+        "duplicate_share_bps": 287,
+        "duplicates_per_day_x100": 520,
+        "invoices": 32175,
+        "invoices_per_day_x100": 17875,
+        "late_duplicate_cents": 87802246,
+        "late_duplicate_share_bps": 2438,
+        "late_duplicates": 223,
+        "max_cents": 4000000,
+        "mean_cents": 389540,
+        "median_cents": 270137,
+        "recurring_exact_pairs_30d": 307,
+        "recurring_invoices": 1123,
+        "shared_banks": 112,
+        "suppliers": 960,
+        "total_cents": 12533477574
+      },
+      "duplicate_rate_bps": 300,
+      "policies": [
+        {
+          "caught_cents": 154316390,
+          "flagged": 431,
+          "policy": "number_only",
+          "precision_bps": 10000,
+          "recall_bps": 4285
+        },
+        {
+          "caught_cents": 212223100,
+          "flagged": 859,
+          "policy": "amount_30d",
+          "precision_bps": 6658,
+          "recall_bps": 5893
+        },
+        {
+          "caught_cents": 272268613,
+          "flagged": 1001,
+          "policy": "bank_amount_30d",
+          "precision_bps": 7132,
+          "recall_bps": 7561
+        },
+        {
+          "caught_cents": 340397412,
+          "flagged": 1004,
+          "policy": "composite",
+          "precision_bps": 8764,
+          "recall_bps": 9453
+        }
+      ]
+    }
+  ],
+  "sweep": [
+    {
+      "caught_budget_cents": 158945545,
+      "caught_full_cents": 179794204,
+      "flagged": 899,
+      "hits_full": 476,
+      "precision_budget_bps": 9056,
+      "precision_full_bps": 5294,
+      "recall_budget_bps": 8837,
+      "reviewed": 392,
+      "threshold_bps": 3000,
+      "turned_away": 507
+    },
+    {
+      "caught_budget_cents": 158945545,
+      "caught_full_cents": 179794204,
+      "flagged": 894,
+      "hits_full": 476,
+      "precision_budget_bps": 9056,
+      "precision_full_bps": 5324,
+      "recall_budget_bps": 8837,
+      "reviewed": 392,
+      "threshold_bps": 3500,
+      "turned_away": 502
+    },
+    {
+      "caught_budget_cents": 158945545,
+      "caught_full_cents": 179794204,
+      "flagged": 887,
+      "hits_full": 476,
+      "precision_budget_bps": 9056,
+      "precision_full_bps": 5366,
+      "recall_budget_bps": 8837,
+      "reviewed": 392,
+      "threshold_bps": 4000,
+      "turned_away": 495
+    },
+    {
+      "caught_budget_cents": 153711075,
+      "caught_full_cents": 168651961,
+      "flagged": 572,
+      "hits_full": 443,
+      "precision_budget_bps": 9261,
+      "precision_full_bps": 7744,
+      "recall_budget_bps": 8546,
+      "reviewed": 379,
+      "threshold_bps": 4500,
+      "turned_away": 193
+    },
+    {
+      "caught_budget_cents": 146579859,
+      "caught_full_cents": 158411366,
+      "flagged": 468,
+      "hits_full": 417,
+      "precision_budget_bps": 9475,
+      "precision_full_bps": 8910,
+      "recall_budget_bps": 8150,
+      "reviewed": 362,
+      "threshold_bps": 5000,
+      "turned_away": 106
+    },
+    {
+      "caught_budget_cents": 113060916,
+      "caught_full_cents": 118341580,
+      "flagged": 360,
+      "hits_full": 311,
+      "precision_budget_bps": 9207,
+      "precision_full_bps": 8638,
+      "recall_budget_bps": 6286,
+      "reviewed": 303,
+      "threshold_bps": 5500,
+      "turned_away": 57
+    },
+    {
+      "caught_budget_cents": 90057410,
+      "caught_full_cents": 92572094,
+      "flagged": 243,
+      "hits_full": 235,
+      "precision_budget_bps": 9733,
+      "precision_full_bps": 9670,
+      "recall_budget_bps": 5007,
+      "reviewed": 225,
+      "threshold_bps": 6000,
+      "turned_away": 18
+    },
+    {
+      "caught_budget_cents": 90057410,
+      "caught_full_cents": 92572094,
+      "flagged": 235,
+      "hits_full": 235,
+      "precision_budget_bps": 10000,
+      "precision_full_bps": 10000,
+      "recall_budget_bps": 5007,
+      "reviewed": 219,
+      "threshold_bps": 6500,
+      "turned_away": 16
+    },
+    {
+      "caught_budget_cents": 78342273,
+      "caught_full_cents": 80462933,
+      "flagged": 218,
+      "hits_full": 218,
+      "precision_budget_bps": 10000,
+      "precision_full_bps": 10000,
+      "recall_budget_bps": 4356,
+      "reviewed": 205,
+      "threshold_bps": 7000,
+      "turned_away": 13
+    },
+    {
+      "caught_budget_cents": 64984522,
+      "caught_full_cents": 65740833,
+      "flagged": 172,
+      "hits_full": 172,
+      "precision_budget_bps": 10000,
+      "precision_full_bps": 10000,
+      "recall_budget_bps": 3613,
+      "reviewed": 167,
+      "threshold_bps": 7500,
+      "turned_away": 5
+    }
+  ]
+}
