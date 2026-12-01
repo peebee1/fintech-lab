@@ -1,6 +1,7 @@
 {
   "version": 1,
-  "note": "Desired public surface for every public repo on peebee1. state is the source of truth; tools/repo_meta.py validates it, --live compares it to GitHub, --apply writes it. Private repos are out of scope: the point is discovery by a stranger, and a private repo is not discovered.",
+  "note": "Desired public surface for every public repo on peebee1. state is the source of truth; tools/repo_meta.py validates it, --live enumerates every public repo on the account and exits 1 on drift, --apply writes it. Private repos are out of scope: the point is discovery by a stranger, and a private repo is not discovered. A public repo that is deliberately out of scope goes in excluded with a written reason, so nothing on the account is left out by silence.",
+  "excluded": [],
   "repos": [
     {
       "repo": "fintech-lab",

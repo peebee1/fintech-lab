@@ -5,7 +5,6 @@ Fixes to the repos people already see. Priority is impact x confidence / effort,
 
 | Priority | Repo | Fix | Defect |
 |---|---|---|---|
-| 15.0 | fintech-lab | A new public repo passes the surface check until someone declares it | repo_meta.py --live walked only the repos declared in state/repo_meta.json, so a repo created today (correspondent-fees) reported live ok with no description and no topics until it was added by hand. The guard catches a rename or a delete because a declared repo goes missing from GitHub, but it cannot catch an addition, which is the other half of the same drift. |
 
 ## Done
 
@@ -26,3 +25,4 @@ Fixes to the repos people already see. Priority is impact x confidence / effort,
 | angelone-smartapi | Stop the SDK from writing bearer tokens into logs |
 | shopping-concierge | Make the README's keyless evaluation number a gate |
 | fintech-lab | Make the lab re-derive its own committed numbers in CI |
+| fintech-lab | A new public repo passes the surface check until someone declares it |

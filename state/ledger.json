@@ -2,7 +2,7 @@
   "version": 1,
   "repo": "peebee1/fintech-lab",
   "started": "2026-10-23",
-  "sequence": 26,
+  "sequence": 27,
   "shipped": [
     {
       "date": "2026-10-23",
@@ -590,6 +590,22 @@
         "failed": 0
       },
       "url": "https://github.com/peebee1/fintech-lab/tree/main/artifacts/2026-11-30-duplicate-invoices",
+      "promoted": false
+    },
+    {
+      "date": "2026-12-01",
+      "id": "h-repo-meta-unlisted",
+      "lane": "harden",
+      "title": "The public surface check reads the whole account, not the list it wrote itself",
+      "thesis": "--live asked GitHub only about repos that were already declared, so a repo promoted yesterday passed with an empty description and no topics. It now enumerates all 11 public repos, names the unlisted one, and reads a rate limit as no verdict instead of a deleted repo.",
+      "path": "tools/repo_meta.py",
+      "theme": "discovery",
+      "score": null,
+      "tests": {
+        "passed": 941,
+        "failed": 0
+      },
+      "url": "",
       "promoted": false
     }
   ],
