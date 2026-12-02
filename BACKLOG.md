@@ -38,3 +38,4 @@ Run `python3 tools/select.py` for the selector's pick, including the anti repeti
 | shipped | Seller payout reserves priced against the hold and the risk band | payouts |
 | shipped | Deposit sweep priced in yield, insurance, and operational links | deposits |
 | shipped | Duplicate invoice detection priced against the recurring bill it resembles | payables |
+| shipped | Vendor bank change verified on the event, not the amount | fraud |

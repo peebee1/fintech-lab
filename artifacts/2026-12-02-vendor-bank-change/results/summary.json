@@ -1,0 +1,396 @@
+{
+  "book": {
+    "discount_share_bps": 2967,
+    "fraud_mean_cents": 2392035,
+    "fraud_rows": 182,
+    "fraud_rows_per_theft_x100": 151,
+    "fraud_share_bps": 230,
+    "fraud_thefts": 120,
+    "fraud_value_cents": 287044300,
+    "invoices_per_day_x100": 10000,
+    "legit_bank_changes": 71,
+    "legit_cents": 12460298600,
+    "legit_first_payments": 158,
+    "legit_payments": 18000,
+    "mean_legit_cents": 692238,
+    "median_legit_cents": 478800,
+    "payments": 18182,
+    "stale_phone_vendors": 55,
+    "suppliers": 1100,
+    "total_cents": 12747342900
+  },
+  "classes": [
+    {
+      "class": "compromised_mailbox",
+      "rows": 87,
+      "share_bps": 3015,
+      "thefts": 36,
+      "value_cents": 86557200
+    },
+    {
+      "class": "display_spoof",
+      "rows": 24,
+      "share_bps": 2066,
+      "thefts": 24,
+      "value_cents": 59316700
+    },
+    {
+      "class": "lookalike_domain",
+      "rows": 53,
+      "share_bps": 3065,
+      "thefts": 42,
+      "value_cents": 87985400
+    },
+    {
+      "class": "new_payee",
+      "rows": 18,
+      "share_bps": 1852,
+      "thefts": 18,
+      "value_cents": 53185000
+    }
+  ],
+  "composite_rules": {
+    "bank_change": 202,
+    "first_payment": 158,
+    "unknown_domain": 184,
+    "unknown_payee": 18
+  },
+  "cost_model": {
+    "approval_minutes": 20,
+    "block_minutes": 12,
+    "callback_catch_bps": 9500,
+    "callback_minutes": 8,
+    "discount_bps": 200,
+    "late_fee_bps": 150,
+    "staff_cents_per_minute": 75
+  },
+  "horizon_days": 180,
+  "invariants": {
+    "decisions_once": true,
+    "fraud_conserved": true,
+    "legit_conserved": true
+  },
+  "policies": [
+    {
+      "actions": {
+        "block": 0,
+        "callback": 0,
+        "release": 18182
+      },
+      "callback_calls_per_day_x100": 0,
+      "discount_lost_cents": 0,
+      "fraud_caught_cents": 0,
+      "fraud_caught_rows": 0,
+      "fraud_lost_cents": 287044300,
+      "fraud_lost_rows": 182,
+      "fraud_rows": 182,
+      "hold_precision_bps": null,
+      "holds": 0,
+      "id": "release_all",
+      "label": "Release everything",
+      "late_fee_cents": 0,
+      "legit_delayed": 0,
+      "legit_delayed_cents": 0,
+      "legit_released_cents": 12460298600,
+      "net_saved_cents": 0,
+      "prevented_cents": 0,
+      "recall_bps": 0,
+      "rules": {},
+      "staff_cents": 0,
+      "staff_minutes": 0,
+      "total_cost_cents": 287044300
+    },
+    {
+      "actions": {
+        "block": 18,
+        "callback": 3632,
+        "release": 14532
+      },
+      "callback_calls_per_day_x100": 2017,
+      "discount_lost_cents": 14763874,
+      "fraud_caught_cents": 53185000,
+      "fraud_caught_rows": 18,
+      "fraud_lost_cents": 233859300,
+      "fraud_lost_rows": 164,
+      "fraud_rows": 182,
+      "hold_precision_bps": 49,
+      "holds": 3650,
+      "id": "sender_name",
+      "label": "Name matches the vendor record",
+      "late_fee_cents": 0,
+      "legit_delayed": 3632,
+      "legit_delayed_cents": 2524516600,
+      "legit_released_cents": 9935782000,
+      "net_saved_cents": 36225726,
+      "prevented_cents": 53185000,
+      "recall_bps": 1852,
+      "rules": {
+        "name_mismatch": 3632,
+        "unknown_payee": 18
+      },
+      "staff_cents": 2195400,
+      "staff_minutes": 29272,
+      "total_cost_cents": 250818574
+    },
+    {
+      "actions": {
+        "block": 202,
+        "callback": 0,
+        "release": 17980
+      },
+      "callback_calls_per_day_x100": 0,
+      "discount_lost_cents": 1437808,
+      "fraud_caught_cents": 200487100,
+      "fraud_caught_rows": 95,
+      "fraud_lost_cents": 86557200,
+      "fraud_lost_rows": 87,
+      "fraud_rows": 182,
+      "hold_precision_bps": 4702,
+      "holds": 202,
+      "id": "domain_exact",
+      "label": "Sender domain must match the vendor record",
+      "late_fee_cents": 0,
+      "legit_delayed": 107,
+      "legit_delayed_cents": 71890400,
+      "legit_released_cents": 12388408200,
+      "net_saved_cents": 198867492,
+      "prevented_cents": 200487100,
+      "recall_bps": 6984,
+      "rules": {
+        "unknown_domain": 184,
+        "unknown_payee": 18
+      },
+      "staff_cents": 181800,
+      "staff_minutes": 2424,
+      "total_cost_cents": 88176808
+    },
+    {
+      "actions": {
+        "block": 0,
+        "callback": 5,
+        "release": 18177
+      },
+      "callback_calls_per_day_x100": 2,
+      "discount_lost_cents": 0,
+      "fraud_caught_cents": 22437000,
+      "fraud_caught_rows": 4,
+      "fraud_lost_cents": 264607300,
+      "fraud_lost_rows": 178,
+      "fraud_rows": 182,
+      "hold_precision_bps": 8000,
+      "holds": 5,
+      "id": "threshold_50k",
+      "label": "Call back only above USD 50,000",
+      "late_fee_cents": 0,
+      "legit_delayed": 1,
+      "legit_delayed_cents": 6167600,
+      "legit_released_cents": 12454131000,
+      "net_saved_cents": 22434000,
+      "prevented_cents": 22437000,
+      "recall_bps": 781,
+      "rules": {
+        "over_amount_limit": 5
+      },
+      "staff_cents": 3000,
+      "staff_minutes": 40,
+      "total_cost_cents": 264610300
+    },
+    {
+      "actions": {
+        "block": 0,
+        "callback": 43,
+        "release": 18139
+      },
+      "callback_calls_per_day_x100": 23,
+      "discount_lost_cents": 119720,
+      "fraud_caught_cents": 112813600,
+      "fraud_caught_rows": 32,
+      "fraud_lost_cents": 174230700,
+      "fraud_lost_rows": 150,
+      "fraud_rows": 182,
+      "hold_precision_bps": 7441,
+      "holds": 43,
+      "id": "threshold_25k",
+      "label": "Call back only above USD 25,000",
+      "late_fee_cents": 0,
+      "legit_delayed": 11,
+      "legit_delayed_cents": 39654300,
+      "legit_released_cents": 12420644300,
+      "net_saved_cents": 112668080,
+      "prevented_cents": 112813600,
+      "recall_bps": 3930,
+      "rules": {
+        "over_amount_limit": 43
+      },
+      "staff_cents": 25800,
+      "staff_minutes": 344,
+      "total_cost_cents": 174376220
+    },
+    {
+      "actions": {
+        "block": 0,
+        "callback": 279,
+        "release": 17903
+      },
+      "callback_calls_per_day_x100": 155,
+      "discount_lost_cents": 536208,
+      "fraud_caught_cents": 227512900,
+      "fraud_caught_rows": 157,
+      "fraud_lost_cents": 59531400,
+      "fraud_lost_rows": 25,
+      "fraud_rows": 182,
+      "hold_precision_bps": 5627,
+      "holds": 279,
+      "id": "bank_change_all",
+      "label": "Call back on every bank change",
+      "late_fee_cents": 0,
+      "legit_delayed": 115,
+      "legit_delayed_cents": 89923800,
+      "legit_released_cents": 12370374800,
+      "net_saved_cents": 226809292,
+      "prevented_cents": 227512900,
+      "recall_bps": 7926,
+      "rules": {
+        "bank_change": 279
+      },
+      "staff_cents": 167400,
+      "staff_minutes": 2232,
+      "total_cost_cents": 60235008
+    },
+    {
+      "actions": {
+        "block": 0,
+        "callback": 4,
+        "release": 18178
+      },
+      "callback_calls_per_day_x100": 2,
+      "discount_lost_cents": 0,
+      "fraud_caught_cents": 0,
+      "fraud_caught_rows": 0,
+      "fraud_lost_cents": 287044300,
+      "fraud_lost_rows": 182,
+      "fraud_rows": 182,
+      "hold_precision_bps": 0,
+      "holds": 4,
+      "id": "dual_approval",
+      "label": "Second approver above USD 100,000",
+      "late_fee_cents": 0,
+      "legit_delayed": 4,
+      "legit_delayed_cents": 44359600,
+      "legit_released_cents": 12415939000,
+      "net_saved_cents": -6000,
+      "prevented_cents": 0,
+      "recall_bps": 0,
+      "rules": {
+        "second_approver": 4
+      },
+      "staff_cents": 6000,
+      "staff_minutes": 80,
+      "total_cost_cents": 287050300
+    },
+    {
+      "actions": {
+        "block": 0,
+        "callback": 562,
+        "release": 17620
+      },
+      "callback_calls_per_day_x100": 312,
+      "discount_lost_cents": 2670168,
+      "fraud_caught_cents": 280697900,
+      "fraud_caught_rows": 175,
+      "fraud_lost_cents": 6346400,
+      "fraud_lost_rows": 7,
+      "fraud_rows": 182,
+      "hold_precision_bps": 3113,
+      "holds": 562,
+      "id": "composite",
+      "label": "Callback on change, unknown domain, or new payee",
+      "late_fee_cents": 0,
+      "legit_delayed": 380,
+      "legit_delayed_cents": 277151300,
+      "legit_released_cents": 12183147300,
+      "net_saved_cents": 277690532,
+      "prevented_cents": 280697900,
+      "recall_bps": 9778,
+      "rules": {
+        "bank_change": 202,
+        "first_payment": 158,
+        "unknown_domain": 184,
+        "unknown_payee": 18
+      },
+      "staff_cents": 337200,
+      "staff_minutes": 4496,
+      "total_cost_cents": 9353768
+    }
+  ],
+  "seed": 20261202,
+  "split_sweep": [
+    {
+      "caught_25k_cents": 159110600,
+      "caught_50k_cents": 28437000,
+      "splits": 1
+    },
+    {
+      "caught_25k_cents": 28437000,
+      "caught_50k_cents": 0,
+      "splits": 2
+    },
+    {
+      "caught_25k_cents": 0,
+      "caught_50k_cents": 0,
+      "splits": 3
+    },
+    {
+      "caught_25k_cents": 0,
+      "caught_50k_cents": 0,
+      "splits": 4
+    },
+    {
+      "caught_25k_cents": 0,
+      "caught_50k_cents": 0,
+      "splits": 6
+    }
+  ],
+  "threshold_sweep": [
+    {
+      "callbacks": 179,
+      "fraud_lost_cents": 47160800,
+      "limit_cents": 1000000,
+      "recall_bps": 8357,
+      "staff_minutes": 1432,
+      "total_cost_cents": 47965266
+    },
+    {
+      "callbacks": 43,
+      "fraud_lost_cents": 174230700,
+      "limit_cents": 2500000,
+      "recall_bps": 3930,
+      "staff_minutes": 344,
+      "total_cost_cents": 174376220
+    },
+    {
+      "callbacks": 5,
+      "fraud_lost_cents": 264607300,
+      "limit_cents": 5000000,
+      "recall_bps": 781,
+      "staff_minutes": 40,
+      "total_cost_cents": 264610300
+    },
+    {
+      "callbacks": 0,
+      "fraud_lost_cents": 287044300,
+      "limit_cents": 10000000,
+      "recall_bps": 0,
+      "staff_minutes": 0,
+      "total_cost_cents": 287044300
+    },
+    {
+      "callbacks": 0,
+      "fraud_lost_cents": 287044300,
+      "limit_cents": 25000000,
+      "recall_bps": 0,
+      "staff_minutes": 0,
+      "total_cost_cents": 287044300
+    }
+  ]
+}

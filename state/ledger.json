@@ -2,7 +2,7 @@
   "version": 1,
   "repo": "peebee1/fintech-lab",
   "started": "2026-10-23",
-  "sequence": 27,
+  "sequence": 28,
   "shipped": [
     {
       "date": "2026-10-23",
@@ -606,6 +606,22 @@
         "failed": 0
       },
       "url": "",
+      "promoted": false
+    },
+    {
+      "date": "2026-12-02",
+      "id": "bank-change-callbacks",
+      "lane": "build",
+      "title": "Vendor bank change verified on the event, not the amount",
+      "thesis": "A bank change and a first payment are events, and the control that verifies them has to key on the event: an amount threshold is defeated by splitting the payment, and a domain check is defeated by the vendor's own compromised mailbox.",
+      "path": "artifacts/2026-12-02-vendor-bank-change/",
+      "theme": "fraud",
+      "score": 4.75,
+      "tests": {
+        "passed": 31,
+        "failed": 0
+      },
+      "url": "https://github.com/peebee1/fintech-lab/tree/main/artifacts/2026-12-02-vendor-bank-change",
       "promoted": false
     }
   ],

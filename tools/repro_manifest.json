@@ -207,5 +207,13 @@
         "byte": ["results/summary.json", "results/summary.md"]
       }
     ]
+  },
+  "artifacts/2026-12-02-vendor-bank-change/": {
+    "steps": [
+      {
+        "argv": ["python", "-m", "bankchange.cli", "bench"],
+        "byte": ["results/summary.json", "results/summary.md"]
+      }
+    ]
   }
 }
