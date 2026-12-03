@@ -26,3 +26,4 @@ Fixes to the repos people already see. Priority is impact x confidence / effort,
 | shopping-concierge | Make the README's keyless evaluation number a gate |
 | fintech-lab | Make the lab re-derive its own committed numbers in CI |
 | fintech-lab | A new public repo passes the surface check until someone declares it |
+| fintech-lab | The dashboard measures its streak against the ledger, not against the clock |

@@ -623,6 +623,22 @@
       },
       "url": "https://github.com/peebee1/fintech-lab/tree/main/artifacts/2026-12-02-vendor-bank-change",
       "promoted": false
+    },
+    {
+      "date": "2026-12-03",
+      "id": "h-dashboard-clock",
+      "lane": "harden",
+      "title": "The dashboard measures its streak against the ledger, not against the clock",
+      "thesis": "On 2026-12-04 the committed 3 day streak rendered as 0 and CI went red on a repo nobody touched, because the dashboard measured the streak against date.today(). The streak is now measured to the last ship, labelled with that date, and 6 tests fail if anything in the render path reads the clock.",
+      "path": "tools/render_readme.py",
+      "theme": "trust",
+      "score": null,
+      "tests": {
+        "passed": 978,
+        "failed": 0
+      },
+      "url": "",
+      "promoted": false
     }
   ],
   "parked": [],

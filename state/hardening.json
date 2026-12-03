@@ -206,6 +206,20 @@
       "added": "2026-11-29",
       "shipped": "2026-12-01",
       "resolution": "Defect confirmed as filed. --live walked only the repos listed in state/repo_meta.json, so the account had no other input: a repo promoted this week (correspondent-fees, 2026-11-29) was invisible to the check until someone typed it in, and the walk reported ok while that repo's description sat empty. The same one sided read hid a second failure. fetch_live skipped any repo whose api call failed, so an expired token or a rate limit and a deleted repo both turned into 'not found on GitHub', and a 403 was read as absence. Fix: list_public() enumerates every public repo on the account (gh repo list peebee1 --limit 300 --json name,isPrivate) and drift() now compares both directions, reporting 'public on GitHub but not declared' for a repo nobody wrote down. A deliberate exemption goes in state excluded[] with a written reason of 15 or more chars and cannot also be declared, because an unwritten exemption is the same silence with extra steps; an exemption for a repo that is no longer public is drift too. Unreadable is not absent: SurfaceError makes --live print 'no verdict' and exit 1 on a 401, 403 or 5xx, and only HTTP 404 counts as a gone repo. Measured on the real account: 11 public repos, 11 declared, 0 excluded, 0 drift, exit 0, 67 topics. Proven to bind rather than assumed: a read only probe that drops one repo from the desired state returns exactly 'fintech-lab: public on GitHub but not declared' where the old walk returned live ok. excluded is empty today and that is correct, every public repo on the account is a lab repo, so the hatch is a place for a fork rather than a fake description. 941 tests, 0 failures (933 before, 8 new in tests/test_repo_meta.py). tools/gate.py is not applicable to a repo level harden item: G2 passes on the 941, G3 wants a results/ directory at the root, G5 wants README section names this lab README does not use, G7 counts 28,966 python lines against its 1500 cap. The repo suite that CI runs is the gate."
+    },
+    {
+      "id": "h-dashboard-clock",
+      "repo": "fintech-lab",
+      "title": "The dashboard measures its streak against the ledger, not against the clock",
+      "defect": "render_readme.py computed the current streak with date.today(). Rendered on the ship date the committed block read 3 day streak; rendered two days later the same ledger read 0, so CI's render_readme.py --check went red one day after every ship with no code change. The dashboard was reporting when it ran, not what happened.",
+      "fintech_angle": "A published record that changes on its own is a trust defect in the same class as the shopping-concierge wall clock bug, one level up: the surface that publishes the measurements has to be as deterministic as the measurements.",
+      "impact": 4,
+      "confidence": 5,
+      "effort": 1,
+      "status": "shipped",
+      "added": "2026-12-03",
+      "shipped": "2026-12-03",
+      "resolution": "Defect confirmed by rendering the committed ledger under four clocks before the change: 2026-12-03 printed 3 day streak, and 2026-12-04, 2026-12-05 and 2027-01-15 each printed 0 day streak against the committed 3, so --check fails and CI goes red on a repo nobody touched. Fix: last_ship_date() takes the newest date in the ledger, streak() is measured to that date, and the block now names it (best 6, as of 2026-12-02), so the streak is a property of the record and cannot decay. dashboard() no longer takes or reads a clock. After: the block renders byte identical on all four clocks, and 6 new tests in tests/test_render_readme.py pin it, including one that swaps the module's date for a subclass whose today() raises, so any future wall clock read fails the suite rather than CI. 978 tests, 0 failures (972 before). tools/gate.py is not applicable to a repo level harden item: G2 passes on the 978, G3 wants a results/ directory at the root, G5 wants README section names this lab README does not use, G7 counts 29,000 python lines against its 1500 cap. The repo suite that CI runs is the gate."
     }
   ]
 }

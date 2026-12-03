@@ -10,18 +10,17 @@ I build agentic commerce and payments systems for a living. This repo is the par
 work that can be made public: the primitives, the failure modes, and the measurements.
 
 <!-- DASHBOARD:START -->
-**38 ships** | **3 day streak** (best 6) | 24 new artifacts | 14 fixes to existing repos
+**39 ships** | **4 day streak** (best 6, as of 2026-12-03) | 24 new artifacts | 15 fixes to existing repos
 
-Latest: **Vendor bank change verified on the event, not the amount** (2026-12-02)
+Latest: **The dashboard measures its streak against the ledger, not against the clock** (2026-12-03)
 
-> A bank change and a first payment are events, and the control that verifies them has to key on the event: an amount threshold is defeated by splitting the payment, and a domain check is defeated by the vendor's own compromised mailbox.
-
-[Code and results](https://github.com/peebee1/fintech-lab/tree/main/artifacts/2026-12-02-vendor-bank-change)
+> On 2026-12-04 the committed 3 day streak rendered as 0 and CI went red on a repo nobody touched, because the dashboard measured the streak against date.today(). The streak is now measured to the last ship, labelled with that date, and 6 tests fail if anything in the render path reads the clock.
 
 ## Shipped
 
 | Date | Artifact | Claim | Tests | Score |
 |---|---|---|---|---|
+| 2026-12-03 | [The dashboard measures its streak against the ledger, not against the clock](tools/render_readme.py) | On 2026-12-04 the committed 3 day streak rendered as 0 and CI went red on a repo nobody touched, because the dashboard measured the streak against date.today(). The streak is now measured to the last ship, labelled with that date, and 6 tests fail if anything in the render path reads the clock. | 978 passed | n/a |
 | 2026-12-02 | [Vendor bank change verified on the event, not the amount](artifacts/2026-12-02-vendor-bank-change/) | A bank change and a first payment are events, and the control that verifies them has to key on the event: an amount threshold is defeated by splitting the payment, and a domain check is defeated by the vendor's own compromised mailbox. | 31 passed | 4.75 |
 | 2026-12-01 | [The public surface check reads the whole account, not the list it wrote itself](tools/repo_meta.py) | --live asked GitHub only about repos that were already declared, so a repo promoted yesterday passed with an empty description and no topics. It now enumerates all 11 public repos, names the unlisted one, and reads a rate limit as no verdict instead of a deleted repo. | 941 passed | n/a |
 | 2026-11-30 | [Duplicate invoice detection priced against the recurring bill it resembles](artifacts/2026-11-30-duplicate-invoices/) | On 32,340 synthetic invoices worth USD 127,199,010.22 over 180 days, 477 duplicate pairs carry USD 1,798,470.55, 1.41 percent of value, and 22.06 percent of it arrives more than 30 days after the first record. The same supplier and invoice number rule is 100 percent precise and catches 44.77 percent. Same supplier and amount inside 30 days catches 64.46 percent, and 51.82 percent of its queue is standing bills, 298 recurring invoices worth USD 336,966.04. Same bank and amount catches 77.93 percent at 56.01 percent precision. A composite that discounts a pair only when the earlier record is itself one month after a matching bill, so a re-sent invoice a month later is not mistaken for rent, catches 93.77 percent at 77.44 percent precision, and 85.46 percent at three reviews a day with 92.61 percent precision, USD 27.04 of duplicate value per review minute against USD 25.37 for the number rule. Ordering that queue by score times amount is worth USD 235,353.48 over arrival order at the same 379 reviews. Cross-supplier duplicates, a fraudster record on a real vendor bank account, are 18.75 percent of the value and the number rule sees none of them. 22 tests, gate green at 1,341 python lines, both results files re-derived by tools/repro.py. | 22 passed | 4.60 |

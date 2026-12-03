@@ -34,7 +34,19 @@ def score_of(scores: dict) -> float:
     return round(sum(WEIGHTS[k] * scores[k] for k in WEIGHTS), 2)
 
 
-def streak(shipped: list[dict], today: date) -> tuple[int, int]:
+def last_ship_date(shipped: list[dict]) -> date | None:
+    """The date the record ends, which is the only date the dashboard may use.
+
+    A dashboard that reads the wall clock goes stale on its own: rendered on the ship
+    date it says a 3 day streak, rendered two days later the same record says 0, and CI
+    compares the committed text, so the lab turns red one day after every ship with no
+    code change. The streak describes the ledger, so it is measured to the last ship.
+    """
+    days = sorted(s["date"] for s in shipped if s.get("date"))
+    return date.fromisoformat(days[-1]) if days else None
+
+
+def streak(shipped: list[dict], as_of: date) -> tuple[int, int]:
     days = sorted({s["date"] for s in shipped if s.get("date")}, reverse=True)
     if not days:
         return 0, 0
@@ -53,15 +65,16 @@ def streak(shipped: list[dict], today: date) -> tuple[int, int]:
     current = 0
     if days:
         newest = date.fromisoformat(days[0])
-        if (today - newest).days <= 1:
+        if (as_of - newest).days <= 1:
             current = run_length(0)
     best = max(run_length(i) for i in range(len(days)))
     return current, best
 
 
-def dashboard(ledger: dict, today: date) -> str:
+def dashboard(ledger: dict) -> str:
     shipped = ledger.get("shipped", [])
-    current, best = streak(shipped, today)
+    as_of = last_ship_date(shipped)
+    current, best = streak(shipped, as_of) if as_of else (0, 0)
     harden = [s for s in shipped if s.get("lane") == "harden"]
     builds = [s for s in shipped if s.get("lane") != "harden"]
     last = shipped[-1] if shipped else None
@@ -69,8 +82,12 @@ def dashboard(ledger: dict, today: date) -> str:
     def plural(n: int, singular: str, plural_form: str | None = None) -> str:
         return f"{n} {singular}" if n == 1 else f"{n} {plural_form or singular + 's'}"
 
+    streak_txt = f"**{current} day streak** (best {best})"
+    if as_of:
+        streak_txt = f"**{current} day streak** (best {best}, as of {as_of.isoformat()})"
+
     lines = []
-    lines.append(f"**{plural(len(shipped), 'ship')}** | **{current} day streak** (best {best}) | "
+    lines.append(f"**{plural(len(shipped), 'ship')}** | {streak_txt} | "
                  f"{plural(len(builds), 'new artifact')} | "
                  f"{plural(len(harden), 'fix', 'fixes')} to existing repos\n")
 
@@ -114,10 +131,9 @@ def dashboard(ledger: dict, today: date) -> str:
 
 
 def render_readme() -> str:
-    today = date.today()
     readme_path = ROOT / "README.md"
     text = readme_path.read_text()
-    block = f"{START}\n{dashboard(load('ledger.json'), today)}\n{END}"
+    block = f"{START}\n{dashboard(load('ledger.json'))}\n{END}"
     if START in text and END in text:
         head = text.split(START)[0]
         tail = text.split(END)[1]
