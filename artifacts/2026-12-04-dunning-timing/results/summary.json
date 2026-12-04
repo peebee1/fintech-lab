@@ -1,0 +1,1021 @@
+{
+  "book": {
+    "billed_cents": 224361900,
+    "causes": [
+      {
+        "cause": "insufficient_funds",
+        "cents": 2954400,
+        "charges": 826,
+        "share_bps": 1553
+      },
+      {
+        "cause": "do_not_honor",
+        "cents": 992100,
+        "charges": 269,
+        "share_bps": 506
+      },
+      {
+        "cause": "expired",
+        "cents": 15024200,
+        "charges": 4058,
+        "share_bps": 7631
+      },
+      {
+        "cause": "closed",
+        "cents": 616500,
+        "charges": 165,
+        "share_bps": 310
+      }
+    ],
+    "charges": 61961,
+    "covered_expiring_cards": 1107,
+    "expiring_cards": 2295,
+    "failed_cents": 19587200,
+    "failed_charges": 5318,
+    "failure_charge_bps": 858,
+    "failure_value_bps": 873,
+    "subscribers": 6000
+  },
+  "coverage_mode": "model",
+  "coverage_sensitivity": {
+    "difference_cents": 261400,
+    "model": {
+      "coverage": "model",
+      "covered_cards": 1107,
+      "expiring_cards": 2295,
+      "expiry_failures": 4058,
+      "one_shot_cents": 0,
+      "subscribers": 6000,
+      "updater_cents": 7114600,
+      "updater_gain_cents": 7114600
+    },
+    "swap": {
+      "coverage": "swap",
+      "covered_cards": 1022,
+      "expiring_cards": 2295,
+      "expiry_failures": 4058,
+      "one_shot_cents": 0,
+      "subscribers": 6000,
+      "updater_cents": 6853200,
+      "updater_gain_cents": 6853200
+    }
+  },
+  "days_per_month": 30,
+  "expiry": {
+    "cards": 2122,
+    "cents": 15024200,
+    "charges": 4058
+  },
+  "horizon_cycles": 12,
+  "invariants": {
+    "ceiling_dominates": true,
+    "cents_accounted": true,
+    "charges_accounted": true,
+    "gap_covers_the_class": true,
+    "same_book_across_policies": true,
+    "updater_reaches_both_scenarios": true,
+    "window_binds": true
+  },
+  "issuers": [
+    {
+      "covered_cards": 435,
+      "declared_share_bps": 2200,
+      "expiring_cards": 456,
+      "expiry_failed_cents": 3058800,
+      "expiry_failures": 802,
+      "issuer": "northbank",
+      "reissue_multiplier_bps": 10000,
+      "subscribers": 1319,
+      "updater_participates": true
+    },
+    {
+      "covered_cards": 392,
+      "declared_share_bps": 1800,
+      "expiring_cards": 435,
+      "expiry_failed_cents": 2649500,
+      "expiry_failures": 775,
+      "issuer": "cortal",
+      "reissue_multiplier_bps": 10800,
+      "subscribers": 1124,
+      "updater_participates": true
+    },
+    {
+      "covered_cards": 280,
+      "declared_share_bps": 1400,
+      "expiring_cards": 292,
+      "expiry_failed_cents": 1891500,
+      "expiry_failures": 515,
+      "issuer": "meridian",
+      "reissue_multiplier_bps": 9600,
+      "subscribers": 845,
+      "updater_participates": true
+    },
+    {
+      "covered_cards": 0,
+      "declared_share_bps": 1600,
+      "expiring_cards": 395,
+      "expiry_failed_cents": 2487800,
+      "expiry_failures": 692,
+      "issuer": "harborline",
+      "reissue_multiplier_bps": 11500,
+      "subscribers": 935,
+      "updater_participates": false
+    },
+    {
+      "covered_cards": 0,
+      "declared_share_bps": 1800,
+      "expiring_cards": 466,
+      "expiry_failed_cents": 3284500,
+      "expiry_failures": 825,
+      "issuer": "fieldstone",
+      "reissue_multiplier_bps": 12000,
+      "subscribers": 1038,
+      "updater_participates": false
+    },
+    {
+      "covered_cards": 0,
+      "declared_share_bps": 1200,
+      "expiring_cards": 251,
+      "expiry_failed_cents": 1652100,
+      "expiry_failures": 449,
+      "issuer": "unity",
+      "reissue_multiplier_bps": 9200,
+      "subscribers": 739,
+      "updater_participates": false
+    }
+  ],
+  "payday_gap": [
+    {
+      "cents": 136700,
+      "charges": 33,
+      "from_days": 1,
+      "to_days": 2
+    },
+    {
+      "cents": 478500,
+      "charges": 125,
+      "from_days": 3,
+      "to_days": 7
+    },
+    {
+      "cents": 674300,
+      "charges": 187,
+      "from_days": 8,
+      "to_days": 14
+    },
+    {
+      "cents": 611900,
+      "charges": 181,
+      "from_days": 15,
+      "to_days": 21
+    },
+    {
+      "cents": 1053000,
+      "charges": 300,
+      "from_days": 22,
+      "to_days": 60
+    }
+  ],
+  "policies": [
+    {
+      "attempt_cents": 79770,
+      "attempts": 5318,
+      "by_cause": {
+        "closed": {
+          "cents": 616500,
+          "charges": 165,
+          "recovered_cents": 0,
+          "recovered_charges": 0
+        },
+        "do_not_honor": {
+          "cents": 992100,
+          "charges": 269,
+          "recovered_cents": 0,
+          "recovered_charges": 0
+        },
+        "expired": {
+          "cents": 15024200,
+          "charges": 4058,
+          "recovered_cents": 0,
+          "recovered_charges": 0
+        },
+        "insufficient_funds": {
+          "cents": 2954400,
+          "charges": 826,
+          "recovered_cents": 0,
+          "recovered_charges": 0
+        }
+      },
+      "ceiling_bps": 0,
+      "charges": 61961,
+      "cost_cents": 79770,
+      "failed_attempts": 5318,
+      "failed_cents": 19587200,
+      "key": "one_shot",
+      "label": "Charge once, no retry",
+      "net_cents": -79770,
+      "recovered_cents": 0,
+      "recovered_charges": 0,
+      "recovery_bps": 0,
+      "recovery_model": "attempt once on the billing day",
+      "signals_learned": 0,
+      "updater_cents": 0,
+      "updater_lookups": 0,
+      "written_off_cents": 19587200,
+      "written_off_charges": 5318
+    },
+    {
+      "attempt_cents": 235095,
+      "attempts": 15896,
+      "by_cause": {
+        "closed": {
+          "cents": 616500,
+          "charges": 165,
+          "recovered_cents": 0,
+          "recovered_charges": 0
+        },
+        "do_not_honor": {
+          "cents": 992100,
+          "charges": 269,
+          "recovered_cents": 465700,
+          "recovered_charges": 123
+        },
+        "expired": {
+          "cents": 15024200,
+          "charges": 4058,
+          "recovered_cents": 0,
+          "recovered_charges": 0
+        },
+        "insufficient_funds": {
+          "cents": 2954400,
+          "charges": 826,
+          "recovered_cents": 391000,
+          "recovered_charges": 100
+        }
+      },
+      "ceiling_bps": 775,
+      "charges": 61961,
+      "cost_cents": 235095,
+      "failed_attempts": 15673,
+      "failed_cents": 19587200,
+      "key": "ladder_3",
+      "label": "Standard ladder: d0, +2, +5",
+      "net_cents": 621605,
+      "recovered_cents": 856700,
+      "recovered_charges": 223,
+      "recovery_bps": 437,
+      "recovery_model": "three attempts inside a week",
+      "signals_learned": 0,
+      "updater_cents": 0,
+      "updater_lookups": 0,
+      "written_off_cents": 18730500,
+      "written_off_charges": 5095
+    },
+    {
+      "attempt_cents": 467175,
+      "attempts": 31502,
+      "by_cause": {
+        "closed": {
+          "cents": 616500,
+          "charges": 165,
+          "recovered_cents": 0,
+          "recovered_charges": 0
+        },
+        "do_not_honor": {
+          "cents": 992100,
+          "charges": 269,
+          "recovered_cents": 735100,
+          "recovered_charges": 199
+        },
+        "expired": {
+          "cents": 15024200,
+          "charges": 4058,
+          "recovered_cents": 0,
+          "recovered_charges": 0
+        },
+        "insufficient_funds": {
+          "cents": 2954400,
+          "charges": 826,
+          "recovered_cents": 615200,
+          "recovered_charges": 158
+        }
+      },
+      "ceiling_bps": 1221,
+      "charges": 61961,
+      "cost_cents": 467175,
+      "failed_attempts": 31145,
+      "failed_cents": 19587200,
+      "key": "ladder_6",
+      "label": "Aggressive ladder: d0 to +7, six attempts",
+      "net_cents": 883125,
+      "recovered_cents": 1350300,
+      "recovered_charges": 357,
+      "recovery_bps": 689,
+      "recovery_model": "six attempts inside a week",
+      "signals_learned": 0,
+      "updater_cents": 0,
+      "updater_lookups": 0,
+      "written_off_cents": 18236900,
+      "written_off_charges": 4961
+    },
+    {
+      "attempt_cents": 150330,
+      "attempts": 10636,
+      "by_cause": {
+        "closed": {
+          "cents": 616500,
+          "charges": 165,
+          "recovered_cents": 0,
+          "recovered_charges": 0
+        },
+        "do_not_honor": {
+          "cents": 992100,
+          "charges": 269,
+          "recovered_cents": 992100,
+          "recovered_charges": 269
+        },
+        "expired": {
+          "cents": 15024200,
+          "charges": 4058,
+          "recovered_cents": 0,
+          "recovered_charges": 0
+        },
+        "insufficient_funds": {
+          "cents": 2954400,
+          "charges": 826,
+          "recovered_cents": 1289500,
+          "recovered_charges": 345
+        }
+      },
+      "ceiling_bps": 2063,
+      "charges": 61961,
+      "cost_cents": 150330,
+      "failed_attempts": 10022,
+      "failed_cents": 19587200,
+      "key": "window_14",
+      "label": "One retry, fourteen days later",
+      "net_cents": 2131270,
+      "recovered_cents": 2281600,
+      "recovered_charges": 614,
+      "recovery_bps": 1165,
+      "recovery_model": "a single late attempt",
+      "signals_learned": 0,
+      "updater_cents": 0,
+      "updater_lookups": 0,
+      "written_off_cents": 17305600,
+      "written_off_charges": 4704
+    },
+    {
+      "attempt_cents": 124800,
+      "attempts": 8980,
+      "by_cause": {
+        "closed": {
+          "cents": 616500,
+          "charges": 165,
+          "recovered_cents": 0,
+          "recovered_charges": 0
+        },
+        "do_not_honor": {
+          "cents": 992100,
+          "charges": 269,
+          "recovered_cents": 488600,
+          "recovered_charges": 134
+        },
+        "expired": {
+          "cents": 15024200,
+          "charges": 4058,
+          "recovered_cents": 0,
+          "recovered_charges": 0
+        },
+        "insufficient_funds": {
+          "cents": 2954400,
+          "charges": 826,
+          "recovered_cents": 1901400,
+          "recovered_charges": 526
+        }
+      },
+      "ceiling_bps": 2161,
+      "charges": 61961,
+      "cost_cents": 124800,
+      "failed_attempts": 8320,
+      "failed_cents": 19587200,
+      "key": "payday_2",
+      "label": "Payday: d0 and the next payday",
+      "net_cents": 2265200,
+      "recovered_cents": 2390000,
+      "recovered_charges": 660,
+      "recovery_bps": 1220,
+      "recovery_model": "calendar known, code ignored",
+      "signals_learned": 0,
+      "updater_cents": 0,
+      "updater_lookups": 0,
+      "written_off_cents": 17197200,
+      "written_off_charges": 4658
+    },
+    {
+      "attempt_cents": 169515,
+      "attempts": 11982,
+      "by_cause": {
+        "closed": {
+          "cents": 616500,
+          "charges": 165,
+          "recovered_cents": 0,
+          "recovered_charges": 0
+        },
+        "do_not_honor": {
+          "cents": 992100,
+          "charges": 269,
+          "recovered_cents": 573500,
+          "recovered_charges": 155
+        },
+        "expired": {
+          "cents": 15024200,
+          "charges": 4058,
+          "recovered_cents": 0,
+          "recovered_charges": 0
+        },
+        "insufficient_funds": {
+          "cents": 2954400,
+          "charges": 826,
+          "recovered_cents": 1901400,
+          "recovered_charges": 526
+        }
+      },
+      "ceiling_bps": 2237,
+      "charges": 61961,
+      "cost_cents": 169515,
+      "failed_attempts": 11301,
+      "failed_cents": 19587200,
+      "key": "payday_3",
+      "label": "Payday: d0, payday and payday + 2",
+      "net_cents": 2305385,
+      "recovered_cents": 2474900,
+      "recovered_charges": 681,
+      "recovery_bps": 1264,
+      "recovery_model": "calendar known, code ignored",
+      "signals_learned": 0,
+      "updater_cents": 0,
+      "updater_lookups": 0,
+      "written_off_cents": 17112300,
+      "written_off_charges": 4637
+    },
+    {
+      "attempt_cents": 100035,
+      "attempts": 7215,
+      "by_cause": {
+        "closed": {
+          "cents": 616500,
+          "charges": 165,
+          "recovered_cents": 0,
+          "recovered_charges": 0
+        },
+        "do_not_honor": {
+          "cents": 992100,
+          "charges": 269,
+          "recovered_cents": 992100,
+          "recovered_charges": 269
+        },
+        "expired": {
+          "cents": 15024200,
+          "charges": 4058,
+          "recovered_cents": 0,
+          "recovered_charges": 0
+        },
+        "insufficient_funds": {
+          "cents": 2954400,
+          "charges": 826,
+          "recovered_cents": 1026300,
+          "recovered_charges": 277
+        }
+      },
+      "ceiling_bps": 1825,
+      "charges": 61961,
+      "cost_cents": 100035,
+      "failed_attempts": 6669,
+      "failed_cents": 19587200,
+      "key": "code_aware_0",
+      "label": "Code aware, payday unknown",
+      "net_cents": 1918365,
+      "recovered_cents": 2018400,
+      "recovered_charges": 546,
+      "recovery_bps": 1030,
+      "recovery_model": "soft code branches, payday guess + 5",
+      "signals_learned": 0,
+      "updater_cents": 0,
+      "updater_lookups": 0,
+      "written_off_cents": 17568800,
+      "written_off_charges": 4772
+    },
+    {
+      "attempt_cents": 93915,
+      "attempts": 6902,
+      "by_cause": {
+        "closed": {
+          "cents": 616500,
+          "charges": 165,
+          "recovered_cents": 0,
+          "recovered_charges": 0
+        },
+        "do_not_honor": {
+          "cents": 992100,
+          "charges": 269,
+          "recovered_cents": 992100,
+          "recovered_charges": 269
+        },
+        "expired": {
+          "cents": 15024200,
+          "charges": 4058,
+          "recovered_cents": 0,
+          "recovered_charges": 0
+        },
+        "insufficient_funds": {
+          "cents": 2954400,
+          "charges": 826,
+          "recovered_cents": 1360800,
+          "recovered_charges": 372
+        }
+      },
+      "ceiling_bps": 2127,
+      "charges": 61961,
+      "cost_cents": 93915,
+      "failed_attempts": 6261,
+      "failed_cents": 19587200,
+      "key": "code_aware_38",
+      "label": "Code aware, payday known for 38pct",
+      "net_cents": 2258985,
+      "recovered_cents": 2352900,
+      "recovered_charges": 641,
+      "recovery_bps": 1201,
+      "recovery_model": "the modelled signal coverage",
+      "signals_learned": 0,
+      "updater_cents": 0,
+      "updater_lookups": 0,
+      "written_off_cents": 17234300,
+      "written_off_charges": 4677
+    },
+    {
+      "attempt_cents": 84465,
+      "attempts": 6426,
+      "by_cause": {
+        "closed": {
+          "cents": 616500,
+          "charges": 165,
+          "recovered_cents": 0,
+          "recovered_charges": 0
+        },
+        "do_not_honor": {
+          "cents": 992100,
+          "charges": 269,
+          "recovered_cents": 992100,
+          "recovered_charges": 269
+        },
+        "expired": {
+          "cents": 15024200,
+          "charges": 4058,
+          "recovered_cents": 0,
+          "recovered_charges": 0
+        },
+        "insufficient_funds": {
+          "cents": 2954400,
+          "charges": 826,
+          "recovered_cents": 1901400,
+          "recovered_charges": 526
+        }
+      },
+      "ceiling_bps": 2616,
+      "charges": 61961,
+      "cost_cents": 84465,
+      "failed_attempts": 5631,
+      "failed_cents": 19587200,
+      "key": "code_aware_100",
+      "label": "Code aware, payday known for 100pct",
+      "net_cents": 2809035,
+      "recovered_cents": 2893500,
+      "recovered_charges": 795,
+      "recovery_bps": 1477,
+      "recovery_model": "the signal ceiling",
+      "signals_learned": 0,
+      "updater_cents": 0,
+      "updater_lookups": 0,
+      "written_off_cents": 16693700,
+      "written_off_charges": 4523
+    },
+    {
+      "attempt_cents": 235005,
+      "attempts": 15893,
+      "by_cause": {
+        "closed": {
+          "cents": 616500,
+          "charges": 165,
+          "recovered_cents": 0,
+          "recovered_charges": 0
+        },
+        "do_not_honor": {
+          "cents": 992100,
+          "charges": 269,
+          "recovered_cents": 468600,
+          "recovered_charges": 124
+        },
+        "expired": {
+          "cents": 15024200,
+          "charges": 4058,
+          "recovered_cents": 0,
+          "recovered_charges": 0
+        },
+        "insufficient_funds": {
+          "cents": 2954400,
+          "charges": 826,
+          "recovered_cents": 395800,
+          "recovered_charges": 102
+        }
+      },
+      "ceiling_bps": 781,
+      "charges": 61961,
+      "cost_cents": 235005,
+      "failed_attempts": 15667,
+      "failed_cents": 19587200,
+      "key": "learned",
+      "label": "Learned payday",
+      "net_cents": 629395,
+      "recovered_cents": 864400,
+      "recovered_charges": 226,
+      "recovery_bps": 441,
+      "recovery_model": "no prior signal, learns from the day a retry clears",
+      "signals_learned": 217,
+      "updater_cents": 0,
+      "updater_lookups": 0,
+      "written_off_cents": 18722800,
+      "written_off_charges": 5092
+    },
+    {
+      "attempt_cents": 50310,
+      "attempts": 5318,
+      "by_cause": {
+        "closed": {
+          "cents": 616500,
+          "charges": 165,
+          "recovered_cents": 0,
+          "recovered_charges": 0
+        },
+        "do_not_honor": {
+          "cents": 992100,
+          "charges": 269,
+          "recovered_cents": 0,
+          "recovered_charges": 0
+        },
+        "expired": {
+          "cents": 15024200,
+          "charges": 4058,
+          "recovered_cents": 7114600,
+          "recovered_charges": 1964
+        },
+        "insufficient_funds": {
+          "cents": 2954400,
+          "charges": 826,
+          "recovered_cents": 0,
+          "recovered_charges": 0
+        }
+      },
+      "ceiling_bps": 6432,
+      "charges": 61961,
+      "cost_cents": 71582,
+      "failed_attempts": 3354,
+      "failed_cents": 19587200,
+      "key": "updater_only",
+      "label": "Account updater, no retry",
+      "net_cents": 7043018,
+      "recovered_cents": 7114600,
+      "recovered_charges": 1964,
+      "recovery_bps": 3632,
+      "recovery_model": "expiry only",
+      "signals_learned": 0,
+      "updater_cents": 21272,
+      "updater_lookups": 5318,
+      "written_off_cents": 12472600,
+      "written_off_charges": 3354
+    },
+    {
+      "attempt_cents": 64455,
+      "attempts": 6902,
+      "by_cause": {
+        "closed": {
+          "cents": 616500,
+          "charges": 165,
+          "recovered_cents": 0,
+          "recovered_charges": 0
+        },
+        "do_not_honor": {
+          "cents": 992100,
+          "charges": 269,
+          "recovered_cents": 992100,
+          "recovered_charges": 269
+        },
+        "expired": {
+          "cents": 15024200,
+          "charges": 4058,
+          "recovered_cents": 7114600,
+          "recovered_charges": 1964
+        },
+        "insufficient_funds": {
+          "cents": 2954400,
+          "charges": 826,
+          "recovered_cents": 1360800,
+          "recovered_charges": 372
+        }
+      },
+      "ceiling_bps": 8559,
+      "charges": 61961,
+      "cost_cents": 85727,
+      "failed_attempts": 4297,
+      "failed_cents": 19587200,
+      "key": "updater_code_38",
+      "label": "Updater plus code aware at 38pct",
+      "net_cents": 9381773,
+      "recovered_cents": 9467500,
+      "recovered_charges": 2605,
+      "recovery_bps": 4834,
+      "recovery_model": "both channels",
+      "signals_learned": 0,
+      "updater_cents": 21272,
+      "updater_lookups": 5318,
+      "written_off_cents": 10119700,
+      "written_off_charges": 2713
+    },
+    {
+      "attempt_cents": 55005,
+      "attempts": 6426,
+      "by_cause": {
+        "closed": {
+          "cents": 616500,
+          "charges": 165,
+          "recovered_cents": 0,
+          "recovered_charges": 0
+        },
+        "do_not_honor": {
+          "cents": 992100,
+          "charges": 269,
+          "recovered_cents": 992100,
+          "recovered_charges": 269
+        },
+        "expired": {
+          "cents": 15024200,
+          "charges": 4058,
+          "recovered_cents": 7114600,
+          "recovered_charges": 1964
+        },
+        "insufficient_funds": {
+          "cents": 2954400,
+          "charges": 826,
+          "recovered_cents": 1901400,
+          "recovered_charges": 526
+        }
+      },
+      "ceiling_bps": 9048,
+      "charges": 61961,
+      "cost_cents": 76277,
+      "failed_attempts": 3667,
+      "failed_cents": 19587200,
+      "key": "updater_code_100",
+      "label": "Updater plus code aware at 100pct",
+      "net_cents": 9931823,
+      "recovered_cents": 10008100,
+      "recovered_charges": 2759,
+      "recovery_bps": 5110,
+      "recovery_model": "both channels, signal ceiling",
+      "signals_learned": 0,
+      "updater_cents": 21272,
+      "updater_lookups": 5318,
+      "written_off_cents": 9579100,
+      "written_off_charges": 2559
+    },
+    {
+      "attempt_cents": 79770,
+      "attempts": 6413,
+      "by_cause": {
+        "closed": {
+          "cents": 616500,
+          "charges": 165,
+          "recovered_cents": 0,
+          "recovered_charges": 0
+        },
+        "do_not_honor": {
+          "cents": 992100,
+          "charges": 269,
+          "recovered_cents": 992100,
+          "recovered_charges": 269
+        },
+        "expired": {
+          "cents": 15024200,
+          "charges": 4058,
+          "recovered_cents": 0,
+          "recovered_charges": 0
+        },
+        "insufficient_funds": {
+          "cents": 2954400,
+          "charges": 826,
+          "recovered_cents": 2954400,
+          "recovered_charges": 826
+        }
+      },
+      "ceiling_bps": 3568,
+      "charges": 61961,
+      "cost_cents": 79770,
+      "failed_attempts": 5318,
+      "failed_cents": 19587200,
+      "key": "oracle",
+      "label": "Oracle: retry on the exact clearing day",
+      "net_cents": 3866730,
+      "recovered_cents": 3946500,
+      "recovered_charges": 1095,
+      "recovery_bps": 2015,
+      "recovery_model": "retry only, perfect timing",
+      "signals_learned": 0,
+      "updater_cents": 0,
+      "updater_lookups": 0,
+      "written_off_cents": 15640700,
+      "written_off_charges": 4223
+    },
+    {
+      "attempt_cents": 50310,
+      "attempts": 6413,
+      "by_cause": {
+        "closed": {
+          "cents": 616500,
+          "charges": 165,
+          "recovered_cents": 0,
+          "recovered_charges": 0
+        },
+        "do_not_honor": {
+          "cents": 992100,
+          "charges": 269,
+          "recovered_cents": 992100,
+          "recovered_charges": 269
+        },
+        "expired": {
+          "cents": 15024200,
+          "charges": 4058,
+          "recovered_cents": 7114600,
+          "recovered_charges": 1964
+        },
+        "insufficient_funds": {
+          "cents": 2954400,
+          "charges": 826,
+          "recovered_cents": 2954400,
+          "recovered_charges": 826
+        }
+      },
+      "ceiling_bps": 10000,
+      "charges": 61961,
+      "cost_cents": 71582,
+      "failed_attempts": 3354,
+      "failed_cents": 19587200,
+      "key": "oracle_all",
+      "label": "Oracle with both channels",
+      "net_cents": 10989518,
+      "recovered_cents": 11061100,
+      "recovered_charges": 3059,
+      "recovery_bps": 5647,
+      "recovery_model": "updater plus perfect timing, the ceiling",
+      "signals_learned": 0,
+      "updater_cents": 21272,
+      "updater_lookups": 5318,
+      "written_off_cents": 8526100,
+      "written_off_charges": 2259
+    }
+  ],
+  "seed": 20261204,
+  "window_sweep": [
+    {
+      "attempts": 5318,
+      "failed_attempts": 5318,
+      "if_cents": 2954400,
+      "if_recovered_cents": 0,
+      "if_recovery_bps": 0,
+      "offset_days": 0,
+      "recovered_cents": 0,
+      "recovered_charges": 0,
+      "recovery_bps": 0
+    },
+    {
+      "attempts": 10636,
+      "failed_attempts": 10623,
+      "if_cents": 2954400,
+      "if_recovered_cents": 62700,
+      "if_recovery_bps": 212,
+      "offset_days": 1,
+      "recovered_cents": 62700,
+      "recovered_charges": 13,
+      "recovery_bps": 32
+    },
+    {
+      "attempts": 10636,
+      "failed_attempts": 10578,
+      "if_cents": 2954400,
+      "if_recovered_cents": 136700,
+      "if_recovery_bps": 463,
+      "offset_days": 2,
+      "recovered_cents": 232200,
+      "recovered_charges": 58,
+      "recovery_bps": 119
+    },
+    {
+      "attempts": 10636,
+      "failed_attempts": 10524,
+      "if_cents": 2954400,
+      "if_recovered_cents": 226400,
+      "if_recovery_bps": 766,
+      "offset_days": 3,
+      "recovered_cents": 434800,
+      "recovered_charges": 112,
+      "recovery_bps": 222
+    },
+    {
+      "attempts": 10636,
+      "failed_attempts": 10413,
+      "if_cents": 2954400,
+      "if_recovered_cents": 391000,
+      "if_recovery_bps": 1323,
+      "offset_days": 5,
+      "recovered_cents": 856700,
+      "recovered_charges": 223,
+      "recovery_bps": 437
+    },
+    {
+      "attempts": 10636,
+      "failed_attempts": 10279,
+      "if_cents": 2954400,
+      "if_recovered_cents": 615200,
+      "if_recovery_bps": 2082,
+      "offset_days": 7,
+      "recovered_cents": 1350300,
+      "recovered_charges": 357,
+      "recovery_bps": 689
+    },
+    {
+      "attempts": 10636,
+      "failed_attempts": 10130,
+      "if_cents": 2954400,
+      "if_recovered_cents": 910300,
+      "if_recovery_bps": 3081,
+      "offset_days": 10,
+      "recovered_cents": 1902400,
+      "recovered_charges": 506,
+      "recovery_bps": 971
+    },
+    {
+      "attempts": 10636,
+      "failed_attempts": 10022,
+      "if_cents": 2954400,
+      "if_recovered_cents": 1289500,
+      "if_recovery_bps": 4365,
+      "offset_days": 14,
+      "recovered_cents": 2281600,
+      "recovered_charges": 614,
+      "recovery_bps": 1165
+    },
+    {
+      "attempts": 10636,
+      "failed_attempts": 9928,
+      "if_cents": 2954400,
+      "if_recovered_cents": 1608100,
+      "if_recovery_bps": 5443,
+      "offset_days": 18,
+      "recovered_cents": 2600200,
+      "recovered_charges": 708,
+      "recovery_bps": 1327
+    },
+    {
+      "attempts": 10636,
+      "failed_attempts": 9841,
+      "if_cents": 2954400,
+      "if_recovered_cents": 1901400,
+      "if_recovery_bps": 6436,
+      "offset_days": 21,
+      "recovered_cents": 2893500,
+      "recovered_charges": 795,
+      "recovery_bps": 1477
+    },
+    {
+      "attempts": 10636,
+      "failed_attempts": 9731,
+      "if_cents": 2954400,
+      "if_recovered_cents": 2283400,
+      "if_recovery_bps": 7729,
+      "offset_days": 25,
+      "recovered_cents": 3275500,
+      "recovered_charges": 905,
+      "recovery_bps": 1672
+    },
+    {
+      "attempts": 10636,
+      "failed_attempts": 9645,
+      "if_cents": 2954400,
+      "if_recovered_cents": 2562800,
+      "if_recovery_bps": 8675,
+      "offset_days": 29,
+      "recovered_cents": 3554900,
+      "recovered_charges": 991,
+      "recovery_bps": 1815
+    }
+  ]
+}

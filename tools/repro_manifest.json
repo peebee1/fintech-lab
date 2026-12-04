@@ -215,5 +215,13 @@
         "byte": ["results/summary.json", "results/summary.md"]
       }
     ]
+  },
+  "artifacts/2026-12-04-dunning-timing/": {
+    "steps": [
+      {
+        "argv": ["python", "-m", "dunning.cli", "bench"],
+        "byte": ["results/summary.json", "results/summary.md"]
+      }
+    ]
   }
 }

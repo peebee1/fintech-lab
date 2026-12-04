@@ -10,16 +10,19 @@ I build agentic commerce and payments systems for a living. This repo is the par
 work that can be made public: the primitives, the failure modes, and the measurements.
 
 <!-- DASHBOARD:START -->
-**39 ships** | **4 day streak** (best 6, as of 2026-12-03) | 24 new artifacts | 15 fixes to existing repos
+**40 ships** | **5 day streak** (best 6, as of 2026-12-04) | 25 new artifacts | 15 fixes to existing repos
 
-Latest: **The dashboard measures its streak against the ledger, not against the clock** (2026-12-03)
+Latest: **A failed charge is a date, not a count** (2026-12-04)
 
-> On 2026-12-04 the committed 3 day streak rendered as 0 and CI went red on a repo nobody touched, because the dashboard measured the streak against date.today(). The streak is now measured to the last ship, labelled with that date, and 6 tests fail if anything in the render path reads the clock.
+> On 6,000 synthetic card-on-file subscribers and 61,961 monthly charges, 5,318 charges failed for USD 195,872. Six retries inside the first week recovered 20.82 percent of the insufficient funds class; one retry on day 21 recovered 64.36 percent with a third of the declines. A payday calendar recovered the identical USD 19,014 as a blind day-21 retry and saved 861 declines, so the calendar buys efficiency, not reach. No ladder touched the 76.31 percent of failed value that is an expired card: the update channel recovered 47.35 percent of that class and lifted the book from 14.77 to 51.10 percent. Learning a payday after the fact found a signal for 217 of 6,000 subscribers and moved the total 0.04 points. 48 tests, gate green at 1,395 python lines, both results files re-derived by tools/repro.py.
+
+[Code and results](https://github.com/peebee1/fintech-lab/tree/main/artifacts/2026-12-04-dunning-timing)
 
 ## Shipped
 
 | Date | Artifact | Claim | Tests | Score |
 |---|---|---|---|---|
+| 2026-12-04 | [A failed charge is a date, not a count](artifacts/2026-12-04-dunning-timing/) | On 6,000 synthetic card-on-file subscribers and 61,961 monthly charges, 5,318 charges failed for USD 195,872. Six retries inside the first week recovered 20.82 percent of the insufficient funds class; one retry on day 21 recovered 64.36 percent with a third of the declines. A payday calendar recovered the identical USD 19,014 as a blind day-21 retry and saved 861 declines, so the calendar buys efficiency, not reach. No ladder touched the 76.31 percent of failed value that is an expired card: the update channel recovered 47.35 percent of that class and lifted the book from 14.77 to 51.10 percent. Learning a payday after the fact found a signal for 217 of 6,000 subscribers and moved the total 0.04 points. 48 tests, gate green at 1,395 python lines, both results files re-derived by tools/repro.py. | 48 passed | 4.30 |
 | 2026-12-03 | [The dashboard measures its streak against the ledger, not against the clock](tools/render_readme.py) | On 2026-12-04 the committed 3 day streak rendered as 0 and CI went red on a repo nobody touched, because the dashboard measured the streak against date.today(). The streak is now measured to the last ship, labelled with that date, and 6 tests fail if anything in the render path reads the clock. | 978 passed | n/a |
 | 2026-12-02 | [Vendor bank change verified on the event, not the amount](artifacts/2026-12-02-vendor-bank-change/) | A bank change and a first payment are events, and the control that verifies them has to key on the event: an amount threshold is defeated by splitting the payment, and a domain check is defeated by the vendor's own compromised mailbox. | 31 passed | 4.75 |
 | 2026-12-01 | [The public surface check reads the whole account, not the list it wrote itself](tools/repo_meta.py) | --live asked GitHub only about repos that were already declared, so a repo promoted yesterday passed with an empty description and no topics. It now enumerates all 11 public repos, names the unlisted one, and reads a rate limit as no verdict instead of a deleted repo. | 941 passed | n/a |

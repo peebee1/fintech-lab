@@ -2,7 +2,7 @@
   "version": 1,
   "repo": "peebee1/fintech-lab",
   "started": "2026-10-23",
-  "sequence": 28,
+  "sequence": 29,
   "shipped": [
     {
       "date": "2026-10-23",
@@ -638,6 +638,22 @@
         "failed": 0
       },
       "url": "",
+      "promoted": false
+    },
+    {
+      "date": "2026-12-04",
+      "id": "dunning-timing",
+      "lane": "build",
+      "title": "A failed charge is a date, not a count",
+      "thesis": "On 6,000 synthetic card-on-file subscribers and 61,961 monthly charges, 5,318 charges failed for USD 195,872. Six retries inside the first week recovered 20.82 percent of the insufficient funds class; one retry on day 21 recovered 64.36 percent with a third of the declines. A payday calendar recovered the identical USD 19,014 as a blind day-21 retry and saved 861 declines, so the calendar buys efficiency, not reach. No ladder touched the 76.31 percent of failed value that is an expired card: the update channel recovered 47.35 percent of that class and lifted the book from 14.77 to 51.10 percent. Learning a payday after the fact found a signal for 217 of 6,000 subscribers and moved the total 0.04 points. 48 tests, gate green at 1,395 python lines, both results files re-derived by tools/repro.py.",
+      "path": "artifacts/2026-12-04-dunning-timing/",
+      "theme": "billing",
+      "score": 4.3,
+      "tests": {
+        "passed": 48,
+        "failed": 0
+      },
+      "url": "https://github.com/peebee1/fintech-lab/tree/main/artifacts/2026-12-04-dunning-timing",
       "promoted": false
     }
   ],

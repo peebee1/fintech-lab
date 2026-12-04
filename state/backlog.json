@@ -546,6 +546,27 @@
       "added": "2026-12-02",
       "shipped": "2026-12-02",
       "artifact": "artifacts/2026-12-02-vendor-bank-change/"
+    },
+    {
+      "id": "dunning-timing",
+      "title": "Dunning retry timing priced against the payday and the card expiry",
+      "thesis": "A failed charge is a date, not a count. The retry window decides the reach and the retry count does not, and the card expiry is a calendar step that no ladder can touch.",
+      "theme": "billing",
+      "type": "artifact",
+      "status": "shipped",
+      "scores": {
+        "s1": 4,
+        "s2": 4,
+        "s3": 4,
+        "s4": 5,
+        "s5": 5,
+        "s6": 5,
+        "s7": 4
+      },
+      "notes": "Queue was empty: every backlog item was shipped or parked and every hardening item was shipped, so this was scored and built in the same run. Shipped 2026-12-04, scored 4.30, promotion candidate. 6,000 synthetic card-on-file subscribers, 12 billing cycles, 61,961 charges, USD 2,243,619 billed, 5,318 charges failed for USD 195,872, 8.58 percent of charges. Classes: insufficient funds 826 charges USD 29,544, do not honor 269 USD 9,921, expired card 4,058 USD 150,242 (76.31 percent of failures), closed 165 USD 6,165. One retry sweep on the same failures: +2 4.63 percent of the insufficient funds class, +5 13.23, +7 20.82, +14 43.65, +21 64.36, +29 86.75. 36.31 percent of the class needs 22 days or more and only 19.12 percent clears inside a week. Ladder d0 +2 +5 recovers 4.37 percent of all failed value on 15,896 declines, the six attempt ladder 6.89 on 31,502, one retry at +21 14.77 on 9,841. The payday policy recovers the identical USD 19,014 of insufficient funds as the blind day-21 retry, 64.35 percent, on 8,980 declines against 9,841, so the calendar buys 861 fewer declines and no extra money. Code aware at full payday knowledge ties the day-21 retry too, USD 28,935, on 6,426 declines, because the do not honor class clears in 2 to 9 days and two attempts at +3 and +9 cover 100 percent against 74.09 for the six attempt ladder. Account updater alone recovers 36.32 percent, 47.35 percent of the expired class; updater plus code aware reaches 51.10 percent of all failed value against 56.47 for the oracle. Learning the payday from clears found a signal for 217 of 6,000 subscribers and moved 4.37 to 4.41 percent. Inverting update channel coverage on an identical book moves its gain by USD 2,614, 3.7 percent, so reach matters and issuer composition does not. 48 tests, gate green at 1,395 python lines, both results files re-derived by tools/repro.py. S2 scored 4, not 5, because the ground truth is a clearing date per charge rather than a labelled classifier, so there is no precision and recall pair.",
+      "added": "2026-12-04",
+      "shipped": "2026-12-04",
+      "artifact": "artifacts/2026-12-04-dunning-timing/"
     }
   ]
 }
