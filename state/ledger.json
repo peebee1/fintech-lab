@@ -655,6 +655,22 @@
       },
       "url": "https://github.com/peebee1/fintech-lab/tree/main/artifacts/2026-12-04-dunning-timing",
       "promoted": false
+    },
+    {
+      "date": "2026-12-05",
+      "id": "h-gate-counts",
+      "lane": "harden",
+      "title": "The gate that runs every suite twice could not read a test count",
+      "thesis": "pyproject sets addopts = -q and gate.py passed another -q, which stacked into -qq, so pytest printed progress dots and no summary line. G2 reported that dot row as its result, its determinism check compared two dot rows, and the N passed the dashboard publishes for 25 artifacts was typed into state/ledger.json with no command that ever read it back. The gate now parses passed, failed, skipped and errors, compares counts across the two runs instead of a line that carries the duration, and gate.py --ledger re-collects all 25 published counts: 25 agree, 989 artifact tests, and a ledger edited from 48 to 47 exits 1 naming the entry.",
+      "path": "tools/gate.py",
+      "theme": "trust",
+      "score": null,
+      "tests": {
+        "passed": 1037,
+        "failed": 0
+      },
+      "url": "",
+      "promoted": false
     }
   ],
   "parked": [],

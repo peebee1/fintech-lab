@@ -7,6 +7,8 @@ Exit code 1 means park it, do not push.
 Usage:
     python3 tools/gate.py artifacts/2026-10-23-recon
     python3 tools/gate.py artifacts/2026-10-23-recon --json
+    python3 tools/gate.py --ledger            # published test counts vs the suites
+    python3 tools/gate.py --ledger state/ledger.json --json
 """
 
 from __future__ import annotations
@@ -141,34 +143,167 @@ def check_portable(base: Path) -> tuple[bool, str]:
     return True, "no network or vendor dependencies in code"
 
 
+PYTEST_FLAGS = ["-o", "addopts=--import-mode=importlib", "-q"]
+
+COUNT_PATTERNS = {
+    "passed": re.compile(r"(\d+) passed"),
+    "failed": re.compile(r"(\d+) failed"),
+    "skipped": re.compile(r"(\d+) skipped"),
+    "errors": re.compile(r"(\d+) errors?"),
+}
+
+
+def summary_line(text: str) -> str:
+    lines = [line.strip() for line in text.strip().splitlines() if line.strip()]
+    return lines[-1] if lines else ""
+
+
+def parse_summary(line: str) -> dict[str, int]:
+    """Read the counts out of a pytest summary line.
+
+    The gate compares two runs to catch nondeterminism, so it has to compare
+    counts, not text: the duration on the summary line differs every run. It
+    also has to see the counts at all. The lab sets `addopts = "-q"`, so a
+    second `-q` stacked it into `-qq` and the summary line disappeared, which
+    left the gate comparing progress dots and reporting them as its result.
+    """
+    return {
+        name: int(match.group(1)) if (match := pattern.search(line)) else 0
+        for name, pattern in COUNT_PATTERNS.items()
+    }
+
+
+def pytest_run(base: Path, extra: list[str] | None = None) -> tuple[int, str]:
+    proc = subprocess.run(
+        ["uv", "run", "--project", str(ROOT), "pytest", *PYTEST_FLAGS, *(extra or []), str(base)],
+        cwd=ROOT, capture_output=True, text=True, timeout=600,
+    )
+    return proc.returncode, proc.stdout + proc.stderr
+
+
 def run_tests(base: Path) -> tuple[bool, str]:
     if not (base / "tests").is_dir():
         return False, "no tests/ directory"
 
-    def once() -> tuple[int, str]:
-        proc = subprocess.run(
-            ["uv", "run", "--project", str(ROOT), "pytest", "-q", str(base)],
-            cwd=ROOT, capture_output=True, text=True, timeout=600,
-        )
-        tail = (proc.stdout + proc.stderr).strip().splitlines()
-        return proc.returncode, tail[-1] if tail else ""
+    runs: list[dict[str, int]] = []
+    for attempt in (1, 2):
+        code, text = pytest_run(base)
+        counts = parse_summary(summary_line(text))
+        if code != 0:
+            return False, f"tests failed on run {attempt}: {summary_line(text) or 'no summary line'}"
+        if not any(counts.values()):
+            return False, f"run {attempt} collected nothing: {summary_line(text) or 'no summary line'}"
+        runs.append(counts)
 
-    code_one, line_one = once()
-    if code_one != 0:
-        return False, f"tests failed: {line_one}"
-    code_two, line_two = once()
-    if code_two != 0:
-        return False, f"tests failed on rerun: {line_two}"
-    if line_one != line_two:
-        return False, f"nondeterministic summary: '{line_one}' then '{line_two}'"
-    return True, line_one
+    first, second = runs
+    if first != second:
+        return False, f"nondeterministic counts: {first} on run 1, {second} on run 2"
+    return True, (
+        f"{first['passed']} passed, {first['failed']} failed, {first['skipped']} skipped, "
+        "identical on both runs"
+    )
+
+
+def collect_tests(base: Path) -> tuple[int | None, str]:
+    """How many tests does this directory collect? No run, no side effects."""
+    proc = subprocess.run(
+        ["uv", "run", "--project", str(ROOT), "pytest", *PYTEST_FLAGS, "--collect-only", str(base)],
+        cwd=ROOT, capture_output=True, text=True, timeout=600,
+    )
+    text = proc.stdout + proc.stderr
+    match = re.search(r"(\d+) tests? collected", text)
+    if match:
+        return int(match.group(1)), ""
+    if proc.returncode == 5:
+        return 0, ""  # pytest's own "no tests collected"
+    return None, summary_line(text) or f"pytest exited {proc.returncode}"
+
+
+def check_ledger(ledger_path: Path | None = None) -> tuple[bool, list[str], str]:
+    """Compare every test count the dashboard publishes with the suite it describes.
+
+    The dashboard prints "N passed" for every ship, read from state/ledger.json,
+    and no committed command had ever read that number back. The count in a
+    ledger entry is typed by whoever wrote the entry, so a suite that grew, a
+    file that stopped collecting, or a copy and paste from the previous ship all
+    publish silently. This collects each suite and names the drift.
+    """
+    path = ledger_path or ROOT / "state" / "ledger.json"
+    ledger = json.loads(path.read_text(encoding="utf-8"))
+    failures: list[str] = []
+    published: set[str] = set()
+    agreed = 0
+    total = 0
+
+    for entry in ledger.get("shipped", []):
+        rel = entry.get("path", "")
+        if not rel.startswith("artifacts/"):
+            continue
+        published.add(rel.rstrip("/"))
+        base = (ROOT / rel).resolve()
+        recorded = (entry.get("tests") or {}).get("passed")
+        if not base.is_dir():
+            failures.append(f"{entry['id']}: directory {rel.rstrip('/')} does not exist")
+            continue
+        if recorded is None:
+            failures.append(f"{entry['id']}: no tests.passed recorded, so nothing is published to check")
+            continue
+        collected, error = collect_tests(base)
+        if collected is None:
+            failures.append(f"{entry['id']}: collection failed: {error}")
+            continue
+        total += collected
+        if collected != recorded:
+            failures.append(
+                f"{entry['id']}: ledger publishes {recorded} tests, suite collects {collected}"
+            )
+        else:
+            agreed += 1
+
+    artifacts_root = ROOT / "artifacts"
+    on_disk = (
+        {f"artifacts/{p.name}" for p in artifacts_root.iterdir() if p.is_dir()}
+        if artifacts_root.is_dir() else set()
+    )
+    for orphan in sorted(on_disk - published):
+        failures.append(f"{orphan}: artifact directory has no ledger entry")
+
+    detail = (
+        f"{agreed} of {len(published)} published counts agree, "
+        f"{total} artifact tests collected"
+    )
+    return not failures, failures, detail
 
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("path")
+    ap.add_argument("path", nargs="?", help="artifact directory, or the ledger file with --ledger")
+    ap.add_argument("--ledger", nargs="?", const="", default=None,
+                    help="check the test counts published in state/ledger.json against the suites")
     ap.add_argument("--json", action="store_true")
     args = ap.parse_args()
+
+    if args.ledger is not None:
+        ledger_path = Path(args.ledger).expanduser() if args.ledger else None
+        ok, failures, detail = check_ledger(ledger_path)
+        if args.json:
+            print(json.dumps(
+                {
+                    "ledger": str(ledger_path or ROOT / "state" / "ledger.json"),
+                    "passed": ok,
+                    "detail": detail,
+                    "failures": failures,
+                },
+                indent=2,
+            ))
+        else:
+            print(f"{'PASS' if ok else 'FAIL'}  ledger counts  {detail}")
+            for item in failures:
+                print(f"      {item}")
+        sys.exit(0 if ok else 1)
+
+    if not args.path:
+        ap.error("give an artifact directory, or --ledger")
 
     base = Path(args.path).expanduser().resolve()
     if not base.is_dir():

@@ -27,3 +27,4 @@ Fixes to the repos people already see. Priority is impact x confidence / effort,
 | fintech-lab | Make the lab re-derive its own committed numbers in CI |
 | fintech-lab | A new public repo passes the surface check until someone declares it |
 | fintech-lab | The dashboard measures its streak against the ledger, not against the clock |
+| fintech-lab | The gate could not read the test count it ran |
