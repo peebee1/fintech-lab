@@ -57,6 +57,11 @@
       "repo": "correspondent-fees",
       "description": "The charge code is a cost allocation, not a cost. A replay of 2,000 cross-border supplier invoices that prices OUR, SHA and BEN on the payer's ledger and on what the supplier actually receives.",
       "topics": ["correspondent-banking", "cross-border", "fintech", "payments", "python", "remittance", "swift"]
+    },
+    {
+      "repo": "vendor-bank-change",
+      "description": "Verify a vendor bank change on the event, not the amount. 120 synthetic payment diversions scored against eight accounts payable controls: an amount threshold catches 7.81 percent of the value, an event keyed callback catches 97.78 percent.",
+      "topics": ["accounts-payable", "bec-fraud", "fintech", "fraud", "payments", "python", "security"]
     }
   ]
 }

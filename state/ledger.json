@@ -622,7 +622,10 @@
         "failed": 0
       },
       "url": "https://github.com/peebee1/fintech-lab/tree/main/artifacts/2026-12-02-vendor-bank-change",
-      "promoted": false
+      "promoted": true,
+      "promoted_url": "https://github.com/peebee1/vendor-bank-change",
+      "promoted_date": "2026-12-06",
+      "promoted_tests": 31
     },
     {
       "date": "2026-12-03",
