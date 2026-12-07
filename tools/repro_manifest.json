@@ -223,5 +223,13 @@
         "byte": ["results/summary.json", "results/summary.md"]
       }
     ]
+  },
+  "artifacts/2026-12-07-ach-returns/": {
+    "steps": [
+      {
+        "argv": ["python", "-m", "achreturns.cli", "bench"],
+        "byte": ["results/summary.json", "results/summary.md"]
+      }
+    ]
   }
 }

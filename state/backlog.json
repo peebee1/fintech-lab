@@ -567,6 +567,27 @@
       "added": "2026-12-04",
       "shipped": "2026-12-04",
       "artifact": "artifacts/2026-12-04-dunning-timing/"
+    },
+    {
+      "id": "ach-return-rate",
+      "title": "An unauthorized return rate is a ratio, not a risk score",
+      "thesis": "The compliance number is unauthorized returns over debits, so every control that removes debits without removing returns makes it worse, and the cheapest way to improve it is to add debits.",
+      "theme": "payments",
+      "type": "artifact",
+      "status": "shipped",
+      "scores": {
+        "s1": 5,
+        "s2": 5,
+        "s3": 4,
+        "s4": 4,
+        "s5": 5,
+        "s6": 5,
+        "s7": 4
+      },
+      "notes": "Queue was empty: every backlog item was shipped or parked and every hardening item was shipped, so this was scored and built in the same run. Shipped 2026-12-07, scored 4.60. 6,000 synthetic ACH payers, 36,000 monthly debits, USD 1,868,674.26 billed, USD 1,742,007.98 collected. Returns: insufficient funds 1,840 (5.11 percent, USD 94,016.76), closed account 50 (USD 2,597.10), unauthorized 562 (1.56 percent, USD 30,052.42) from 253 payers, so 309 of the 562 are repeats. 556 stale mandates, 81 revocations during the horizon, 23 never authorized, 1,069 new payers. Block after first unauthorized: 0.72 percent, 253 returns, 682 debits blocked, USD 19,329.99 forgone, net -USD 17,960.25, USD 213.81 per basis point. Block repeats plus three retries: 0.64 percent, +USD 30,218.24, -USD 328.46 per point. Retry insufficient funds alone: 1.41 percent and +USD 48,367.84, of which 10 of the 15 basis points come from 2,804 failed attempts that count as debits. Retry unauthorized too: 3.07 percent, numerator doubles, -USD 2,146.84. New payer screen: 1.65 percent, 9 basis points worse, removes 4,263 insufficient funds and 39 unauthorized, forgone USD 207,785.12. Value cap: 1.57 percent, removes 1.35 percent of debits and 1.07 percent of returns. Mandate age is a weak proxy: over three years removes 5,826 debits at a 2.85 percent cohort rate for 1.31 percent overall, USD 11,327.80 per point. Tolerating repeats is linear: 1 return 0.72, 2 0.99, 3 1.20, 4 1.37. Cheapest compliant: block repeats plus phone reconfirmation, 0.29 percent, USD 61,383.68 forgone, USD 483.34 per point. Oracle 0.00 percent but forgone USD 49,456.75 to avoid USD 30,052.42 of returns and net -USD 46,842.99, so a payer level block costs more than the problem. Ratio identity (R - r - confirmed + added) / (N - d + retries) asserted for all 13 policies, 9 invariants hold. 40 tests, gate green at 1,360 python lines, both results files re-derived by tools/repro.py. S3 scored 4: the mechanics are known to operators, the measured end to end version is not published.",
+      "added": "2026-12-07",
+      "shipped": "2026-12-07",
+      "artifact": "artifacts/2026-12-07-ach-returns/"
     }
   ]
 }

@@ -40,3 +40,4 @@ Run `python3 tools/select.py` for the selector's pick, including the anti repeti
 | shipped | Duplicate invoice detection priced against the recurring bill it resembles | payables |
 | shipped | Vendor bank change verified on the event, not the amount | fraud |
 | shipped | Dunning retry timing priced against the payday and the card expiry | billing |
+| shipped | An unauthorized return rate is a ratio, not a risk score | payments |

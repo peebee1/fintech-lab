@@ -1,0 +1,1196 @@
+{
+  "book": {
+    "affected_customers": 253,
+    "billed_cents": 186867426,
+    "classes": [
+      {
+        "cents": 9401676,
+        "count": 1840,
+        "key": "r01"
+      },
+      {
+        "cents": 259710,
+        "count": 50,
+        "key": "r02"
+      },
+      {
+        "cents": 3005242,
+        "count": 562,
+        "key": "r05"
+      }
+    ],
+    "customers": 6000,
+    "debits": 36000,
+    "never_authorized": 23,
+    "new_payers": 1069,
+    "r05_cents": 3005242,
+    "rate_bps": 156,
+    "revoking_customers": 81,
+    "settled_cents": 174200798,
+    "stale_customers": 556
+  },
+  "cap_sweep": [
+    {
+      "cap": 1,
+      "forgone_cents": 1932999,
+      "r05": 253,
+      "rate_bps": 72,
+      "reduction_bps": 84,
+      "submitted": 35318
+    },
+    {
+      "cap": 2,
+      "forgone_cents": 52944,
+      "r05": 355,
+      "rate_bps": 99,
+      "reduction_bps": 57,
+      "submitted": 35774
+    },
+    {
+      "cap": 3,
+      "forgone_cents": 0,
+      "r05": 432,
+      "rate_bps": 120,
+      "reduction_bps": 36,
+      "submitted": 35868
+    },
+    {
+      "cap": 4,
+      "forgone_cents": 0,
+      "r05": 494,
+      "rate_bps": 137,
+      "reduction_bps": 19,
+      "submitted": 35931
+    }
+  ],
+  "ceiling_bps": 50,
+  "cheapest_compliant": "repeats_phone",
+  "cohorts": [
+    {
+      "blocked_debits": 4302,
+      "blocked_r05": 39,
+      "book_rate_bps": 156,
+      "cohort_rate_bps": 91,
+      "identity_holds": true,
+      "key": "new_payer_screen",
+      "label": "Decline new payers with a tight balance",
+      "moves_against": true,
+      "rate_bps": 165
+    },
+    {
+      "blocked_debits": 486,
+      "blocked_r05": 6,
+      "book_rate_bps": 156,
+      "cohort_rate_bps": 123,
+      "identity_holds": true,
+      "key": "amount_cap",
+      "label": "Review debits over USD 150",
+      "moves_against": true,
+      "rate_bps": 157
+    },
+    {
+      "blocked_debits": 5826,
+      "blocked_r05": 166,
+      "book_rate_bps": 156,
+      "cohort_rate_bps": 285,
+      "identity_holds": true,
+      "key": "block_3y",
+      "label": "Stop debiting mandates older than three years",
+      "moves_against": false,
+      "rate_bps": 131
+    },
+    {
+      "blocked_debits": 10464,
+      "blocked_r05": 297,
+      "book_rate_bps": 156,
+      "cohort_rate_bps": 284,
+      "identity_holds": true,
+      "key": "block_2y",
+      "label": "Stop debiting mandates older than two years",
+      "moves_against": false,
+      "rate_bps": 104
+    },
+    {
+      "blocked_debits": 682,
+      "blocked_r05": 309,
+      "book_rate_bps": 156,
+      "cohort_rate_bps": 4531,
+      "identity_holds": true,
+      "key": "block_repeats",
+      "label": "Block after the first unauthorized return",
+      "moves_against": false,
+      "rate_bps": 72
+    }
+  ],
+  "horizon_cycles": 6,
+  "invariants": {
+    "a_block_never_invents_a_settlement": true,
+    "book_classes_sum": true,
+    "campaign_reach_is_monotone": true,
+    "cohort_identity": true,
+    "debits_accounted": true,
+    "oracle_is_the_floor": true,
+    "preemptive_follows_the_cohort": true,
+    "rates_reported": true,
+    "ratio_identity": true,
+    "retry_leaves_the_numerator": true,
+    "retry_r05_doubles": true
+  },
+  "mandate_sweep": [
+    {
+      "blocked_debits": 19512,
+      "blocked_r05": 406,
+      "cohort_rate_bps": 208,
+      "forgone_cents": 94976233,
+      "net_change_cents": -93859749,
+      "rate_bps": 95,
+      "reduction_bps": 61,
+      "years": 1
+    },
+    {
+      "blocked_debits": 10464,
+      "blocked_r05": 297,
+      "cohort_rate_bps": 284,
+      "forgone_cents": 51430581,
+      "net_change_cents": -50804533,
+      "rate_bps": 104,
+      "reduction_bps": 52,
+      "years": 2
+    },
+    {
+      "blocked_debits": 5826,
+      "blocked_r05": 166,
+      "cohort_rate_bps": 285,
+      "forgone_cents": 28674978,
+      "net_change_cents": -28319496,
+      "rate_bps": 131,
+      "reduction_bps": 25,
+      "years": 3
+    },
+    {
+      "blocked_debits": 2988,
+      "blocked_r05": 88,
+      "cohort_rate_bps": 295,
+      "forgone_cents": 14251632,
+      "net_change_cents": -14066416,
+      "rate_bps": 144,
+      "reduction_bps": 12,
+      "years": 4
+    },
+    {
+      "blocked_debits": 1680,
+      "blocked_r05": 44,
+      "cohort_rate_bps": 262,
+      "forgone_cents": 7609459,
+      "net_change_cents": -7507749,
+      "rate_bps": 151,
+      "reduction_bps": 5,
+      "years": 5
+    }
+  ],
+  "nearest_failing": "repeats_retry",
+  "policies": [
+    {
+      "blocked_cents": 0,
+      "blocked_debits": 0,
+      "blocked_r05": 0,
+      "by_cycle": [
+        {
+          "cycle": 0,
+          "r05": 50,
+          "rate_bps": 83,
+          "settled": 5630,
+          "submitted": 6000
+        },
+        {
+          "cycle": 1,
+          "r05": 70,
+          "rate_bps": 117,
+          "settled": 5646,
+          "submitted": 6000
+        },
+        {
+          "cycle": 2,
+          "r05": 88,
+          "rate_bps": 147,
+          "settled": 5602,
+          "submitted": 6000
+        },
+        {
+          "cycle": 3,
+          "r05": 118,
+          "rate_bps": 197,
+          "settled": 5575,
+          "submitted": 6000
+        },
+        {
+          "cycle": 4,
+          "r05": 102,
+          "rate_bps": 170,
+          "settled": 5589,
+          "submitted": 6000
+        },
+        {
+          "cycle": 5,
+          "r05": 134,
+          "rate_bps": 223,
+          "settled": 5506,
+          "submitted": 6000
+        }
+      ],
+      "campaign_cents": 0,
+      "compliant": false,
+      "cost_per_bp_cents": null,
+      "fees_cents": 1152000,
+      "forgone_cents": 0,
+      "key": "submit_all",
+      "label": "Submit every debit",
+      "net_cents": 172190598,
+      "net_change_cents": 0,
+      "note": "the default",
+      "r05": 562,
+      "rate_bps": 156,
+      "reduction_bps": 0,
+      "retries": 0,
+      "return_fees_cents": 858200,
+      "returns": {
+        "r01": 1840,
+        "r02": 50,
+        "r05": 562
+      },
+      "settled": 33548,
+      "settled_cents": 174200798,
+      "submitted": 36000
+    },
+    {
+      "blocked_cents": 22482096,
+      "blocked_debits": 4302,
+      "blocked_r05": 39,
+      "by_cycle": [
+        {
+          "cycle": 0,
+          "r05": 46,
+          "rate_bps": 87,
+          "settled": 4973,
+          "submitted": 5283
+        },
+        {
+          "cycle": 1,
+          "r05": 65,
+          "rate_bps": 123,
+          "settled": 4988,
+          "submitted": 5283
+        },
+        {
+          "cycle": 2,
+          "r05": 82,
+          "rate_bps": 155,
+          "settled": 4936,
+          "submitted": 5283
+        },
+        {
+          "cycle": 3,
+          "r05": 111,
+          "rate_bps": 210,
+          "settled": 4896,
+          "submitted": 5283
+        },
+        {
+          "cycle": 4,
+          "r05": 94,
+          "rate_bps": 178,
+          "settled": 4917,
+          "submitted": 5283
+        },
+        {
+          "cycle": 5,
+          "r05": 125,
+          "rate_bps": 237,
+          "settled": 4862,
+          "submitted": 5283
+        }
+      ],
+      "campaign_cents": 0,
+      "compliant": false,
+      "cost_per_bp_cents": null,
+      "fees_cents": 1014336,
+      "forgone_cents": 20778512,
+      "key": "new_payer_screen",
+      "label": "Decline new payers with a tight balance",
+      "net_cents": 151663850,
+      "net_change_cents": -20526748,
+      "note": "affordability control, mandate younger than 120 days and tightness over 0.35",
+      "r05": 523,
+      "rate_bps": 165,
+      "reduction_bps": -9,
+      "retries": 0,
+      "return_fees_cents": 744100,
+      "returns": {
+        "r01": 1555,
+        "r02": 48,
+        "r05": 523
+      },
+      "settled": 29572,
+      "settled_cents": 153422286,
+      "submitted": 31698
+    },
+    {
+      "blocked_cents": 8846748,
+      "blocked_debits": 486,
+      "blocked_r05": 6,
+      "by_cycle": [
+        {
+          "cycle": 0,
+          "r05": 50,
+          "rate_bps": 84,
+          "settled": 5554,
+          "submitted": 5919
+        },
+        {
+          "cycle": 1,
+          "r05": 70,
+          "rate_bps": 118,
+          "settled": 5569,
+          "submitted": 5919
+        },
+        {
+          "cycle": 2,
+          "r05": 88,
+          "rate_bps": 149,
+          "settled": 5526,
+          "submitted": 5919
+        },
+        {
+          "cycle": 3,
+          "r05": 116,
+          "rate_bps": 196,
+          "settled": 5499,
+          "submitted": 5919
+        },
+        {
+          "cycle": 4,
+          "r05": 100,
+          "rate_bps": 169,
+          "settled": 5512,
+          "submitted": 5919
+        },
+        {
+          "cycle": 5,
+          "r05": 132,
+          "rate_bps": 223,
+          "settled": 5430,
+          "submitted": 5919
+        }
+      ],
+      "campaign_cents": 0,
+      "compliant": false,
+      "cost_per_bp_cents": null,
+      "fees_cents": 1136448,
+      "forgone_cents": 8346014,
+      "key": "amount_cap",
+      "label": "Review debits over USD 150",
+      "net_cents": 163869936,
+      "net_change_cents": -8320662,
+      "note": "a value threshold, not a risk one",
+      "r05": 556,
+      "rate_bps": 157,
+      "reduction_bps": -1,
+      "retries": 0,
+      "return_fees_cents": 848400,
+      "returns": {
+        "r01": 1818,
+        "r02": 50,
+        "r05": 556
+      },
+      "settled": 33090,
+      "settled_cents": 165854784,
+      "submitted": 35514
+    },
+    {
+      "blocked_cents": 31200882,
+      "blocked_debits": 5826,
+      "blocked_r05": 166,
+      "by_cycle": [
+        {
+          "cycle": 0,
+          "r05": 33,
+          "rate_bps": 66,
+          "settled": 4738,
+          "submitted": 5029
+        },
+        {
+          "cycle": 1,
+          "r05": 50,
+          "rate_bps": 99,
+          "settled": 4743,
+          "submitted": 5029
+        },
+        {
+          "cycle": 2,
+          "r05": 62,
+          "rate_bps": 123,
+          "settled": 4715,
+          "submitted": 5029
+        },
+        {
+          "cycle": 3,
+          "r05": 85,
+          "rate_bps": 169,
+          "settled": 4677,
+          "submitted": 5029
+        },
+        {
+          "cycle": 4,
+          "r05": 69,
+          "rate_bps": 137,
+          "settled": 4698,
+          "submitted": 5029
+        },
+        {
+          "cycle": 5,
+          "r05": 97,
+          "rate_bps": 193,
+          "settled": 4634,
+          "submitted": 5029
+        }
+      ],
+      "campaign_cents": 0,
+      "compliant": false,
+      "cost_per_bp_cents": 1132780,
+      "fees_cents": 965568,
+      "forgone_cents": 28674978,
+      "key": "block_3y",
+      "label": "Stop debiting mandates older than three years",
+      "net_cents": 143871102,
+      "net_change_cents": -28319496,
+      "note": "pre-emptive on the oldest cohort",
+      "r05": 396,
+      "rate_bps": 131,
+      "reduction_bps": 25,
+      "retries": 0,
+      "return_fees_cents": 689150,
+      "returns": {
+        "r01": 1529,
+        "r02": 44,
+        "r05": 396
+      },
+      "settled": 28205,
+      "settled_cents": 145525820,
+      "submitted": 30174
+    },
+    {
+      "blocked_cents": 55708470,
+      "blocked_debits": 10464,
+      "blocked_r05": 297,
+      "by_cycle": [
+        {
+          "cycle": 0,
+          "r05": 17,
+          "rate_bps": 40,
+          "settled": 4015,
+          "submitted": 4256
+        },
+        {
+          "cycle": 1,
+          "r05": 34,
+          "rate_bps": 80,
+          "settled": 4015,
+          "submitted": 4256
+        },
+        {
+          "cycle": 2,
+          "r05": 43,
+          "rate_bps": 101,
+          "settled": 3988,
+          "submitted": 4256
+        },
+        {
+          "cycle": 3,
+          "r05": 51,
+          "rate_bps": 120,
+          "settled": 3979,
+          "submitted": 4256
+        },
+        {
+          "cycle": 4,
+          "r05": 55,
+          "rate_bps": 129,
+          "settled": 3982,
+          "submitted": 4256
+        },
+        {
+          "cycle": 5,
+          "r05": 65,
+          "rate_bps": 153,
+          "settled": 3937,
+          "submitted": 4256
+        }
+      ],
+      "campaign_cents": 0,
+      "compliant": false,
+      "cost_per_bp_cents": 977010,
+      "fees_cents": 817152,
+      "forgone_cents": 51430581,
+      "key": "block_2y",
+      "label": "Stop debiting mandates older than two years",
+      "net_cents": 121386065,
+      "net_change_cents": -50804533,
+      "note": "pre-emptive on a wider cohort",
+      "r05": 265,
+      "rate_bps": 104,
+      "reduction_bps": 52,
+      "retries": 0,
+      "return_fees_cents": 567000,
+      "returns": {
+        "r01": 1317,
+        "r02": 38,
+        "r05": 265
+      },
+      "settled": 23916,
+      "settled_cents": 122770217,
+      "submitted": 25536
+    },
+    {
+      "blocked_cents": 0,
+      "blocked_debits": 0,
+      "blocked_r05": 0,
+      "by_cycle": [
+        {
+          "cycle": 0,
+          "r05": 50,
+          "rate_bps": 75,
+          "settled": 5837,
+          "submitted": 6685
+        },
+        {
+          "cycle": 1,
+          "r05": 70,
+          "rate_bps": 106,
+          "settled": 5845,
+          "submitted": 6595
+        },
+        {
+          "cycle": 2,
+          "r05": 88,
+          "rate_bps": 132,
+          "settled": 5802,
+          "submitted": 6678
+        },
+        {
+          "cycle": 3,
+          "r05": 118,
+          "rate_bps": 177,
+          "settled": 5754,
+          "submitted": 6649
+        },
+        {
+          "cycle": 4,
+          "r05": 102,
+          "rate_bps": 154,
+          "settled": 5763,
+          "submitted": 6642
+        },
+        {
+          "cycle": 5,
+          "r05": 134,
+          "rate_bps": 199,
+          "settled": 5716,
+          "submitted": 6724
+        }
+      ],
+      "campaign_cents": 0,
+      "compliant": false,
+      "cost_per_bp_cents": -322452,
+      "fees_cents": 1279136,
+      "forgone_cents": 0,
+      "key": "retry_r01",
+      "label": "Three retries on insufficient funds",
+      "net_cents": 177027382,
+      "net_change_cents": 4836784,
+      "note": "dilutes the denominator",
+      "r05": 562,
+      "rate_bps": 141,
+      "reduction_bps": 15,
+      "retries": 3973,
+      "return_fees_cents": 1839600,
+      "returns": {
+        "r01": 4644,
+        "r02": 50,
+        "r05": 562
+      },
+      "settled": 34717,
+      "settled_cents": 180146118,
+      "submitted": 39973
+    },
+    {
+      "blocked_cents": 0,
+      "blocked_debits": 0,
+      "blocked_r05": 0,
+      "by_cycle": [
+        {
+          "cycle": 0,
+          "r05": 100,
+          "rate_bps": 165,
+          "settled": 5630,
+          "submitted": 6050
+        },
+        {
+          "cycle": 1,
+          "r05": 140,
+          "rate_bps": 231,
+          "settled": 5646,
+          "submitted": 6070
+        },
+        {
+          "cycle": 2,
+          "r05": 176,
+          "rate_bps": 289,
+          "settled": 5602,
+          "submitted": 6088
+        },
+        {
+          "cycle": 3,
+          "r05": 236,
+          "rate_bps": 386,
+          "settled": 5575,
+          "submitted": 6118
+        },
+        {
+          "cycle": 4,
+          "r05": 204,
+          "rate_bps": 334,
+          "settled": 5589,
+          "submitted": 6102
+        },
+        {
+          "cycle": 5,
+          "r05": 268,
+          "rate_bps": 437,
+          "settled": 5506,
+          "submitted": 6134
+        }
+      ],
+      "campaign_cents": 0,
+      "compliant": false,
+      "cost_per_bp_cents": null,
+      "fees_cents": 1169984,
+      "forgone_cents": 0,
+      "key": "retry_r05",
+      "label": "Retry the unauthorized returns too",
+      "net_cents": 171975914,
+      "net_change_cents": -214684,
+      "note": "the wrong side",
+      "r05": 1124,
+      "rate_bps": 307,
+      "reduction_bps": -151,
+      "retries": 562,
+      "return_fees_cents": 1054900,
+      "returns": {
+        "r01": 1840,
+        "r02": 50,
+        "r05": 1124
+      },
+      "settled": 33548,
+      "settled_cents": 174200798,
+      "submitted": 36562
+    },
+    {
+      "blocked_cents": 3666264,
+      "blocked_debits": 682,
+      "blocked_r05": 309,
+      "by_cycle": [
+        {
+          "cycle": 0,
+          "r05": 50,
+          "rate_bps": 83,
+          "settled": 5630,
+          "submitted": 6000
+        },
+        {
+          "cycle": 1,
+          "r05": 47,
+          "rate_bps": 79,
+          "settled": 5619,
+          "submitted": 5950
+        },
+        {
+          "cycle": 2,
+          "r05": 41,
+          "rate_bps": 69,
+          "settled": 5554,
+          "submitted": 5903
+        },
+        {
+          "cycle": 3,
+          "r05": 49,
+          "rate_bps": 84,
+          "settled": 5508,
+          "submitted": 5862
+        },
+        {
+          "cycle": 4,
+          "r05": 23,
+          "rate_bps": 40,
+          "settled": 5489,
+          "submitted": 5813
+        },
+        {
+          "cycle": 5,
+          "r05": 43,
+          "rate_bps": 74,
+          "settled": 5395,
+          "submitted": 5790
+        }
+      ],
+      "campaign_cents": 0,
+      "compliant": false,
+      "cost_per_bp_cents": 21381,
+      "fees_cents": 1130176,
+      "forgone_cents": 1932999,
+      "key": "block_repeats",
+      "label": "Block after the first unauthorized return",
+      "net_cents": 170394573,
+      "net_change_cents": -1796025,
+      "note": "event keyed, after the fact",
+      "r05": 253,
+      "rate_bps": 72,
+      "reduction_bps": 84,
+      "retries": 0,
+      "return_fees_cents": 743050,
+      "returns": {
+        "r01": 1822,
+        "r02": 48,
+        "r05": 253
+      },
+      "settled": 33195,
+      "settled_cents": 172267799,
+      "submitted": 35318
+    },
+    {
+      "blocked_cents": 15520776,
+      "blocked_debits": 3006,
+      "blocked_r05": 174,
+      "by_cycle": [
+        {
+          "cycle": 0,
+          "r05": 21,
+          "rate_bps": 38,
+          "settled": 5185,
+          "submitted": 5499
+        },
+        {
+          "cycle": 1,
+          "r05": 44,
+          "rate_bps": 80,
+          "settled": 5202,
+          "submitted": 5499
+        },
+        {
+          "cycle": 2,
+          "r05": 60,
+          "rate_bps": 109,
+          "settled": 5149,
+          "submitted": 5499
+        },
+        {
+          "cycle": 3,
+          "r05": 72,
+          "rate_bps": 131,
+          "settled": 5145,
+          "submitted": 5499
+        },
+        {
+          "cycle": 4,
+          "r05": 81,
+          "rate_bps": 147,
+          "settled": 5141,
+          "submitted": 5499
+        },
+        {
+          "cycle": 5,
+          "r05": 94,
+          "rate_bps": 171,
+          "settled": 5077,
+          "submitted": 5499
+        }
+      ],
+      "campaign_cents": 19460,
+      "compliant": false,
+      "cost_per_bp_cents": 312650,
+      "fees_cents": 1055808,
+      "forgone_cents": 13718437,
+      "key": "campaign_email",
+      "label": "Reconfirm stale mandates by email",
+      "net_cents": 158746633,
+      "net_change_cents": -13443965,
+      "note": "cheap, low yield",
+      "r05": 372,
+      "rate_bps": 113,
+      "reduction_bps": 43,
+      "retries": 0,
+      "return_fees_cents": 733250,
+      "returns": {
+        "r01": 1679,
+        "r02": 44,
+        "r05": 372
+      },
+      "settled": 30899,
+      "settled_cents": 160555151,
+      "submitted": 32994
+    },
+    {
+      "blocked_cents": 7480620,
+      "blocked_debits": 1524,
+      "blocked_r05": 99,
+      "by_cycle": [
+        {
+          "cycle": 0,
+          "r05": 21,
+          "rate_bps": 37,
+          "settled": 5419,
+          "submitted": 5746
+        },
+        {
+          "cycle": 1,
+          "r05": 44,
+          "rate_bps": 77,
+          "settled": 5431,
+          "submitted": 5746
+        },
+        {
+          "cycle": 2,
+          "r05": 60,
+          "rate_bps": 104,
+          "settled": 5389,
+          "submitted": 5746
+        },
+        {
+          "cycle": 3,
+          "r05": 72,
+          "rate_bps": 125,
+          "settled": 5378,
+          "submitted": 5746
+        },
+        {
+          "cycle": 4,
+          "r05": 81,
+          "rate_bps": 141,
+          "settled": 5369,
+          "submitted": 5746
+        },
+        {
+          "cycle": 5,
+          "r05": 96,
+          "rate_bps": 167,
+          "settled": 5303,
+          "submitted": 5746
+        }
+      ],
+      "campaign_cents": 250200,
+      "compliant": false,
+      "cost_per_bp_cents": 130095,
+      "fees_cents": 1103232,
+      "forgone_cents": 6610968,
+      "key": "campaign_phone",
+      "label": "Reconfirm stale mandates by phone",
+      "net_cents": 165946034,
+      "net_change_cents": -6244564,
+      "note": "dear, high yield",
+      "r05": 374,
+      "rate_bps": 108,
+      "reduction_bps": 48,
+      "retries": 0,
+      "return_fees_cents": 765450,
+      "returns": {
+        "r01": 1763,
+        "r02": 50,
+        "r05": 374
+      },
+      "settled": 32289,
+      "settled_cents": 168064916,
+      "submitted": 34476
+    },
+    {
+      "blocked_cents": 3666264,
+      "blocked_debits": 682,
+      "blocked_r05": 309,
+      "by_cycle": [
+        {
+          "cycle": 0,
+          "r05": 50,
+          "rate_bps": 75,
+          "settled": 5837,
+          "submitted": 6685
+        },
+        {
+          "cycle": 1,
+          "r05": 47,
+          "rate_bps": 72,
+          "settled": 5818,
+          "submitted": 6545
+        },
+        {
+          "cycle": 2,
+          "r05": 41,
+          "rate_bps": 62,
+          "settled": 5754,
+          "submitted": 6575
+        },
+        {
+          "cycle": 3,
+          "r05": 49,
+          "rate_bps": 75,
+          "settled": 5686,
+          "submitted": 6507
+        },
+        {
+          "cycle": 4,
+          "r05": 23,
+          "rate_bps": 36,
+          "settled": 5660,
+          "submitted": 6435
+        },
+        {
+          "cycle": 5,
+          "r05": 43,
+          "rate_bps": 66,
+          "settled": 5602,
+          "submitted": 6500
+        }
+      ],
+      "campaign_cents": 0,
+      "compliant": false,
+      "cost_per_bp_cents": -32846,
+      "fees_cents": 1255904,
+      "forgone_cents": 1932999,
+      "key": "repeats_retry",
+      "label": "Block repeats, then retry insufficient funds",
+      "net_cents": 175212422,
+      "net_change_cents": 3021824,
+      "note": "free fix plus dilution",
+      "r05": 253,
+      "rate_bps": 64,
+      "reduction_bps": 92,
+      "retries": 3929,
+      "return_fees_cents": 1711500,
+      "returns": {
+        "r01": 4589,
+        "r02": 48,
+        "r05": 253
+      },
+      "settled": 34357,
+      "settled_cents": 178179826,
+      "submitted": 39247
+    },
+    {
+      "blocked_cents": 8975828,
+      "blocked_debits": 1802,
+      "blocked_r05": 375,
+      "by_cycle": [
+        {
+          "cycle": 0,
+          "r05": 21,
+          "rate_bps": 37,
+          "settled": 5419,
+          "submitted": 5746
+        },
+        {
+          "cycle": 1,
+          "r05": 23,
+          "rate_bps": 40,
+          "settled": 5431,
+          "submitted": 5725
+        },
+        {
+          "cycle": 2,
+          "r05": 16,
+          "rate_bps": 28,
+          "settled": 5389,
+          "submitted": 5702
+        },
+        {
+          "cycle": 3,
+          "r05": 12,
+          "rate_bps": 21,
+          "settled": 5378,
+          "submitted": 5686
+        },
+        {
+          "cycle": 4,
+          "r05": 9,
+          "rate_bps": 16,
+          "settled": 5369,
+          "submitted": 5674
+        },
+        {
+          "cycle": 5,
+          "r05": 17,
+          "rate_bps": 30,
+          "settled": 5303,
+          "submitted": 5665
+        }
+      ],
+      "campaign_cents": 250200,
+      "compliant": true,
+      "cost_per_bp_cents": 48334,
+      "fees_cents": 1094336,
+      "forgone_cents": 6610968,
+      "key": "repeats_phone",
+      "label": "Block repeats, then reconfirm by phone",
+      "net_cents": 166052230,
+      "net_change_cents": -6138368,
+      "note": "both sides of the ratio",
+      "r05": 98,
+      "rate_bps": 29,
+      "reduction_bps": 127,
+      "retries": 0,
+      "return_fees_cents": 668150,
+      "returns": {
+        "r01": 1763,
+        "r02": 48,
+        "r05": 98
+      },
+      "settled": 32289,
+      "settled_cents": 168064916,
+      "submitted": 34198
+    },
+    {
+      "blocked_cents": 8178804,
+      "blocked_debits": 1518,
+      "blocked_r05": 562,
+      "by_cycle": [
+        {
+          "cycle": 0,
+          "r05": 0,
+          "rate_bps": 0,
+          "settled": 5433,
+          "submitted": 5747
+        },
+        {
+          "cycle": 1,
+          "r05": 0,
+          "rate_bps": 0,
+          "settled": 5473,
+          "submitted": 5747
+        },
+        {
+          "cycle": 2,
+          "r05": 0,
+          "rate_bps": 0,
+          "settled": 5442,
+          "submitted": 5747
+        },
+        {
+          "cycle": 3,
+          "r05": 0,
+          "rate_bps": 0,
+          "settled": 5447,
+          "submitted": 5747
+        },
+        {
+          "cycle": 4,
+          "r05": 0,
+          "rate_bps": 0,
+          "settled": 5448,
+          "submitted": 5747
+        },
+        {
+          "cycle": 5,
+          "r05": 0,
+          "rate_bps": 0,
+          "settled": 5395,
+          "submitted": 5747
+        }
+      ],
+      "campaign_cents": 0,
+      "compliant": true,
+      "cost_per_bp_cents": 30028,
+      "fees_cents": 1103424,
+      "forgone_cents": 4945675,
+      "key": "oracle",
+      "label": "Block exactly the mandates that will fail",
+      "net_cents": 167506299,
+      "net_change_cents": -4684299,
+      "note": "perfect foresight, not a policy",
+      "r05": 0,
+      "rate_bps": 0,
+      "reduction_bps": 156,
+      "retries": 0,
+      "return_fees_cents": 645400,
+      "returns": {
+        "r01": 1796,
+        "r02": 48,
+        "r05": 0
+      },
+      "settled": 32638,
+      "settled_cents": 169255123,
+      "submitted": 34482
+    }
+  ],
+  "retry_split": [
+    {
+      "denominator_bps": 10,
+      "failed_retries": 2804,
+      "key": "retry_r01",
+      "rate_bps": 141,
+      "rate_without_failed_bps": 151,
+      "retries": 3973
+    },
+    {
+      "denominator_bps": 5,
+      "failed_retries": 2438,
+      "key": "repeats_retry",
+      "rate_bps": 64,
+      "rate_without_failed_bps": 69,
+      "retries": 3929
+    }
+  ],
+  "screen_sweep": [
+    {
+      "blocked_debits": 5148,
+      "forgone_cents": 25142931,
+      "r01_removed": 5102,
+      "r05_removed": 46,
+      "rate_bps": 167,
+      "reduction_bps": -11,
+      "threshold": 0.2
+    },
+    {
+      "blocked_debits": 4302,
+      "forgone_cents": 20778512,
+      "r01_removed": 4263,
+      "r05_removed": 39,
+      "rate_bps": 165,
+      "reduction_bps": -9,
+      "threshold": 0.35
+    },
+    {
+      "blocked_debits": 3282,
+      "forgone_cents": 15858774,
+      "r01_removed": 3259,
+      "r05_removed": 23,
+      "rate_bps": 165,
+      "reduction_bps": -9,
+      "threshold": 0.5
+    },
+    {
+      "blocked_debits": 1752,
+      "forgone_cents": 8286145,
+      "r01_removed": 1734,
+      "r05_removed": 18,
+      "rate_bps": 159,
+      "reduction_bps": -3,
+      "threshold": 0.75
+    },
+    {
+      "blocked_debits": 0,
+      "forgone_cents": 0,
+      "r01_removed": 0,
+      "r05_removed": 0,
+      "rate_bps": 156,
+      "reduction_bps": 0,
+      "threshold": 1.0
+    }
+  ],
+  "seed": 20261207
+}

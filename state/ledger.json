@@ -2,7 +2,7 @@
   "version": 1,
   "repo": "peebee1/fintech-lab",
   "started": "2026-10-23",
-  "sequence": 29,
+  "sequence": 30,
   "shipped": [
     {
       "date": "2026-10-23",
@@ -673,6 +673,22 @@
         "failed": 0
       },
       "url": "",
+      "promoted": false
+    },
+    {
+      "date": "2026-12-07",
+      "id": "ach-return-rate",
+      "lane": "build",
+      "title": "An unauthorized return rate is a ratio, not a risk score",
+      "thesis": "On 6,000 synthetic payers and 36,000 ACH debits worth USD 1,868,674.26, 562 debits return unauthorized, 1.56 percent, from 253 payers, and 309 of those returns repeat a payer already flagged. Blocking a payer after the first unauthorized return takes the rate to 0.72 percent for USD 17,960.25 of forgone collections, USD 213.81 per basis point. Blocking repeats and then retrying insufficient funds reaches 0.64 percent and earns USD 30,218.24, USD 328.46 per point, because a retry that fails is a debit. A real affordability screen removes 4,263 insufficient funds debits and pushes the rate 9 basis points the wrong way, and a value cap moves it 1, because both remove a cohort at or below the book's own rate. The cheapest compliant policy is block repeats plus a phone reconfirmation at 0.29 percent for USD 61,383.68, and perfect foresight still costs USD 46,842.99 more than submitting everything, because a payer who fails once is mostly a working payer.",
+      "path": "artifacts/2026-12-07-ach-returns/",
+      "theme": "payments",
+      "score": 4.6,
+      "tests": {
+        "passed": 40,
+        "failed": 0
+      },
+      "url": "https://github.com/peebee1/fintech-lab/tree/main/artifacts/2026-12-07-ach-returns",
       "promoted": false
     }
   ],
