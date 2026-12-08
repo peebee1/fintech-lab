@@ -39,6 +39,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = ROOT / "tools" / "repro_manifest.json"
 SKIP = shutil.ignore_patterns("__pycache__", "*.pyc", ".pytest_cache", ".venv")
+SKIP_PARTS = {"__pycache__", ".pytest_cache", ".venv", ".git", "node_modules"}
+OUTPUT_DIR = "results"
 
 
 @dataclass
@@ -68,6 +70,38 @@ def entry_for(artifact_dir: Path, manifest: dict) -> dict | None:
         if (ROOT / key).resolve() == artifact_dir:
             return entry
     return None
+
+
+def declared_paths(entry: dict) -> set[str]:
+    """Every results path a manifest entry claims to re-derive, in any class."""
+    declared: set[str] = set()
+    for step in entry.get("steps") or []:
+        for group in ("byte", "structure", "volatile"):
+            declared.update(step.get(group) or [])
+    return declared
+
+
+def coverage(artifact_dir: Path, entry: dict) -> tuple[list[str], list[str]]:
+    """Committed results files no step declares, and declared files that are gone.
+
+    Listing a file is what makes it gated, so a file the command writes but nobody
+    lists is a number with no re-derivation, and the comparing loops above can never
+    mention it. Two artifacts shipped with four such files before this check existed.
+    """
+    base = Path(artifact_dir)
+    declared = declared_paths(entry)
+    on_disk: set[str] = set()
+    for directory in base.rglob(OUTPUT_DIR):
+        if not directory.is_dir():
+            continue
+        if any(part in SKIP_PARTS for part in directory.relative_to(base).parts):
+            continue
+        for path in directory.rglob("*"):
+            if path.is_file() and not any(part in SKIP_PARTS for part in path.parts):
+                on_disk.add(path.relative_to(base).as_posix())
+    undeclared = sorted(on_disk - declared)
+    missing = sorted(rel for rel in declared if not (base / rel).is_file())
+    return undeclared, missing
 
 
 def _resolve(argv: list[str]) -> list[str]:
@@ -131,6 +165,14 @@ def reproduce(artifact_dir: Path, entry: dict, workdir: Path | None = None) -> R
     if not steps:
         report.failures.append("manifest entry has no steps")
         return report
+
+    undeclared, missing = coverage(artifact_dir, entry)
+    for rel in undeclared:
+        report.failures.append(
+            f"{rel}: committed in results/ but no step declares it, so nothing re-derives it"
+        )
+    for rel in missing:
+        report.failures.append(f"{rel}: declared in the manifest but not committed")
 
     tmp = Path(workdir) if workdir is not None else Path(tempfile.mkdtemp(prefix="repro-"))
     work = tmp / artifact_dir.name

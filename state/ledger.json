@@ -690,6 +690,22 @@
       },
       "url": "https://github.com/peebee1/fintech-lab/tree/main/artifacts/2026-12-07-ach-returns",
       "promoted": false
+    },
+    {
+      "date": "2026-12-08",
+      "id": "h-repro-coverage",
+      "lane": "harden",
+      "title": "The repro gate only re-derived the results files somebody listed",
+      "thesis": "repro.py compared every path a manifest entry declared and never looked at what else sat in results/, so a committed number the command writes but nobody listed was invisible to the only check that re-derives numbers. Two artifacts had shipped that way: fx-rounding's invariants.json and summary.md, agent-credit's summary.json and summary.md, 4 of 64 committed results files, and gate.py printed PASS on both. repro.coverage now enumerates every file under results/, nested directories included and bytecode skipped, names each undeclared file, and fails on a declared path that is not committed; repro.py --all and G3 both report it, and 7 new tests pin both directions plus a repo wide guard. After declaring the four files: 26 of 26 artifacts reproduce, 64 of 64 results files re-derived from code, gate.py --ledger 26 of 26 published counts agree on 1,029 artifact tests, 1,083 repo tests pass.",
+      "path": "tools/repro.py",
+      "theme": "trust",
+      "score": null,
+      "tests": {
+        "passed": 1083,
+        "failed": 0
+      },
+      "url": "",
+      "promoted": false
     }
   ],
   "parked": [],

@@ -37,7 +37,9 @@
           "results/allocation.json",
           "results/bias.json",
           "results/example.json",
-          "results/fx_order.json"
+          "results/fx_order.json",
+          "results/invariants.json",
+          "results/summary.md"
         ]
       }
     ]
@@ -50,7 +52,9 @@
           "results/default.json",
           "results/limits.json",
           "results/netting.json",
-          "results/policies.json"
+          "results/policies.json",
+          "results/summary.json",
+          "results/summary.md"
         ]
       }
     ]

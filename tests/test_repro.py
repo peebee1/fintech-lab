@@ -168,3 +168,68 @@ def test_gate_g3_fails_when_a_number_was_edited(tmp_path: Path) -> None:
         gate.repro.entry_for = real_entry_for
     assert not ok
     assert "results do not reproduce" in detail
+
+
+def test_committed_results_file_nobody_declares_fails(tmp_path: Path) -> None:
+    """Listing a file is what gates it. An unlisted file is a number with no re-derivation."""
+    art = make_artifact(tmp_path)
+    (art / "results" / "summary.md").write_text("# rendered\n", encoding="utf-8")
+    report = repro.reproduce(art, ENTRY)
+    assert not report.ok
+    assert any(
+        "results/summary.md: committed in results/ but no step declares it" in f
+        for f in report.failures
+    )
+
+
+def test_declared_file_missing_from_disk_fails(tmp_path: Path) -> None:
+    art = make_artifact(tmp_path)
+    (art / "results" / "timing.json").unlink()
+    report = repro.reproduce(art, ENTRY)
+    assert any(
+        "results/timing.json: declared in the manifest but not committed" in f
+        for f in report.failures
+    )
+
+
+def test_coverage_ignores_bytecode_in_results(tmp_path: Path) -> None:
+    art = make_artifact(tmp_path)
+    (art / "results" / "__pycache__").mkdir()
+    (art / "results" / "__pycache__" / "x.cpython-312.pyc").write_bytes(b"\x00")
+    undeclared, missing = repro.coverage(art, ENTRY)
+    assert undeclared == [] and missing == []
+
+
+def test_coverage_sees_nested_results_directories(tmp_path: Path) -> None:
+    art = make_artifact(tmp_path)
+    nested = art / "results" / "tables"
+    nested.mkdir()
+    (nested / "legs.csv").write_text("a,b\n", encoding="utf-8")
+    undeclared, _ = repro.coverage(art, ENTRY)
+    assert undeclared == ["results/tables/legs.csv"]
+
+
+def test_gate_g3_fails_on_an_undeclared_results_file(tmp_path: Path) -> None:
+    import gate
+
+    art = make_artifact(tmp_path)
+    (art / "results" / "summary.md").write_text("# rendered\n", encoding="utf-8")
+    real_entry_for = gate.repro.entry_for
+    gate.repro.entry_for = lambda base, manifest: ENTRY
+    try:
+        ok, detail = gate.check_reproducible(art)
+    finally:
+        gate.repro.entry_for = real_entry_for
+    assert not ok
+    assert "results/summary.md" in detail
+
+
+def test_every_artifact_declares_every_committed_results_file() -> None:
+    """The live guard: a new artifact cannot ship a results file nothing re-derives."""
+    manifest = repro.load_manifest()
+    problems = []
+    for key, entry in manifest.items():
+        undeclared, missing = repro.coverage(ROOT / key, entry)
+        problems += [f"{key}{rel}" for rel in undeclared]
+        problems += [f"{key}{rel} declared but absent" for rel in missing]
+    assert problems == [], problems
