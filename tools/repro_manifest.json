@@ -235,5 +235,13 @@
         "byte": ["results/summary.json", "results/summary.md"]
       }
     ]
+  },
+  "artifacts/2026-12-09-fx-settlement-windows/": {
+    "steps": [
+      {
+        "argv": ["python", "-m", "fxsettle.cli", "bench"],
+        "byte": ["results/summary.json", "results/summary.md"]
+      }
+    ]
   }
 }

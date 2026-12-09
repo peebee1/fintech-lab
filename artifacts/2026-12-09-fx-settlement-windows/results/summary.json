@@ -1,0 +1,432 @@
+{
+  "book": {
+    "counterparties": 14,
+    "daily_notional_cents": 9024367789,
+    "largest": [
+      "CP-03",
+      "CP-08",
+      "CP-12"
+    ],
+    "median_ticket_cents": 152452909,
+    "notional_cents": 541462067371
+  },
+  "checks": {
+    "cover_is_not_free": true,
+    "every_trade_settled": true,
+    "exposure_never_negative": true,
+    "forced_cover_costs_no_more_than_all": true,
+    "forced_cover_removes_the_residual": true,
+    "forced_cover_still_funds": true,
+    "funding_binds_somewhere": true,
+    "hold_never_worse_than_batch": true,
+    "hold_residual_is_the_forced_set": true,
+    "pair_partition_sums_to_total": true,
+    "pvp_has_no_default_loss": true,
+    "pvp_has_no_exposure": true,
+    "pvp_keeps_the_funding_need": true,
+    "run_offset_moves_exposure": true
+  },
+  "days": 60,
+  "defaults": [
+    {
+      "at": "04:26",
+      "counterparty": "CP-03",
+      "day": 14,
+      "minute": 266
+    },
+    {
+      "at": "05:48",
+      "counterparty": "CP-08",
+      "day": 54,
+      "minute": 348
+    },
+    {
+      "at": "08:32",
+      "counterparty": "CP-12",
+      "day": 53,
+      "minute": 512
+    }
+  ],
+  "fee_bps": 50,
+  "fee_sweep": [
+    {
+      "beats_baseline_expected": true,
+      "beats_baseline_with_defaults": true,
+      "default_loss_cents": 0,
+      "expected_total_cents": 7111784,
+      "fee_bps": 10,
+      "fee_cents": 212877
+    },
+    {
+      "beats_baseline_expected": true,
+      "beats_baseline_with_defaults": true,
+      "default_loss_cents": 0,
+      "expected_total_cents": 7431190,
+      "fee_bps": 25,
+      "fee_cents": 532283
+    },
+    {
+      "beats_baseline_expected": true,
+      "beats_baseline_with_defaults": true,
+      "default_loss_cents": 0,
+      "expected_total_cents": 7963527,
+      "fee_bps": 50,
+      "fee_cents": 1064620
+    },
+    {
+      "beats_baseline_expected": true,
+      "beats_baseline_with_defaults": true,
+      "default_loss_cents": 0,
+      "expected_total_cents": 8495862,
+      "fee_bps": 75,
+      "fee_cents": 1596955
+    },
+    {
+      "beats_baseline_expected": true,
+      "beats_baseline_with_defaults": true,
+      "default_loss_cents": 0,
+      "expected_total_cents": 9028198,
+      "fee_bps": 100,
+      "fee_cents": 2129291
+    },
+    {
+      "beats_baseline_expected": true,
+      "beats_baseline_with_defaults": true,
+      "default_loss_cents": 0,
+      "expected_total_cents": 10092873,
+      "fee_bps": 150,
+      "fee_cents": 3193966
+    },
+    {
+      "beats_baseline_expected": true,
+      "beats_baseline_with_defaults": true,
+      "default_loss_cents": 0,
+      "expected_total_cents": 11157545,
+      "fee_bps": 200,
+      "fee_cents": 4258638
+    },
+    {
+      "beats_baseline_expected": false,
+      "beats_baseline_with_defaults": true,
+      "default_loss_cents": 0,
+      "expected_total_cents": 13286891,
+      "fee_bps": 300,
+      "fee_cents": 6387984
+    }
+  ],
+  "gap_sweep": [
+    {
+      "exposure_cents_minutes": 376306093290,
+      "fee_cents": 13924961,
+      "pvp_instructions": 1230,
+      "threshold_min": 30
+    },
+    {
+      "exposure_cents_minutes": 1461076746123,
+      "fee_cents": 12724200,
+      "pvp_instructions": 1123,
+      "threshold_min": 60
+    },
+    {
+      "exposure_cents_minutes": 3376188234602,
+      "fee_cents": 11474934,
+      "pvp_instructions": 1026,
+      "threshold_min": 90
+    },
+    {
+      "exposure_cents_minutes": 5766154169816,
+      "fee_cents": 10310914,
+      "pvp_instructions": 926,
+      "threshold_min": 120
+    },
+    {
+      "exposure_cents_minutes": 11602035282845,
+      "fee_cents": 8339648,
+      "pvp_instructions": 739,
+      "threshold_min": 180
+    },
+    {
+      "exposure_cents_minutes": 22697091656365,
+      "fee_cents": 5689037,
+      "pvp_instructions": 528,
+      "threshold_min": 240
+    },
+    {
+      "exposure_cents_minutes": 32808078473176,
+      "fee_cents": 3787891,
+      "pvp_instructions": 344,
+      "threshold_min": 300
+    },
+    {
+      "exposure_cents_minutes": 42915864528999,
+      "fee_cents": 2247525,
+      "pvp_instructions": 207,
+      "threshold_min": 360
+    },
+    {
+      "exposure_cents_minutes": 56805147119358,
+      "fee_cents": 528890,
+      "pvp_instructions": 55,
+      "threshold_min": 480
+    }
+  ],
+  "intraday_rate_bps": 400,
+  "lgd_pct": 60,
+  "pairs": [
+    {
+      "exposure_cents_minutes": 21540541405944,
+      "exposure_share_bps": 3460,
+      "mean_gap_min_x100": 20880,
+      "notional_cents": 103165289943,
+      "notional_share_bps": 1905,
+      "pair": "EUR/USD",
+      "window_min": 660
+    },
+    {
+      "exposure_cents_minutes": 12231574760861,
+      "exposure_share_bps": 1965,
+      "mean_gap_min_x100": 18947,
+      "notional_cents": 64557790785,
+      "notional_share_bps": 1192,
+      "pair": "GBP/USD",
+      "window_min": 660
+    },
+    {
+      "exposure_cents_minutes": 0,
+      "exposure_share_bps": 0,
+      "mean_gap_min_x100": 0,
+      "notional_cents": 49273260011,
+      "notional_share_bps": 910,
+      "pair": "JPY/EUR",
+      "window_min": 120
+    },
+    {
+      "exposure_cents_minutes": 1017536140538,
+      "exposure_share_bps": 163,
+      "mean_gap_min_x100": 699,
+      "notional_cents": 145640314746,
+      "notional_share_bps": 2690,
+      "pair": "JPY/USD",
+      "window_min": 420
+    },
+    {
+      "exposure_cents_minutes": 4600648033623,
+      "exposure_share_bps": 739,
+      "mean_gap_min_x100": 7653,
+      "notional_cents": 60115671951,
+      "notional_share_bps": 1110,
+      "pair": "USD/GBP",
+      "window_min": 660
+    },
+    {
+      "exposure_cents_minutes": 22864557748435,
+      "exposure_share_bps": 3673,
+      "mean_gap_min_x100": 19261,
+      "notional_cents": 118709739935,
+      "notional_share_bps": 2192,
+      "pair": "USD/INR",
+      "window_min": 450
+    }
+  ],
+  "policies": [
+    {
+      "carry_cents": 11475620,
+      "default_loss_cents": 3017542419,
+      "expected_loss_cents": 57814,
+      "expected_total_cents": 11533434,
+      "exposed_trades": 1342,
+      "exposure_cents_minutes": 62254858089401,
+      "fee_cents": 0,
+      "funding_cents_minutes": 150789654088722,
+      "instructions": 2400,
+      "key": "early_run",
+      "label": "Pay at the desk batch, no cover",
+      "peak_exposure_cents": 7444598880,
+      "peak_funding_cents": 7552968410,
+      "pvp_instructions": 0,
+      "year_with_defaults_cents": 3029075853
+    },
+    {
+      "carry_cents": 6954620,
+      "default_loss_cents": 0,
+      "expected_loss_cents": 2178,
+      "expected_total_cents": 6956798,
+      "exposed_trades": 100,
+      "exposure_cents_minutes": 1860955025514,
+      "fee_cents": 0,
+      "funding_cents_minutes": 91383717463094,
+      "instructions": 2400,
+      "key": "receive_aware",
+      "label": "Hold the payment until the receipt lands",
+      "peak_exposure_cents": 1237618430,
+      "peak_funding_cents": 5913772080,
+      "pvp_instructions": 0,
+      "year_with_defaults_cents": 6956798
+    },
+    {
+      "carry_cents": 6898907,
+      "default_loss_cents": 0,
+      "expected_loss_cents": 0,
+      "expected_total_cents": 7963527,
+      "exposed_trades": 0,
+      "exposure_cents_minutes": 0,
+      "fee_cents": 1064620,
+      "funding_cents_minutes": 90651641372022,
+      "instructions": 2400,
+      "key": "pvp_forced_only",
+      "label": "Hold where the window allows, PvP only where it cannot",
+      "peak_exposure_cents": 0,
+      "peak_funding_cents": 5913772080,
+      "pvp_instructions": 110,
+      "year_with_defaults_cents": 7963527
+    },
+    {
+      "carry_cents": 6257596,
+      "default_loss_cents": 1668985822,
+      "expected_loss_cents": 10093,
+      "expected_total_cents": 14607337,
+      "exposed_trades": 603,
+      "exposure_cents_minutes": 11602035282845,
+      "fee_cents": 8339648,
+      "funding_cents_minutes": 82224819765861,
+      "instructions": 2400,
+      "key": "pvp_gap_180",
+      "label": "PvP where the raw gap is three hours or more",
+      "peak_exposure_cents": 3562354423,
+      "peak_funding_cents": 6068484690,
+      "pvp_instructions": 739,
+      "year_with_defaults_cents": 1683593159
+    },
+    {
+      "carry_cents": 3585562,
+      "default_loss_cents": 0,
+      "expected_loss_cents": 0,
+      "expected_total_cents": 30657491,
+      "exposed_trades": 0,
+      "exposure_cents_minutes": 0,
+      "fee_cents": 27071929,
+      "funding_cents_minutes": 47114292817200,
+      "instructions": 2400,
+      "key": "pvp_all",
+      "label": "PvP every trade",
+      "peak_exposure_cents": 0,
+      "peak_funding_cents": 5913772080,
+      "pvp_instructions": 2400,
+      "year_with_defaults_cents": 30657491
+    }
+  ],
+  "residual": [
+    {
+      "exposure_cents_minutes": 1860955025514,
+      "pair": "USD/INR",
+      "trades": 100
+    }
+  ],
+  "run_offset_sweep": [
+    {
+      "exposure_cents_minutes": 161032562905477,
+      "funding_cents_minutes": 277657570669368,
+      "offset_pct": 0,
+      "peak_funding_cents": 8334034979
+    },
+    {
+      "exposure_cents_minutes": 114381447473763,
+      "funding_cents_minutes": 225612175033077,
+      "offset_pct": 10,
+      "peak_funding_cents": 8334034979
+    },
+    {
+      "exposure_cents_minutes": 77170303766242,
+      "funding_cents_minutes": 175338843427183,
+      "offset_pct": 20,
+      "peak_funding_cents": 7948665024
+    },
+    {
+      "exposure_cents_minutes": 49386899164635,
+      "funding_cents_minutes": 131001243182196,
+      "offset_pct": 30,
+      "peak_funding_cents": 7821879304
+    },
+    {
+      "exposure_cents_minutes": 27734493647877,
+      "funding_cents_minutes": 93469870737061,
+      "offset_pct": 40,
+      "peak_funding_cents": 6955734823
+    },
+    {
+      "exposure_cents_minutes": 15733526701081,
+      "funding_cents_minutes": 62184464532449,
+      "offset_pct": 50,
+      "peak_funding_cents": 5913772080
+    },
+    {
+      "exposure_cents_minutes": 10231448212174,
+      "funding_cents_minutes": 42170620927718,
+      "offset_pct": 60,
+      "peak_funding_cents": 5913772080
+    },
+    {
+      "exposure_cents_minutes": 7084920762876,
+      "funding_cents_minutes": 53242182233895,
+      "offset_pct": 70,
+      "peak_funding_cents": 5913772080
+    },
+    {
+      "exposure_cents_minutes": 4711798558129,
+      "funding_cents_minutes": 64727781509130,
+      "offset_pct": 80,
+      "peak_funding_cents": 5913772080
+    },
+    {
+      "exposure_cents_minutes": 2949611399063,
+      "funding_cents_minutes": 76213380784365,
+      "offset_pct": 90,
+      "peak_funding_cents": 5913772080
+    },
+    {
+      "exposure_cents_minutes": 1860955025514,
+      "funding_cents_minutes": 87698980059600,
+      "offset_pct": 100,
+      "peak_funding_cents": 5913772080
+    }
+  ],
+  "seed": 20261209,
+  "selection": [
+    {
+      "both": 100,
+      "covers": 1324,
+      "missed": 0,
+      "threshold_min": 5,
+      "wasted": 1224
+    },
+    {
+      "both": 100,
+      "covers": 1293,
+      "missed": 0,
+      "threshold_min": 15,
+      "wasted": 1193
+    },
+    {
+      "both": 100,
+      "covers": 1230,
+      "missed": 0,
+      "threshold_min": 30,
+      "wasted": 1130
+    },
+    {
+      "both": 100,
+      "covers": 1123,
+      "missed": 0,
+      "threshold_min": 60,
+      "wasted": 1023
+    },
+    {
+      "both": 100,
+      "covers": 739,
+      "missed": 0,
+      "threshold_min": 180,
+      "wasted": 639
+    }
+  ],
+  "trades": 2400
+}

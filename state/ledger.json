@@ -706,6 +706,22 @@
       },
       "url": "",
       "promoted": false
+    },
+    {
+      "date": "2026-12-09",
+      "id": "fx-settlement-windows",
+      "lane": "build",
+      "title": "Settlement exposure is a calendar, not a ratio",
+      "thesis": "On 2,400 synthetic FX trades worth USD 5.41B over 60 value dates, paying at the desk's morning batch leaves an average dollar unpaid for 1.92 hours, USD 74.45M at peak, and 10.38 billion dollar hours of time weighted exposure. Holding the payment until the receipt lands, at zero fee, removes 97.01 percent of the exposure and lowers the carrying cost of the intraday shortfall from USD 114,756 to USD 69,546. The 100 trades left are all USD/INR: the rupee window closes at 11:00 UTC while Fedwire runs to 22:00, so the dollar can land after the rupee leg has closed for the value date. Covering exactly those trades costs USD 10,646 and avoids USD 30.18M of loss when the three largest names fail at their worst unpaid instant, 2,834 times the fee, and total expected cost falls from USD 115,334 to USD 79,635. A 30 minute gap threshold covers 1,230 trades to catch the same 100 and pays USD 139,250, so the exact hold test is 13 times cheaper than the obvious proxy. Both legs at mid, so all funding is timing; five policies share the same exogenous receipts; peak funding stays at USD 59.14M under every policy because PvP settles the pair and not the currency debit. 34 tests, 14 bench checks, both results files re-derived by tools/repro.py.",
+      "path": "artifacts/2026-12-09-fx-settlement-windows/",
+      "theme": "settlement",
+      "score": 4.55,
+      "tests": {
+        "passed": 34,
+        "failed": 0
+      },
+      "url": "https://github.com/peebee1/fintech-lab/tree/main/artifacts/2026-12-09-fx-settlement-windows",
+      "promoted": false
     }
   ],
   "parked": [],

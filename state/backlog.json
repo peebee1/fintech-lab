@@ -588,6 +588,27 @@
       "added": "2026-12-07",
       "shipped": "2026-12-07",
       "artifact": "artifacts/2026-12-07-ach-returns/"
+    },
+    {
+      "id": "fx-settlement-windows",
+      "title": "Settlement exposure priced in hours, not notional",
+      "thesis": "A spot FX trade is two payments in two time zones, and the risk is the hours between them, not the size of the ticket.",
+      "theme": "settlement",
+      "type": "artifact",
+      "status": "shipped",
+      "scores": {
+        "s1": 5,
+        "s2": 4,
+        "s3": 4,
+        "s4": 5,
+        "s5": 5,
+        "s6": 5,
+        "s7": 4
+      },
+      "notes": "Queue was empty: every backlog item was shipped or parked and every hardening item was shipped, so this was scored and built in the same run. Shipped 2026-12-09, scored 4.55. 2,400 synthetic FX trades, USD 5.41B over 60 value dates, median ticket USD 1.52M, 14 counterparties, both legs at mid so the book nets to zero. Morning batch: 1.92 mean hours at risk, USD 74.45M peak exposure, USD 75.53M peak funding, USD 30.18M loss on three injected defaults at their worst unpaid instant, expected loss under USD 600. Holding until the receipt lands: 0.06 hours, USD 12.38M peak, 97.01 percent of exposure removed at zero fee, carrying cost USD 114,756 to USD 69,546. Residual is 100 trades, all USD/INR, because the rupee window closes at 11:00 UTC and Fedwire runs to 22:00. Cover those 100 with PvP: USD 10,646, exposure zero, default loss zero, 2,834 times the fee on the stress. Cover the whole book: USD 270,719, 25.4 times the fee for the same zero. A 30 minute gap proxy covers 1,230 trades to catch the same 100 and pays USD 139,250, and no rung of the threshold sweep misses any, so the proxy is safe and 13 times too expensive. Peak funding is USD 59.14M under every policy from the hold onward: PvP settles the pair, not the currency debit, and the funding column is flat by construction, not broken. 14 bench checks pass, including the day stacking and overnight funding regressions. 34 tests, gate green.",
+      "added": "2026-12-09",
+      "shipped": "2026-12-09",
+      "artifact": "artifacts/2026-12-09-fx-settlement-windows/"
     }
   ]
 }
