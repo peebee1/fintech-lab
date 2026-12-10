@@ -29,3 +29,4 @@ Fixes to the repos people already see. Priority is impact x confidence / effort,
 | fintech-lab | The dashboard measures its streak against the ledger, not against the clock |
 | fintech-lab | The gate could not read the test count it ran |
 | fintech-lab | The repro gate only re-derived the results files somebody listed |
+| fintech-lab | The secret scan skipped every file it exists to catch |

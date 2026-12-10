@@ -2,7 +2,7 @@
   "version": 1,
   "repo": "peebee1/fintech-lab",
   "started": "2026-10-23",
-  "sequence": 30,
+  "sequence": 31,
   "shipped": [
     {
       "date": "2026-10-23",
@@ -721,6 +721,21 @@
         "failed": 0
       },
       "url": "https://github.com/peebee1/fintech-lab/tree/main/artifacts/2026-12-09-fx-settlement-windows",
+      "promoted": false
+    },
+    {
+      "date": "2026-12-10",
+      "id": "h-gate-env-scan",
+      "lane": "harden",
+      "title": "The secret scan skipped the files it exists to catch",
+      "thesis": "G4 iterated only allow listed suffixes, and .env has none, so a committed .env printed no secrets found and the env branch inside check_secrets was unreachable code. Text vs binary is now read from the bytes: 27 of 27 artifacts still clear the wider scan, and a .env now fails it.",
+      "path": "tools/gate.py",
+      "theme": "security",
+      "score": null,
+      "tests": {
+        "passed": 1123
+      },
+      "url": "",
       "promoted": false
     }
   ],

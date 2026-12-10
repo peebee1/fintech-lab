@@ -26,6 +26,7 @@ import repro  # noqa: E402
 
 SKIP_DIRS = {".venv", "__pycache__", ".git", "node_modules", ".pytest_cache", ".mypy_cache"}
 TEXT_SUFFIXES = {".py", ".md", ".json", ".toml", ".yaml", ".yml", ".txt", ".cfg", ".sh", ".html", ".csv"}
+BINARY_PROBE = 8192
 
 REQUIRED_SECTIONS = {
     "problem": r"^#{2,3}\s*.*\bproblem\b",
@@ -49,11 +50,28 @@ SECRET_PATTERNS = [
 ]
 
 
+def looks_text(path: Path) -> bool:
+    """Text vs binary from the bytes, not from the name."""
+    try:
+        with path.open("rb") as handle:
+            return b"\x00" not in handle.read(BINARY_PROBE)
+    except OSError:
+        return False
+
+
 def iter_files(base: Path):
+    """Every text file under base, whatever it is called.
+
+    This used to be decided by an extension allow list, and suffix is empty for
+    `.env` and for `Makefile` (Path(".env").suffix == "") while `.env.local`
+    carries `.local`. So the three names check_secrets exists to catch were
+    dropped before the check could see them, and its own env file branch was
+    unreachable code. A NUL probe on the first 8 KB separates text from binaries.
+    """
     for path in sorted(base.rglob("*")):
         if any(part in SKIP_DIRS for part in path.parts):
             continue
-        if path.is_file() and path.suffix.lower() in TEXT_SUFFIXES:
+        if path.is_file() and looks_text(path):
             yield path
 
 
@@ -74,7 +92,7 @@ def check_readme(base: Path) -> tuple[bool, str]:
 def check_secrets(base: Path) -> tuple[bool, str]:
     hits = []
     for path in iter_files(base):
-        if path.name in {".env", ".env.local"}:
+        if path.name == ".env" or path.name.startswith(".env."):
             hits.append(f"{path.relative_to(base)} (env file)")
             continue
         try:

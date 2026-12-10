@@ -144,3 +144,64 @@ def test_every_artifact_is_in_the_ledger_and_has_a_suite() -> None:
     on_disk = {f"artifacts/{p.name}" for p in (ROOT / "artifacts").iterdir() if p.is_dir()}
     assert published == on_disk
     assert all((ROOT / rel / "tests").is_dir() for rel in published)
+
+
+def scan_artifact(tmp_path: Path) -> Path:
+    art = tmp_path / "art"
+    (art / "tests").mkdir(parents=True)
+    (art / "README.md").write_text("# art\n", encoding="utf-8")
+    return art
+
+
+def fake_token(prefix: str, body: str) -> str:
+    """Built from parts so this file never holds a literal the gate hunts."""
+    return "".join((prefix, body))
+
+
+def test_a_committed_dotenv_fails_the_secret_scan(tmp_path) -> None:
+    art = scan_artifact(tmp_path)
+    (art / ".env").write_text("SOME_KEY=notarealkeyvalue123456\n", encoding="utf-8")
+    ok, detail = gate.check_secrets(art)
+    assert not ok
+    assert ".env (env file)" in detail
+
+
+def test_a_dotenv_variant_fails_the_secret_scan(tmp_path) -> None:
+    art = scan_artifact(tmp_path)
+    (art / ".env.local").write_text("SOME_KEY=notarealkeyvalue123456\n", encoding="utf-8")
+    ok, detail = gate.check_secrets(art)
+    assert not ok
+    assert ".env.local (env file)" in detail
+
+
+def test_a_token_in_an_extensionless_file_is_found(tmp_path) -> None:
+    art = scan_artifact(tmp_path)
+    token = fake_token("ghp_", "a" * 36)
+    (art / ".npmrc").write_text(f"//registry.npmjs.org/:_authToken={token}\n", encoding="utf-8")
+    ok, detail = gate.check_secrets(art)
+    assert not ok
+    assert "npmrc" in detail
+
+
+def test_a_binary_file_is_not_read_as_text(tmp_path) -> None:
+    art = scan_artifact(tmp_path)
+    (art / "logo.png").write_bytes(b"\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR" + bytes(range(64)))
+    names = {p.name for p in gate.iter_files(art)}
+    assert "logo.png" not in names
+    assert "README.md" in names
+
+
+def test_a_clean_dotfile_does_not_fail_the_scan(tmp_path) -> None:
+    art = scan_artifact(tmp_path)
+    (art / ".gitignore").write_text("__pycache__/\n.venv/\n", encoding="utf-8")
+    ok, detail = gate.check_secrets(art)
+    assert ok, detail
+
+
+def test_a_secret_in_ordinary_python_is_still_found(tmp_path) -> None:
+    art = scan_artifact(tmp_path)
+    token = fake_token("sk-", "b" * 32)
+    (art / "client.py").write_text(f'KEY = "{token}"\n', encoding="utf-8")
+    ok, detail = gate.check_secrets(art)
+    assert not ok
+    assert "client.py" in detail
