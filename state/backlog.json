@@ -609,6 +609,27 @@
       "added": "2026-12-09",
       "shipped": "2026-12-09",
       "artifact": "artifacts/2026-12-09-fx-settlement-windows/"
+    },
+    {
+      "id": "settlement-fails",
+      "title": "Settlement fails priced by carry, not by the fine",
+      "thesis": "A settle fail is a financing cost with a penalty attached: the fine is 40 percent of the bill, and the buy-in the rules require costs four times what it stops.",
+      "theme": "market-infra",
+      "type": "artifact",
+      "status": "shipped",
+      "scores": {
+        "s1": 5,
+        "s2": 4,
+        "s3": 4,
+        "s4": 5,
+        "s5": 5,
+        "s6": 5,
+        "s7": 4
+      },
+      "notes": "Queue was empty: every backlog item was shipped or parked and every hardening item was shipped, so this was scored and built in the same run. Shipped 2026-12-11, scored 4.55, promotion candidate. 23,169 synthetic instructions over 60 business days, USD 6.31B instructed, median ticket USD 182,618, 808 fails (3.48 percent, USD 223.21M of consideration). Passive cost USD 174,264.96, split USD 69,847.40 penalty (40.08 percent) and USD 104,417.56 funding (59.92 percent); carry is 1.15 bp a day against a 1.00 bp liquid penalty. Partial release of the deliverable portion removes 70.29 percent for USD 2,908.80 of ops. Six chases a day removes 25.04 percent and ordering by daily cost beats arrival by 17.0 percent (USD 130,628.04 against USD 157,348.91). Recall of the short removes 39.36 percent for USD 979.27 of borrow. Composite reaches USD 25,764.46, 85.22 percent below passive. The buy-in binds 27 times, costs USD 10,444.52 and stops USD 2,585.85 of penalty and carry, 4.04 times, and loses at every spread from 5 to 100 bp. The composite never reaches day 11, so the required control never fires. 53 tests, gate green at 1,259 python lines, both results files re-derived by tools/repro.py.",
+      "added": "2026-12-11",
+      "shipped": "2026-12-11",
+      "artifact": "artifacts/2026-12-11-settlement-fails/"
     }
   ]
 }

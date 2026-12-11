@@ -1,0 +1,365 @@
+{
+  "book": {
+    "by_cause": {
+      "cash_short": 107,
+      "corporate_action": 40,
+      "fx_leg": 101,
+      "stock_short": 307,
+      "unmatched": 253
+    },
+    "by_group": {
+      "illiquid": 227,
+      "liquid": 451,
+      "sme": 130
+    },
+    "cause_rows": [
+      {
+        "cause": "stock_short",
+        "consideration_cents": 7942949766,
+        "fails": 307,
+        "fix_days_mean_x100": 547
+      },
+      {
+        "cause": "unmatched",
+        "consideration_cents": 7698246663,
+        "fails": 253,
+        "fix_days_mean_x100": 192
+      },
+      {
+        "cause": "cash_short",
+        "consideration_cents": 2527303133,
+        "fails": 107,
+        "fix_days_mean_x100": 186
+      },
+      {
+        "cause": "fx_leg",
+        "consideration_cents": 3053760779,
+        "fails": 101,
+        "fix_days_mean_x100": 409
+      },
+      {
+        "cause": "corporate_action",
+        "consideration_cents": 1098313601,
+        "fails": 40,
+        "fix_days_mean_x100": 1320
+      }
+    ],
+    "fail_cents": 22320573942,
+    "fail_rate_bps": 348,
+    "fails": 808,
+    "instructions": 23169,
+    "last_isd": 59,
+    "median_ticket_cents": 18261814,
+    "notional_cents": 630977613224
+  },
+  "capacity_sweep": [
+    {
+      "actions": 0,
+      "capacity": 0,
+      "funding_cents": 1897875,
+      "ops_cents": 290880,
+      "penalty_cents": 1275566,
+      "total_cents": 3488141
+    },
+    {
+      "actions": 125,
+      "capacity": 2,
+      "funding_cents": 1552881,
+      "ops_cents": 319005,
+      "penalty_cents": 1031901,
+      "total_cents": 2927607
+    },
+    {
+      "actions": 243,
+      "capacity": 4,
+      "funding_cents": 1398209,
+      "ops_cents": 345555,
+      "penalty_cents": 930125,
+      "total_cents": 2697709
+    },
+    {
+      "actions": 351,
+      "capacity": 6,
+      "funding_cents": 1308891,
+      "ops_cents": 369855,
+      "penalty_cents": 873880,
+      "total_cents": 2576446
+    },
+    {
+      "actions": 611,
+      "capacity": 12,
+      "funding_cents": 1200001,
+      "ops_cents": 428355,
+      "penalty_cents": 805243,
+      "total_cents": 2457419
+    },
+    {
+      "actions": 666,
+      "capacity": 24,
+      "funding_cents": 1189207,
+      "ops_cents": 440730,
+      "penalty_cents": 798701,
+      "total_cents": 2452458
+    }
+  ],
+  "checks": {
+    "book_is_plausible": true,
+    "buy_in_binds": true,
+    "buy_in_costs_more_than_the_partial": true,
+    "buy_in_ends_the_fail": true,
+    "capacity_binds": true,
+    "capacity_returns_diminish": true,
+    "carry_costs_more_than_the_penalty_per_day": true,
+    "chase_never_costs_more_than_passive": true,
+    "composite_never_reaches_the_deadline": true,
+    "every_fail_settled": true,
+    "every_row_accounts_for_its_total": true,
+    "exposure_priority_beats_arrival": true,
+    "fail_rate_is_plausible": true,
+    "horizon_covers_the_last_settle": true,
+    "oracle_is_the_floor": true,
+    "partial_cuts_the_penalty_base": true,
+    "passive_funding_is_not_zero": true,
+    "passive_penalty_is_not_zero": true,
+    "priority_order_matters": true,
+    "queue_capacity_is_not_free": true,
+    "recall_only_touches_stock_shorts": true
+  },
+  "days": 60,
+  "horizon": 90,
+  "per_day": 400,
+  "policies": [
+    {
+      "actions": 0,
+      "borrow_cents": 0,
+      "bought_in": 0,
+      "buy_in_cents": 0,
+      "chase": 0,
+      "fail_days": 3312,
+      "fails": 808,
+      "funding_cents": 10441756,
+      "key": "passive",
+      "label": "No intervention",
+      "last_settle": 71,
+      "ops_cents": 0,
+      "partials": 0,
+      "penalty_cents": 6984740,
+      "priority": "exposure",
+      "total_cents": 17426496,
+      "unsettled": 0,
+      "worst_fail_days": 18
+    },
+    {
+      "actions": 0,
+      "borrow_cents": 0,
+      "bought_in": 0,
+      "buy_in_cents": 0,
+      "chase": 0,
+      "fail_days": 3312,
+      "fails": 808,
+      "funding_cents": 2926567,
+      "key": "partial",
+      "label": "Release the available portion on day one",
+      "last_settle": 71,
+      "ops_cents": 290880,
+      "partials": 808,
+      "penalty_cents": 1959253,
+      "priority": "exposure",
+      "total_cents": 5176700,
+      "unsettled": 0,
+      "worst_fail_days": 18
+    },
+    {
+      "actions": 374,
+      "borrow_cents": 0,
+      "bought_in": 0,
+      "buy_in_cents": 0,
+      "chase": 6,
+      "fail_days": 2938,
+      "fails": 808,
+      "funding_cents": 9362394,
+      "key": "chase_arrival",
+      "label": "Chase in arrival order",
+      "last_settle": 66,
+      "ops_cents": 84150,
+      "partials": 0,
+      "penalty_cents": 6288347,
+      "priority": "arrival",
+      "total_cents": 15734891,
+      "unsettled": 0,
+      "worst_fail_days": 12
+    },
+    {
+      "actions": 374,
+      "borrow_cents": 0,
+      "bought_in": 0,
+      "buy_in_cents": 0,
+      "chase": 6,
+      "fail_days": 2938,
+      "fails": 808,
+      "funding_cents": 7792876,
+      "key": "chase_exposure",
+      "label": "Chase by daily cost at risk",
+      "last_settle": 67,
+      "ops_cents": 84150,
+      "partials": 0,
+      "penalty_cents": 5185778,
+      "priority": "exposure",
+      "total_cents": 13062804,
+      "unsettled": 0,
+      "worst_fail_days": 18
+    },
+    {
+      "actions": 0,
+      "borrow_cents": 97927,
+      "bought_in": 0,
+      "buy_in_cents": 0,
+      "chase": 0,
+      "fail_days": 1937,
+      "fails": 808,
+      "funding_cents": 6254043,
+      "key": "recall",
+      "label": "Borrow the stock shortfall",
+      "last_settle": 71,
+      "ops_cents": 0,
+      "partials": 0,
+      "penalty_cents": 4215158,
+      "priority": "exposure",
+      "total_cents": 10567128,
+      "unsettled": 0,
+      "worst_fail_days": 18
+    },
+    {
+      "actions": 0,
+      "borrow_cents": 0,
+      "bought_in": 27,
+      "buy_in_cents": 1044452,
+      "chase": 0,
+      "fail_days": 3172,
+      "fails": 808,
+      "funding_cents": 2768662,
+      "key": "buyin_partial",
+      "label": "Release, then buy in at the deadline",
+      "last_settle": 67,
+      "ops_cents": 290880,
+      "partials": 808,
+      "penalty_cents": 1858573,
+      "priority": "exposure",
+      "total_cents": 5962567,
+      "unsettled": 0,
+      "worst_fail_days": 10
+    },
+    {
+      "actions": 351,
+      "borrow_cents": 23820,
+      "bought_in": 0,
+      "buy_in_cents": 0,
+      "chase": 6,
+      "fail_days": 1586,
+      "fails": 808,
+      "funding_cents": 1308891,
+      "key": "composite",
+      "label": "Release, chase by cost, recall the short",
+      "last_settle": 63,
+      "ops_cents": 369855,
+      "partials": 808,
+      "penalty_cents": 873880,
+      "priority": "exposure",
+      "total_cents": 2576446,
+      "unsettled": 0,
+      "worst_fail_days": 17
+    },
+    {
+      "actions": 0,
+      "borrow_cents": 0,
+      "bought_in": 0,
+      "buy_in_cents": 0,
+      "chase": 0,
+      "fail_days": 0,
+      "fails": 808,
+      "funding_cents": 0,
+      "key": "oracle_floor",
+      "label": "Everything settles on the intended date",
+      "last_settle": 59,
+      "ops_cents": 0,
+      "partials": 0,
+      "penalty_cents": 0,
+      "priority": "instant",
+      "total_cents": 0,
+      "unsettled": 0,
+      "worst_fail_days": 0
+    }
+  ],
+  "priority_sweep": [
+    {
+      "funding_cents": 1508556,
+      "ops_cents": 370305,
+      "penalty_cents": 1012451,
+      "priority": "arrival",
+      "total_cents": 2915132
+    },
+    {
+      "funding_cents": 1306419,
+      "ops_cents": 369855,
+      "penalty_cents": 876726,
+      "priority": "largest",
+      "total_cents": 2576820
+    },
+    {
+      "funding_cents": 1308891,
+      "ops_cents": 369855,
+      "penalty_cents": 873880,
+      "priority": "exposure",
+      "total_cents": 2576446
+    }
+  ],
+  "rates": {
+    "borrow_bps_annual": 45,
+    "buy_in_delay_days": 11,
+    "buy_in_fee_cents": 15000,
+    "buy_in_spread_bps": 25,
+    "chase_capacity": 6,
+    "chase_cost_cents": 225,
+    "funding_bps_annual": 420,
+    "funding_bps_per_day_x100": 115,
+    "partial_cost_cents": 360,
+    "penalty_half_bps": {
+      "illiquid": 1,
+      "liquid": 2,
+      "sme": 1
+    }
+  },
+  "seed": 20261211,
+  "spread_sweep": [
+    {
+      "bought_in": 27,
+      "buy_in_cents": 532880,
+      "spread_bps": 5,
+      "total_cents": 5450995
+    },
+    {
+      "bought_in": 27,
+      "buy_in_cents": 660774,
+      "spread_bps": 10,
+      "total_cents": 5578889
+    },
+    {
+      "bought_in": 27,
+      "buy_in_cents": 1044452,
+      "spread_bps": 25,
+      "total_cents": 5962567
+    },
+    {
+      "bought_in": 27,
+      "buy_in_cents": 1683920,
+      "spread_bps": 50,
+      "total_cents": 6602035
+    },
+    {
+      "bought_in": 27,
+      "buy_in_cents": 2962853,
+      "spread_bps": 100,
+      "total_cents": 7880968
+    }
+  ]
+}

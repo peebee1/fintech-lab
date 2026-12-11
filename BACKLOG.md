@@ -42,3 +42,4 @@ Run `python3 tools/select.py` for the selector's pick, including the anti repeti
 | shipped | Dunning retry timing priced against the payday and the card expiry | billing |
 | shipped | An unauthorized return rate is a ratio, not a risk score | payments |
 | shipped | Settlement exposure priced in hours, not notional | settlement |
+| shipped | Settlement fails priced by carry, not by the fine | market-infra |

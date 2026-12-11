@@ -243,5 +243,13 @@
         "byte": ["results/summary.json", "results/summary.md"]
       }
     ]
+  },
+  "artifacts/2026-12-11-settlement-fails/": {
+    "steps": [
+      {
+        "argv": ["python", "-m", "settlefail.cli", "bench"],
+        "byte": ["results/summary.json", "results/summary.md"]
+      }
+    ]
   }
 }
