@@ -233,3 +233,76 @@ def test_every_artifact_declares_every_committed_results_file() -> None:
         problems += [f"{key}{rel}" for rel in undeclared]
         problems += [f"{key}{rel} declared but absent" for rel in missing]
     assert problems == [], problems
+
+
+def test_all_volatile_entry_compares_nothing_and_fails(tmp_path: Path) -> None:
+    """The volatile class is for a timing column, not for the numbers the README quotes."""
+    art = make_artifact(tmp_path)
+    (art / "results" / "summary.json").write_text(
+        json.dumps({"net": 999999, "trades": 7}, indent=2) + "\n", encoding="utf-8"
+    )
+    entry = {
+        "steps": [
+            {
+                "argv": ["python", "emit.py"],
+                "volatile": ["results/summary.json", "results/timing.json"],
+            }
+        ]
+    }
+    report = repro.reproduce(art, entry)
+    assert not report.ok
+    assert report.compared == 0
+    assert any("no committed file is compared" in f for f in report.failures), report.failures
+
+
+def test_manifest_entry_without_outputs_fails(tmp_path: Path) -> None:
+    art = make_artifact(tmp_path)
+    report = repro.reproduce(art, {"steps": [{"argv": ["python", "emit.py"]}]})
+    assert not report.ok
+    assert any("manifest entry declares no outputs" in f for f in report.failures)
+
+
+def test_missing_artifact_directory_is_reported_not_raised(tmp_path: Path) -> None:
+    """A manifest key that outlived its directory used to crash `repro.py --all`."""
+    report = repro.reproduce(
+        tmp_path / "gone",
+        {"steps": [{"argv": ["python", "emit.py"], "byte": ["results/summary.json"]}]},
+        workdir=tmp_path / "work",
+    )
+    assert not report.ok
+    assert report.failures == ["artifact directory does not exist"]
+
+
+def test_gate_g3_fails_when_an_entry_compares_nothing(tmp_path: Path) -> None:
+    import gate
+
+    art = make_artifact(tmp_path)
+    entry = {
+        "steps": [
+            {
+                "argv": ["python", "emit.py"],
+                "volatile": ["results/summary.json", "results/timing.json"],
+            }
+        ]
+    }
+    real_entry_for = gate.repro.entry_for
+    gate.repro.entry_for = lambda base, manifest: entry
+    try:
+        ok, detail = gate.check_reproducible(art)
+    finally:
+        gate.repro.entry_for = real_entry_for
+    assert not ok
+    assert "no committed file is compared" in detail
+
+
+def test_every_manifest_entry_compares_at_least_one_file() -> None:
+    """The live guard: no artifact may declare its whole results set volatile."""
+    problems = []
+    for key, entry in repro.load_manifest().items():
+        compared = sum(
+            len(step.get("byte") or []) + len(step.get("structure") or [])
+            for step in entry.get("steps") or []
+        )
+        if compared == 0:
+            problems.append(key)
+    assert problems == [], f"entries that compare nothing: {problems}"

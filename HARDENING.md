@@ -30,3 +30,4 @@ Fixes to the repos people already see. Priority is impact x confidence / effort,
 | fintech-lab | The gate could not read the test count it ran |
 | fintech-lab | The repro gate only re-derived the results files somebody listed |
 | fintech-lab | The secret scan skipped every file it exists to catch |
+| fintech-lab | A manifest entry could declare every output volatile and compare nothing |

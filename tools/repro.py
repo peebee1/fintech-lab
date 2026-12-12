@@ -165,6 +165,14 @@ def reproduce(artifact_dir: Path, entry: dict, workdir: Path | None = None) -> R
     if not steps:
         report.failures.append("manifest entry has no steps")
         return report
+    if not artifact_dir.is_dir():
+        # A manifest key that outlived its directory used to reach copytree and
+        # raise, so `repro.py --all` crashed after a rename instead of naming it.
+        report.failures.append("artifact directory does not exist")
+        return report
+    if not declared_paths(entry):
+        report.failures.append("manifest entry declares no outputs, so nothing is re-derived")
+        return report
 
     undeclared, missing = coverage(artifact_dir, entry)
     for rel in undeclared:
@@ -240,6 +248,16 @@ def reproduce(artifact_dir: Path, entry: dict, workdir: Path | None = None) -> R
     finally:
         if workdir is None:
             shutil.rmtree(tmp, ignore_errors=True)
+
+    # The volatile class exists so a timing column does not gate the runner. It is
+    # not a place to put the numbers the README quotes: an entry declaring every
+    # output volatile compared nothing, so editing a published figure still passed
+    # G3. Require at least one byte or structure comparison per artifact.
+    if report.ran and report.compared == 0:
+        report.failures.append(
+            f"no committed file is compared: {report.volatile} output(s) declared volatile, "
+            "so an edited number would pass this check"
+        )
     return report
 
 

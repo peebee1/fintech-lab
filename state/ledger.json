@@ -753,6 +753,21 @@
       },
       "url": "https://github.com/peebee1/fintech-lab/tree/main/artifacts/2026-12-11-settlement-fails",
       "promoted": false
+    },
+    {
+      "date": "2026-12-12",
+      "id": "h-repro-volatile-floor",
+      "lane": "harden",
+      "title": "G3 could pass having compared nothing",
+      "thesis": "The volatile class had no floor. An entry that declared every output volatile returned ok with 0 files compared, so a hand-edited published number passed G3, and a manifest key whose directory was gone reached copytree and raised, so repro.py --all crashed after a rename instead of naming it. reproduce() now requires at least one byte or structure comparison per entry and reports a missing directory as a failure. All 28 committed artifacts still reproduce, each with 2 or more compared files, and a repo guard fails if any future entry declares its whole results set volatile. 5 new tests, 1,181 pass, 0 failures.",
+      "path": "tools/repro.py",
+      "theme": "quality",
+      "score": null,
+      "tests": {
+        "passed": 1181
+      },
+      "url": "",
+      "promoted": false
     }
   ],
   "parked": [],
