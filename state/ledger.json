@@ -393,7 +393,9 @@
         "failed": 0
       },
       "url": "https://github.com/peebee1/fintech-lab/tree/main/artifacts/2026-11-16-finality-policy",
-      "promoted": false
+      "promoted": true,
+      "promoted_url": "https://github.com/peebee1/settlement-finality",
+      "promoted_date": "2026-12-13"
     },
     {
       "date": "2026-11-18",

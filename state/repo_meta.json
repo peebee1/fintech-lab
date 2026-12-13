@@ -59,6 +59,11 @@
       "topics": ["correspondent-banking", "cross-border", "fintech", "payments", "python", "remittance", "swift"]
     },
     {
+      "repo": "settlement-finality",
+      "description": "A confirmation count is a bet on the depth of the next reorg. Five credit policies priced on one synthetic book: 12 blocks leaves USD 13,912.83 of loss, a four row ticket tier table takes it to USD 2,832.36 while 92.5 percent of payments still clear inside a minute.",
+      "topics": ["fintech", "payments", "stablecoins", "settlement", "python", "simulation", "risk"]
+    },
+    {
       "repo": "vendor-bank-change",
       "description": "Verify a vendor bank change on the event, not the amount. 120 synthetic payment diversions scored against eight accounts payable controls: an amount threshold catches 7.81 percent of the value, an event keyed callback catches 97.78 percent.",
       "topics": ["accounts-payable", "bec-fraud", "fintech", "fraud", "payments", "python", "security"]
