@@ -770,6 +770,22 @@
       },
       "url": "",
       "promoted": false
+    },
+    {
+      "date": "2026-12-14",
+      "id": "alert-triage",
+      "lane": "build",
+      "title": "A risk ranked alert queue misses the payment holds a deadline queue clears",
+      "thesis": "On 7,328 synthetic alerts over 120 days at 5 analysts, first come first served misses 247 deadlines, all of them blocked payments on a 2 day clock, highest score first misses 173 across 5 classes, and earliest deadline first misses none on the same 3,044.7 analyst hours. A template screen on low score long clock alerts cuts the hours by 34.18 percent and reaches zero misses at 3 analysts instead of 4, at the cost of 9 truly suspicious alerts and USD 14,281.60 behind them.",
+      "path": "artifacts/2026-12-14-alert-triage/",
+      "theme": "compliance",
+      "score": 4.45,
+      "tests": {
+        "passed": 38,
+        "failed": 0
+      },
+      "url": "https://github.com/peebee1/fintech-lab/tree/main/artifacts/2026-12-14-alert-triage",
+      "promoted": false
     }
   ],
   "parked": [],

@@ -10,16 +10,19 @@ I build agentic commerce and payments systems for a living. This repo is the par
 work that can be made public: the primitives, the failure modes, and the measurements.
 
 <!-- DASHBOARD:START -->
-**47 ships** | **6 day streak** (best 6, as of 2026-12-12) | 28 new artifacts | 19 fixes to existing repos
+**48 ships** | **1 day streak** (best 6, as of 2026-12-14) | 29 new artifacts | 19 fixes to existing repos
 
-Latest: **G3 could pass having compared nothing** (2026-12-12)
+Latest: **A risk ranked alert queue misses the payment holds a deadline queue clears** (2026-12-14)
 
-> The volatile class had no floor. An entry that declared every output volatile returned ok with 0 files compared, so a hand-edited published number passed G3, and a manifest key whose directory was gone reached copytree and raised, so repro.py --all crashed after a rename instead of naming it. reproduce() now requires at least one byte or structure comparison per entry and reports a missing directory as a failure. All 28 committed artifacts still reproduce, each with 2 or more compared files, and a repo guard fails if any future entry declares its whole results set volatile. 5 new tests, 1,181 pass, 0 failures.
+> On 7,328 synthetic alerts over 120 days at 5 analysts, first come first served misses 247 deadlines, all of them blocked payments on a 2 day clock, highest score first misses 173 across 5 classes, and earliest deadline first misses none on the same 3,044.7 analyst hours. A template screen on low score long clock alerts cuts the hours by 34.18 percent and reaches zero misses at 3 analysts instead of 4, at the cost of 9 truly suspicious alerts and USD 14,281.60 behind them.
+
+[Code and results](https://github.com/peebee1/fintech-lab/tree/main/artifacts/2026-12-14-alert-triage)
 
 ## Shipped
 
 | Date | Artifact | Claim | Tests | Score |
 |---|---|---|---|---|
+| 2026-12-14 | [A risk ranked alert queue misses the payment holds a deadline queue clears](artifacts/2026-12-14-alert-triage/) | On 7,328 synthetic alerts over 120 days at 5 analysts, first come first served misses 247 deadlines, all of them blocked payments on a 2 day clock, highest score first misses 173 across 5 classes, and earliest deadline first misses none on the same 3,044.7 analyst hours. A template screen on low score long clock alerts cuts the hours by 34.18 percent and reaches zero misses at 3 analysts instead of 4, at the cost of 9 truly suspicious alerts and USD 14,281.60 behind them. | 38 passed | 4.45 |
 | 2026-12-12 | [G3 could pass having compared nothing](tools/repro.py) | The volatile class had no floor. An entry that declared every output volatile returned ok with 0 files compared, so a hand-edited published number passed G3, and a manifest key whose directory was gone reached copytree and raised, so repro.py --all crashed after a rename instead of naming it. reproduce() now requires at least one byte or structure comparison per entry and reports a missing directory as a failure. All 28 committed artifacts still reproduce, each with 2 or more compared files, and a repo guard fails if any future entry declares its whole results set volatile. 5 new tests, 1,181 pass, 0 failures. | 1181 passed | n/a |
 | 2026-12-11 | [A settlement fail costs more to carry than to be fined](artifacts/2026-12-11-settlement-fails/) | On 23,169 synthetic instructions over 60 business days, 808 fails cost USD 174,264.96 if nobody acts: 59.92 percent of that is funding the unsettled consideration at 1.15 bp a day, and only 40.08 percent is CSDR penalty. Releasing the portion already deliverable removes 70.29 percent for USD 2,908.80 of operations. The mandatory buy-in binds 27 times, spends USD 10,444.52 and stops USD 2,585.85 of penalty and carry, 4.04 times, and loses at every spread from 5 to 100 bp. The composite settles every fail before day 11, so the required control never fires. | 53 passed | 4.55 |
 | 2026-12-10 | [The secret scan skipped the files it exists to catch](tools/gate.py) | G4 iterated only allow listed suffixes, and .env has none, so a committed .env printed no secrets found and the env branch inside check_secrets was unreachable code. Text vs binary is now read from the bytes: 27 of 27 artifacts still clear the wider scan, and a .env now fails it. | 1123 passed | n/a |
