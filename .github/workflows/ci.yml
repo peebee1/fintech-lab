@@ -24,6 +24,9 @@ jobs:
       - name: Published test counts
         run: uv run python tools/gate.py --ledger
 
+      - name: State files agree
+        run: uv run python tools/state_check.py
+
       - name: Dashboard is up to date
         run: uv run python tools/render_readme.py --check
 

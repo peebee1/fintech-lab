@@ -53,6 +53,38 @@
     },
     {
       "date": "2026-10-23",
+      "id": "h-ci-acp",
+      "lane": "harden",
+      "title": "Run the ACP conformance tests on every push",
+      "thesis": "39 tests passed locally and no workflow existed, so the conformance suite that is the repo's whole argument had never run where anyone can see it. CI now runs it on every push.",
+      "path": "",
+      "theme": "reliability",
+      "score": null,
+      "tests": {
+        "passed": 39,
+        "failed": 0
+      },
+      "url": "https://github.com/peebee1/agentic-commerce-protocol-poc/commit/9cc8f87",
+      "promoted": false
+    },
+    {
+      "date": "2026-10-23",
+      "id": "h-ci-shopping",
+      "lane": "harden",
+      "title": "CI on shopping-concierge",
+      "thesis": "61 tests, 8 files, no workflow: the freshness test that broke on its own would have been caught on day one. The same commit that made the clock injectable added CI on every push.",
+      "path": "",
+      "theme": "reliability",
+      "score": null,
+      "tests": {
+        "passed": 61,
+        "failed": 0
+      },
+      "url": "https://github.com/peebee1/shopping-concierge/commit/986b085",
+      "promoted": false
+    },
+    {
+      "date": "2026-10-23",
       "id": "agent-spend-policy",
       "lane": "build",
       "title": "Spend policy engine for agent-initiated payments",
@@ -785,6 +817,21 @@
         "failed": 0
       },
       "url": "https://github.com/peebee1/fintech-lab/tree/main/artifacts/2026-12-14-alert-triage",
+      "promoted": false
+    },
+    {
+      "date": "2026-12-15",
+      "id": "h-state-drift",
+      "lane": "harden",
+      "title": "The ledger, the backlog and the hardening queue disagreed on 8 records",
+      "thesis": "The ledger is the public ship record and the two queue files feed it, all edited by hand and never compared. They had drifted on 8 records: 2 build ids the ledger used matched no backlog item, 2 shipped backlog items had no ledger row, 1 harden id had no hardening item and 3 shipped hardening items had no ledger row, so the dashboard published 19 fixes while the hardening queue recorded 21 shipped and the selector could re-offer an idea already built under another id. tools/state_check.py compares all three files and fails naming each disagreement; CI runs it after the published test counts. Reconciliation: 2 backlog items now carry the artifact path they shipped as, 1 hardening id matches its ledger row, and the 2 CI fixes from 2026-10-23 that never got a row are in the record. The dashboard read 48 ships before the fix and reads 51 with this entry (29 build, 22 harden), because the ledger had undercounted two real fixes. 16 new tests, 1,235 pass, 0 failures. Proven to bind on the committed state first: FAIL naming all 8 disagreements, then PASS after the fix.",
+      "path": "tools/state_check.py",
+      "theme": "quality",
+      "score": null,
+      "tests": {
+        "passed": 1235
+      },
+      "url": "",
       "promoted": false
     }
   ],

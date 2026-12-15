@@ -117,7 +117,8 @@
       },
       "notes": "Shipped 2026-11-04, re-scored 4.60. 2400 customers, 26 entries, 36 injected true matches, 110 namesakes, fixed review budget. At 48 reviews: name-only caught 11 of 36 and spent 36 reviews on namesakes; entity resolution caught 33 with 11 namesakes and no ranking loss. 130 customers tie at the top name score, so the baseline queue is decided by a tie break. Three customers listed only under a kunya are missed by every policy, which caps recall at 0.917.",
       "added": "2026-10-23",
-      "shipped": "2026-11-04"
+      "shipped": "2026-11-04",
+      "artifact": "artifacts/2026-11-04-sanctions-screening/"
     },
     {
       "id": "payment-routing",
@@ -236,7 +237,9 @@
         "s7": 5
       },
       "notes": "Needs a pinned model and a recorded fixture set so results stay reproducible offline.",
-      "added": "2026-10-23"
+      "added": "2026-10-23",
+      "shipped": "2026-11-13",
+      "artifact": "artifacts/2026-11-13-underwriting-calibration/"
     },
     {
       "id": "token-vault",

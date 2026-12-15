@@ -27,7 +27,7 @@
       "shipped": "2026-10-23"
     },
     {
-      "id": "h-angelone-tests",
+      "id": "h-angelone-ci",
       "repo": "angelone-smartapi",
       "title": "Make the test suite runnable from a clean checkout",
       "defect": "pytest is not in requirements.txt. uv run pytest fails with no such executable, so the 5 test files have never run in CI.",
@@ -276,6 +276,20 @@
       "added": "2026-12-12",
       "shipped": "2026-12-12",
       "resolution": "Defect confirmed with a probe artifact before the change, not by reading: an entry declaring results/summary.json and results/timing.json as volatile, with the committed summary edited from net 1234 to 999999, returned ok True with compared 0 and no failures. Cause: reproduce() compared only the paths a step declared in byte or structure, and volatile counted as produced, so a step could satisfy every check without comparing a value. A second probe against a directory that did not exist raised FileNotFoundError out of shutil.copytree, so repro.py --all died rather than naming the key. Fix in tools/repro.py: reproduce() returns a failure when the entry declares no outputs at all, when the artifact directory is missing, and when the run compared zero files, naming the volatile count in the message. After: the same tampered all-volatile probe returns ok False with 'no committed file is compared: 2 output(s) declared volatile', the missing directory returns 'artifact directory does not exist', and all 28 committed artifacts still reproduce with 2 or more compared files each (28/28 PASS). 5 new tests in tests/test_repro.py: the tampered all-volatile entry, an entry with no declarations, a missing directory reported rather than raised, the same failure surfaced through gate.check_reproducible, and a repo guard that fails if any manifest entry ever compares zero files. 1,181 repo tests, 0 failures (1,176 before). tools/gate.py on artifacts/2026-12-11-settlement-fails prints PASS on all seven rows with 2 files re-derived, and gate.py --ledger still agrees on 28 of 28 published counts. gate.py is not applicable to this repo level item: G2 passes on the full suite, G3 wants a results/ directory at the repo root, G5 wants artifact section names this lab README does not use, G7 counts 34,900 python lines against its 1500 cap. The repo suite plus CI is the gate."
+    },
+    {
+      "id": "h-state-drift",
+      "repo": "fintech-lab",
+      "title": "The three state files were never compared, and had drifted on 8 records",
+      "defect": "state/ledger.json is the public record and state/backlog.json plus state/hardening.json are the queues that feed it, all three edited by hand at the end of a run and nothing ever compared them. Measured on committed state with a new check: 8 disagreements. 2 build ids in the ledger (sanctions-screening, underwriting-calibration) matched no backlog item, 2 shipped backlog items (kyc-graph, underwriting-eval) had no ledger row, 1 harden id in the ledger (h-angelone-ci) had no hardening item, and 3 shipped hardening items (h-angelone-tests, h-ci-acp, h-ci-shopping) had no ledger row. The dashboard counts the ledger, so it published 19 fixes while the hardening queue recorded 21 shipped, and a rejected idea recorded in the ledger parked or failed arrays stayed queued, so the selector would offer it again.",
+      "fintech_angle": "The lab's trust surface is that its published numbers re-derive from committed state, and its ship count is a published number. A dashboard and a queue that disagree about what shipped is the same drift defect as the stale catalog and the stale dashboard, one file over.",
+      "impact": 3,
+      "confidence": 5,
+      "effort": 1,
+      "status": "shipped",
+      "added": "2026-12-15",
+      "shipped": "2026-12-15",
+      "resolution": "Defect confirmed by running the check on the committed state before any data was touched: tools/state_check.py printed FAIL with exactly 8 disagreements, naming each pair. Fix in two halves. The guard, tools/state_check.py: ledger ids unique, lanes known, dates non-decreasing, every non-empty path exists on disk, every build row resolves to a shipped backlog item by id or by the artifact path the item records (ideas are renamed when built, so the backlog keeps its idea id and names the artifact), every shipped backlog item has a build row, dates agree when the queue records one, every harden row resolves to a shipped hardening item by id, every shipped hardening item has a harden row, a parked or failed ledger id cannot still be queued, and a promoted row carries promoted_url and promoted_date. CI runs it after the published test counts, and a test fails if that step is ever removed. The reconciliation: the two backlog items now record the artifact path they shipped as and underwriting-eval its ship date, the hardening item keeps the ledger id h-angelone-ci, and the two CI fixes that shipped on 2026-10-23 with no row are in the record, h-ci-acp at 39 tests against commit 9cc8f87 in agentic-commerce-protocol-poc and h-ci-shopping at 61 tests against commit 986b085 in shopping-concierge, both counts stated in the hardening defects and both commits the ones that added the workflow. After: PASS, 50 ships (29 build, 21 harden) before this entry, 51 with it; the dashboard count moves from 48 because the ledger had undercounted two real fixes. 16 new tests in tests/test_state_check.py cover the committed state, every rule, both CLI exit codes and the CI wiring. 1,235 repo tests pass, 0 failures (1,219 before). tools/gate.py is not applicable to this repo level item: G2 passes on the full suite, G3 wants a results/ directory at the repo root, G5 wants artifact section names this lab README does not use, G7 counts the lab tree against its 1500 line cap. The repo suite plus CI is the gate."
     }
   ]
 }
