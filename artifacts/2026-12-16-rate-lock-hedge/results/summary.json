@@ -1,0 +1,661 @@
+{
+  "book": {
+    "baseline_fallout": 0.1,
+    "baseline_life_events": 101,
+    "days": 75,
+    "locks": 1200,
+    "mean_amount": 363013.16,
+    "mean_threshold_pp": 0.5894,
+    "median_amount": 335764.5,
+    "median_threshold_pp": 0.498,
+    "note": "Synthetic rate lock book. No borrower, lender or market data.",
+    "per_day": 16.0,
+    "share_threshold_le_25bp": 0.1142,
+    "volume": 435615789.0
+  },
+  "headline": {
+    "locks": 1200,
+    "mean_pull_through": 0.8155,
+    "minmax_hedge_ratio": 0.5,
+    "option_value_bps": 23.04,
+    "option_value_usd": 1003617.55,
+    "origination_margin_usd": 3267118.42,
+    "paths": {
+      "count": 256,
+      "end_yield_max": 5.93,
+      "end_yield_min": 3.067,
+      "path_seed_base": 1000,
+      "start_yield": 4.3,
+      "yield_max": 5.93,
+      "yield_min": 3.05
+    },
+    "pull_through_max": 0.9128,
+    "pull_through_min": 0.506,
+    "simulated_option_loss_bps": 26.35,
+    "simulated_option_loss_usd": 1147988.52,
+    "static_pull_through": 0.8025,
+    "variance_optimal_hedge_ratio": 0.747,
+    "volume": 435615789.0,
+    "worst_total_by_hedge": {
+      "0.0": -22863545.48,
+      "0.25": -15784788.91,
+      "0.5": -10871979.96,
+      "0.75": -17950736.54,
+      "1.0": -25029493.11
+    }
+  },
+  "ladder": [
+    {
+      "by_hedge": {
+        "0.0": {
+          "closed": 129,
+          "fell_life": 8,
+          "fell_rate": 1063,
+          "margin": 339882.74,
+          "pull_through": 0.104,
+          "rate_pnl": 2945650.43,
+          "total": 3285533.18
+        },
+        "0.25": {
+          "closed": 129,
+          "fell_life": 8,
+          "fell_rate": 1063,
+          "margin": 339882.74,
+          "pull_through": 0.104,
+          "rate_pnl": -4133106.14,
+          "total": -3793223.39
+        },
+        "0.5": {
+          "closed": 129,
+          "fell_life": 8,
+          "fell_rate": 1063,
+          "margin": 339882.74,
+          "pull_through": 0.104,
+          "rate_pnl": -11211862.71,
+          "total": -10871979.96
+        },
+        "0.75": {
+          "closed": 129,
+          "fell_life": 8,
+          "fell_rate": 1063,
+          "margin": 339882.74,
+          "pull_through": 0.104,
+          "rate_pnl": -18290619.28,
+          "total": -17950736.54
+        },
+        "1.0": {
+          "closed": 129,
+          "fell_life": 8,
+          "fell_rate": 1063,
+          "margin": 339882.74,
+          "pull_through": 0.104,
+          "rate_pnl": -25369375.85,
+          "total": -25029493.11
+        }
+      },
+      "pull_through": 0.104,
+      "shock_bp": -100
+    },
+    {
+      "by_hedge": {
+        "0.0": {
+          "closed": 269,
+          "fell_life": 15,
+          "fell_rate": 916,
+          "margin": 727816.07,
+          "pull_through": 0.2228,
+          "rate_pnl": 4730804.42,
+          "total": 5458620.49
+        },
+        "0.25": {
+          "closed": 269,
+          "fell_life": 15,
+          "fell_rate": 916,
+          "margin": 727816.07,
+          "pull_through": 0.2228,
+          "rate_pnl": -578263.01,
+          "total": 149553.06
+        },
+        "0.5": {
+          "closed": 269,
+          "fell_life": 15,
+          "fell_rate": 916,
+          "margin": 727816.07,
+          "pull_through": 0.2228,
+          "rate_pnl": -5887330.43,
+          "total": -5159514.37
+        },
+        "0.75": {
+          "closed": 269,
+          "fell_life": 15,
+          "fell_rate": 916,
+          "margin": 727816.07,
+          "pull_through": 0.2228,
+          "rate_pnl": -11196397.86,
+          "total": -10468581.8
+        },
+        "1.0": {
+          "closed": 269,
+          "fell_life": 15,
+          "fell_rate": 916,
+          "margin": 727816.07,
+          "pull_through": 0.2228,
+          "rate_pnl": -16505465.29,
+          "total": -15777649.23
+        }
+      },
+      "pull_through": 0.2228,
+      "shock_bp": -75
+    },
+    {
+      "by_hedge": {
+        "0.0": {
+          "closed": 559,
+          "fell_life": 39,
+          "fell_rate": 602,
+          "margin": 1505081.11,
+          "pull_through": 0.4607,
+          "rate_pnl": 6522018.13,
+          "total": 8027099.24
+        },
+        "0.25": {
+          "closed": 559,
+          "fell_life": 39,
+          "fell_rate": 602,
+          "margin": 1505081.11,
+          "pull_through": 0.4607,
+          "rate_pnl": 2982639.85,
+          "total": 4487720.95
+        },
+        "0.5": {
+          "closed": 559,
+          "fell_life": 39,
+          "fell_rate": 602,
+          "margin": 1505081.11,
+          "pull_through": 0.4607,
+          "rate_pnl": -556738.44,
+          "total": 948342.67
+        },
+        "0.75": {
+          "closed": 559,
+          "fell_life": 39,
+          "fell_rate": 602,
+          "margin": 1505081.11,
+          "pull_through": 0.4607,
+          "rate_pnl": -4096116.72,
+          "total": -2591035.62
+        },
+        "1.0": {
+          "closed": 559,
+          "fell_life": 39,
+          "fell_rate": 602,
+          "margin": 1505081.11,
+          "pull_through": 0.4607,
+          "rate_pnl": -7635495.01,
+          "total": -6130413.9
+        }
+      },
+      "pull_through": 0.4607,
+      "shock_bp": -50
+    },
+    {
+      "by_hedge": {
+        "0.0": {
+          "closed": 983,
+          "fell_life": 83,
+          "fell_rate": 134,
+          "margin": 2663278.07,
+          "pull_through": 0.8152,
+          "rate_pnl": 5770435.81,
+          "total": 8433713.87
+        },
+        "0.25": {
+          "closed": 983,
+          "fell_life": 83,
+          "fell_rate": 134,
+          "margin": 2663278.07,
+          "pull_through": 0.8152,
+          "rate_pnl": 4000746.66,
+          "total": 6664024.73
+        },
+        "0.5": {
+          "closed": 983,
+          "fell_life": 83,
+          "fell_rate": 134,
+          "margin": 2663278.07,
+          "pull_through": 0.8152,
+          "rate_pnl": 2231057.52,
+          "total": 4894335.59
+        },
+        "0.75": {
+          "closed": 983,
+          "fell_life": 83,
+          "fell_rate": 134,
+          "margin": 2663278.07,
+          "pull_through": 0.8152,
+          "rate_pnl": 461368.38,
+          "total": 3124646.44
+        },
+        "1.0": {
+          "closed": 983,
+          "fell_life": 83,
+          "fell_rate": 134,
+          "margin": 2663278.07,
+          "pull_through": 0.8152,
+          "rate_pnl": -1308320.76,
+          "total": 1354957.3
+        }
+      },
+      "pull_through": 0.8152,
+      "shock_bp": -25
+    },
+    {
+      "by_hedge": {
+        "0.0": {
+          "closed": 1099,
+          "fell_life": 101,
+          "fell_rate": 0,
+          "margin": 2982201.59,
+          "pull_through": 0.9128,
+          "rate_pnl": 0.0,
+          "total": 2982201.59
+        },
+        "0.25": {
+          "closed": 1099,
+          "fell_life": 101,
+          "fell_rate": 0,
+          "margin": 2982201.59,
+          "pull_through": 0.9128,
+          "rate_pnl": 0.0,
+          "total": 2982201.59
+        },
+        "0.5": {
+          "closed": 1099,
+          "fell_life": 101,
+          "fell_rate": 0,
+          "margin": 2982201.59,
+          "pull_through": 0.9128,
+          "rate_pnl": 0.0,
+          "total": 2982201.59
+        },
+        "0.75": {
+          "closed": 1099,
+          "fell_life": 101,
+          "fell_rate": 0,
+          "margin": 2982201.59,
+          "pull_through": 0.9128,
+          "rate_pnl": 0.0,
+          "total": 2982201.59
+        },
+        "1.0": {
+          "closed": 1099,
+          "fell_life": 101,
+          "fell_rate": 0,
+          "margin": 2982201.59,
+          "pull_through": 0.9128,
+          "rate_pnl": 0.0,
+          "total": 2982201.59
+        }
+      },
+      "pull_through": 0.9128,
+      "shock_bp": 0
+    },
+    {
+      "by_hedge": {
+        "0.0": {
+          "closed": 1099,
+          "fell_life": 101,
+          "fell_rate": 0,
+          "margin": 2982201.59,
+          "pull_through": 0.9128,
+          "rate_pnl": -6461436.77,
+          "total": -3479235.18
+        },
+        "0.25": {
+          "closed": 1099,
+          "fell_life": 101,
+          "fell_rate": 0,
+          "margin": 2982201.59,
+          "pull_through": 0.9128,
+          "rate_pnl": -4691747.62,
+          "total": -1709546.04
+        },
+        "0.5": {
+          "closed": 1099,
+          "fell_life": 101,
+          "fell_rate": 0,
+          "margin": 2982201.59,
+          "pull_through": 0.9128,
+          "rate_pnl": -2922058.48,
+          "total": 60143.1
+        },
+        "0.75": {
+          "closed": 1099,
+          "fell_life": 101,
+          "fell_rate": 0,
+          "margin": 2982201.59,
+          "pull_through": 0.9128,
+          "rate_pnl": -1152369.34,
+          "total": 1829832.25
+        },
+        "1.0": {
+          "closed": 1099,
+          "fell_life": 101,
+          "fell_rate": 0,
+          "margin": 2982201.59,
+          "pull_through": 0.9128,
+          "rate_pnl": 617319.8,
+          "total": 3599521.39
+        }
+      },
+      "pull_through": 0.9128,
+      "shock_bp": 25
+    },
+    {
+      "by_hedge": {
+        "0.0": {
+          "closed": 1099,
+          "fell_life": 101,
+          "fell_rate": 0,
+          "margin": 2982201.59,
+          "pull_through": 0.9128,
+          "rate_pnl": -12922873.53,
+          "total": -9940671.95
+        },
+        "0.25": {
+          "closed": 1099,
+          "fell_life": 101,
+          "fell_rate": 0,
+          "margin": 2982201.59,
+          "pull_through": 0.9128,
+          "rate_pnl": -9383495.25,
+          "total": -6401293.66
+        },
+        "0.5": {
+          "closed": 1099,
+          "fell_life": 101,
+          "fell_rate": 0,
+          "margin": 2982201.59,
+          "pull_through": 0.9128,
+          "rate_pnl": -5844116.96,
+          "total": -2861915.38
+        },
+        "0.75": {
+          "closed": 1099,
+          "fell_life": 101,
+          "fell_rate": 0,
+          "margin": 2982201.59,
+          "pull_through": 0.9128,
+          "rate_pnl": -2304738.68,
+          "total": 677462.91
+        },
+        "1.0": {
+          "closed": 1099,
+          "fell_life": 101,
+          "fell_rate": 0,
+          "margin": 2982201.59,
+          "pull_through": 0.9128,
+          "rate_pnl": 1234639.61,
+          "total": 4216841.19
+        }
+      },
+      "pull_through": 0.9128,
+      "shock_bp": 50
+    },
+    {
+      "by_hedge": {
+        "0.0": {
+          "closed": 1099,
+          "fell_life": 101,
+          "fell_rate": 0,
+          "margin": 2982201.59,
+          "pull_through": 0.9128,
+          "rate_pnl": -19384310.3,
+          "total": -16402108.72
+        },
+        "0.25": {
+          "closed": 1099,
+          "fell_life": 101,
+          "fell_rate": 0,
+          "margin": 2982201.59,
+          "pull_through": 0.9128,
+          "rate_pnl": -14075242.87,
+          "total": -11093041.29
+        },
+        "0.5": {
+          "closed": 1099,
+          "fell_life": 101,
+          "fell_rate": 0,
+          "margin": 2982201.59,
+          "pull_through": 0.9128,
+          "rate_pnl": -8766175.45,
+          "total": -5783973.86
+        },
+        "0.75": {
+          "closed": 1099,
+          "fell_life": 101,
+          "fell_rate": 0,
+          "margin": 2982201.59,
+          "pull_through": 0.9128,
+          "rate_pnl": -3457108.02,
+          "total": -474906.43
+        },
+        "1.0": {
+          "closed": 1099,
+          "fell_life": 101,
+          "fell_rate": 0,
+          "margin": 2982201.59,
+          "pull_through": 0.9128,
+          "rate_pnl": 1851959.41,
+          "total": 4834161.0
+        }
+      },
+      "pull_through": 0.9128,
+      "shock_bp": 75
+    },
+    {
+      "by_hedge": {
+        "0.0": {
+          "closed": 1099,
+          "fell_life": 101,
+          "fell_rate": 0,
+          "margin": 2982201.59,
+          "pull_through": 0.9128,
+          "rate_pnl": -25845747.07,
+          "total": -22863545.48
+        },
+        "0.25": {
+          "closed": 1099,
+          "fell_life": 101,
+          "fell_rate": 0,
+          "margin": 2982201.59,
+          "pull_through": 0.9128,
+          "rate_pnl": -18766990.5,
+          "total": -15784788.91
+        },
+        "0.5": {
+          "closed": 1099,
+          "fell_life": 101,
+          "fell_rate": 0,
+          "margin": 2982201.59,
+          "pull_through": 0.9128,
+          "rate_pnl": -11688233.93,
+          "total": -8706032.34
+        },
+        "0.75": {
+          "closed": 1099,
+          "fell_life": 101,
+          "fell_rate": 0,
+          "margin": 2982201.59,
+          "pull_through": 0.9128,
+          "rate_pnl": -4609477.36,
+          "total": -1627275.77
+        },
+        "1.0": {
+          "closed": 1099,
+          "fell_life": 101,
+          "fell_rate": 0,
+          "margin": 2982201.59,
+          "pull_through": 0.9128,
+          "rate_pnl": 2469279.21,
+          "total": 5451480.8
+        }
+      },
+      "pull_through": 0.9128,
+      "shock_bp": 100
+    }
+  ],
+  "meta": {
+    "baseline_fallout": 0.1,
+    "days": 75,
+    "duration": 6.5,
+    "hedge_ratios": [
+      0.0,
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ],
+    "horizon_days": 120,
+    "lock_days": 45,
+    "note": "Synthetic lock book and seeded rate paths. No market or borrower data.",
+    "origination_margin": 0.0075,
+    "path_seed_base": 1000,
+    "paths": 256,
+    "per_day": 16,
+    "seed": 7,
+    "shock_bps": [
+      -100,
+      -75,
+      -50,
+      -25,
+      0,
+      25,
+      50,
+      75,
+      100
+    ],
+    "spread_pp": 1.75,
+    "vol_bp": 4.0
+  },
+  "policies": {
+    "delta": {
+      "max_rate_pnl": -261516.04,
+      "mean_rate_pnl": -888316.45,
+      "mean_total": 1776039.84,
+      "min_rate_pnl": -3697043.73,
+      "p05_rate_pnl": -2261246.05,
+      "se_rate_pnl": 41404.63,
+      "std_rate_pnl": 662474.09
+    },
+    "full": {
+      "max_rate_pnl": 678213.27,
+      "mean_rate_pnl": -864097.8,
+      "mean_total": 1800258.5,
+      "min_rate_pnl": -5465748.55,
+      "p05_rate_pnl": -3494962.58,
+      "se_rate_pnl": 76560.38,
+      "std_rate_pnl": 1224966.16
+    },
+    "static_pull_through": {
+      "max_rate_pnl": 131898.51,
+      "mean_rate_pnl": -920159.22,
+      "mean_total": 1744197.08,
+      "min_rate_pnl": -3830170.97,
+      "p05_rate_pnl": -2206622.27,
+      "se_rate_pnl": 43049.53,
+      "std_rate_pnl": 688792.42
+    },
+    "unhedged": {
+      "max_rate_pnl": 5596059.86,
+      "mean_rate_pnl": -1147988.52,
+      "mean_total": 1516367.77,
+      "min_rate_pnl": -14862752.26,
+      "p05_rate_pnl": -7979928.58,
+      "se_rate_pnl": 253269.02,
+      "std_rate_pnl": 4052304.26
+    }
+  },
+  "sweep": {
+    "ratios": [
+      {
+        "hedge_ratio": 0.0,
+        "max_rate_pnl": 5596059.86,
+        "mean_rate_pnl": -1147988.52,
+        "min_rate_pnl": -14862752.26,
+        "std_rate_pnl": 4052304.26
+      },
+      {
+        "hedge_ratio": 0.1,
+        "max_rate_pnl": 4783340.01,
+        "mean_rate_pnl": -1119599.45,
+        "min_rate_pnl": -13309622.96,
+        "std_rate_pnl": 3559928.6
+      },
+      {
+        "hedge_ratio": 0.2,
+        "max_rate_pnl": 3979271.79,
+        "mean_rate_pnl": -1091210.38,
+        "min_rate_pnl": -11756493.66,
+        "std_rate_pnl": 3070236.19
+      },
+      {
+        "hedge_ratio": 0.3,
+        "max_rate_pnl": 3175203.58,
+        "mean_rate_pnl": -1062821.31,
+        "min_rate_pnl": -10203364.35,
+        "std_rate_pnl": 2584752.52
+      },
+      {
+        "hedge_ratio": 0.4,
+        "max_rate_pnl": 2414326.55,
+        "mean_rate_pnl": -1034432.23,
+        "min_rate_pnl": -8650235.05,
+        "std_rate_pnl": 2106389.73
+      },
+      {
+        "hedge_ratio": 0.5,
+        "max_rate_pnl": 1847298.42,
+        "mean_rate_pnl": -1006043.16,
+        "min_rate_pnl": -7097105.74,
+        "std_rate_pnl": 1641385.55
+      },
+      {
+        "hedge_ratio": 0.6,
+        "max_rate_pnl": 1280270.28,
+        "mean_rate_pnl": -977654.09,
+        "min_rate_pnl": -5543976.44,
+        "std_rate_pnl": 1205301.67
+      },
+      {
+        "hedge_ratio": 0.7,
+        "max_rate_pnl": 713242.15,
+        "mean_rate_pnl": -949265.02,
+        "min_rate_pnl": -3990847.13,
+        "std_rate_pnl": 844212.34
+      },
+      {
+        "hedge_ratio": 0.8,
+        "max_rate_pnl": 146214.02,
+        "mean_rate_pnl": -920875.94,
+        "min_rate_pnl": -3809260.67,
+        "std_rate_pnl": 688457.4
+      },
+      {
+        "hedge_ratio": 0.9,
+        "max_rate_pnl": -12944.53,
+        "mean_rate_pnl": -892486.87,
+        "min_rate_pnl": -4637504.61,
+        "std_rate_pnl": 858247.9
+      },
+      {
+        "hedge_ratio": 1.0,
+        "max_rate_pnl": 678213.27,
+        "mean_rate_pnl": -864097.8,
+        "min_rate_pnl": -5465748.55,
+        "std_rate_pnl": 1224966.16
+      }
+    ],
+    "variance_optimal": 0.747
+  }
+}

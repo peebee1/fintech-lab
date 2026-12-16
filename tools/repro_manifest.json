@@ -259,5 +259,13 @@
         "byte": ["results/summary.json", "results/summary.md"]
       }
     ]
+  },
+  "artifacts/2026-12-16-rate-lock-hedge/": {
+    "steps": [
+      {
+        "argv": ["python", "-m", "ratelock.cli", "bench"],
+        "byte": ["results/summary.json", "results/summary.md"]
+      }
+    ]
   }
 }

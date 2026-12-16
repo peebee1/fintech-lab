@@ -2,7 +2,7 @@
   "version": 1,
   "repo": "peebee1/fintech-lab",
   "started": "2026-10-23",
-  "sequence": 32,
+  "sequence": 33,
   "shipped": [
     {
       "date": "2026-10-23",
@@ -832,6 +832,22 @@
         "passed": 1235
       },
       "url": "",
+      "promoted": false
+    },
+    {
+      "date": "2026-12-16",
+      "id": "rate-lock-hedge",
+      "lane": "build",
+      "title": "A rate lock is a short option, and the hedge ratio only picks who pays",
+      "thesis": "On 1,200 synthetic rate locks worth USD 435,615,789 over 75 days, the borrower's free walk option costs USD 1,003,618, 23.04 bps of volume and 30.7 percent of a 75 bp origination margin. A 100 percent hedge turns a 100 bp rally into a USD 25,029,493 loss and a 100 bp selloff into a USD 5,451,481 gain; the rung that survives both tails is 0.50 at USD 10,871,980 worst case, while the variance minimiser 0.75 leaves USD 17,950,737. No ratio changes the mean: all four policies sit within one standard error of the same option premium, and a daily delta hedge beats the static pull-through ratio by 3.8 percent of standard deviation, inside noise.",
+      "path": "artifacts/2026-12-16-rate-lock-hedge/",
+      "theme": "mortgage",
+      "score": 4.55,
+      "tests": {
+        "passed": 34,
+        "failed": 0
+      },
+      "url": "https://github.com/peebee1/fintech-lab/tree/main/artifacts/2026-12-16-rate-lock-hedge",
       "promoted": false
     }
   ],

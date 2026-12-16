@@ -652,6 +652,27 @@
       },
       "notes": "Queue was empty: every backlog item was shipped or parked. Scored 4.45. Promotion candidate for the next recap.",
       "added": "2026-12-14"
+    },
+    {
+      "id": "rate-lock-hedge",
+      "title": "Rate lock hedging priced as a short option",
+      "thesis": "A rate lock is a short option: the borrower walks when rates fall and closes when rates rise, so the hedge ratio only chooses which quarter pays for the walk, it never removes the cost.",
+      "theme": "mortgage",
+      "type": "artifact",
+      "status": "shipped",
+      "scores": {
+        "s1": 5,
+        "s2": 4,
+        "s3": 4,
+        "s4": 5,
+        "s5": 5,
+        "s6": 5,
+        "s7": 4
+      },
+      "notes": "Queue was empty: every backlog item was shipped or parked and every hardening item was shipped, so this was scored and built in the same run. Shipped 2026-12-16, scored 4.55, promotion candidate. 1,200 synthetic rate locks over 75 days, USD 435,615,789 of volume, median ticket USD 335,764, 45 day lock, 6.5 year duration. Borrower walk option USD 1,003,618, 23.04 bps of volume, 30.7 percent of the USD 3,267,118 origination margin; unhedged mean rate P&L over 256 paths USD -1,147,989 (se 253,269), 26.35 bps. Expected pull-through at lock 80.2 percent, realised mean 81.5 percent (50.6 to 91.3). Shock ladder: at +100 bp unhedged -USD 22,863,545 and h=1.0 +USD 5,451,481; at -100 bp unhedged +USD 3,285,533 and h=1.0 -USD 25,029,493. Worst across the ladder: h=0 -22,863,545, h=0.25 -15,784,789, h=0.50 -10,871,980, h=0.75 -17,950,737, h=1.0 -25,029,493, so the min-max rung is 0.50. Ex-post variance minimiser 0.747, near the pull-through ratio. Four policies, standard deviation of rate P&L: unhedged 4,052,304; full 1,224,966; static pull-through 688,792; delta 662,474, 3.8 percent below static and inside the 4.5 percent relative error at 256 paths. Delta worst path -3,697,044 against static -3,830,171, 5th percentile slightly worse. No hedge changes the mean: all four means sit within one standard error of the USD 1.0M option cost. 34 tests, gate green at 1,243 python lines, both results files re-derived by tools/repro.py.",
+      "added": "2026-12-16",
+      "shipped": "2026-12-16",
+      "artifact": "artifacts/2026-12-16-rate-lock-hedge/"
     }
   ]
 }
