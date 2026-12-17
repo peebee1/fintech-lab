@@ -82,11 +82,11 @@ def test_committed_state_is_consistent():
     ledger_doc, backlog_doc, hardening_doc = state_check.load(ROOT / "state")
     assert state_check.state_problems(ledger_doc, backlog_doc, hardening_doc, root=ROOT) == []
     shipped = ledger_doc["shipped"]
-    assert len(shipped) == 52
+    assert len(shipped) == 53
     assert sum(1 for s in shipped if s["lane"] == "build") == 30
-    assert sum(1 for s in shipped if s["lane"] == "harden") == 22
+    assert sum(1 for s in shipped if s["lane"] == "harden") == 23
     assert sum(1 for i in backlog_doc["items"] if i["status"] == "shipped") == 30
-    assert sum(1 for i in hardening_doc["items"] if i["status"] == "shipped") == 22
+    assert sum(1 for i in hardening_doc["items"] if i["status"] == "shipped") == 23
 
 
 def test_a_build_row_with_no_queue_item_is_named():
@@ -147,6 +147,28 @@ def test_a_failed_or_parked_id_cannot_stay_queued():
     item = backlog_item(status="queued")
     problems = state_check.state_problems(doc, backlog(item), hardening())
     assert any("offers it again" in p for p in problems)
+
+
+def test_a_failed_harden_id_cannot_stay_queued():
+    doc = ledger(failed=[{"id": "h-thing", "reason": "gate failed twice"}])
+    problems = state_check.state_problems(doc, backlog(), hardening(hardening_item(status="queued")))
+    assert any(
+        p.startswith("hardening: h-thing is queued") and "offers it again" in p for p in problems
+    )
+
+
+def test_a_parked_harden_id_cannot_stay_proposed():
+    doc = ledger(parked=[{"id": "h-thing", "reason": "no measurable claim"}])
+    problems = state_check.state_problems(doc, backlog(), hardening(hardening_item(status="proposed")))
+    assert any(
+        p.startswith("hardening: h-thing is proposed") and "offers it again" in p for p in problems
+    )
+
+
+def test_a_failed_harden_item_marked_failed_is_consistent():
+    doc = ledger(failed=[{"id": "h-thing", "reason": "gate failed twice"}])
+    problems = state_check.state_problems(doc, backlog(), hardening(hardening_item(status="failed", shipped=None)))
+    assert problems == []
 
 
 def test_a_promoted_row_needs_a_url_and_a_date():

@@ -158,6 +158,16 @@ def state_problems(
                 f"backlog: {item.get('id')} is {item.get('status')} and also recorded "
                 "as parked or failed in the ledger, so the selector offers it again"
             )
+    # The same rule on the hardening queue. It was applied to backlog only, so a
+    # harden pick whose gate failed twice stayed queued in hardening.json, the
+    # selector offered it again on the next harden day, and this check passed the
+    # whole time. One id cannot be both closed in the ledger and open in a queue.
+    for item in harden_items:
+        if item.get("status") in {"queued", "proposed"} and item.get("id") in already_closed:
+            problems.append(
+                f"hardening: {item.get('id')} is {item.get('status')} and also recorded "
+                "as parked or failed in the ledger, so the selector offers it again"
+            )
 
     for row in shipped:
         if row.get("promoted") and not (row.get("promoted_url") and row.get("promoted_date")):

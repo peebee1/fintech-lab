@@ -849,6 +849,21 @@
       },
       "url": "https://github.com/peebee1/fintech-lab/tree/main/artifacts/2026-12-16-rate-lock-hedge",
       "promoted": false
+    },
+    {
+      "date": "2026-12-17",
+      "id": "h-harden-requeue",
+      "lane": "harden",
+      "title": "A harden pick that failed its gate twice stayed in the hardening queue",
+      "thesis": "state_check.py enforced the parked and failed rule on backlog.json only, so a harden pick recorded in ledger.failed stayed queued in hardening.json. A probe state directory printed PASS and the selector offered the failed id again at priority 20.0. The rule now runs on both queues, and HARDENING.md prints each closed item's status instead of calling everything Done.",
+      "path": "tools/state_check.py",
+      "theme": "quality",
+      "score": null,
+      "tests": {
+        "passed": 1273
+      },
+      "url": "",
+      "promoted": false
     }
   ],
   "parked": [],

@@ -84,3 +84,18 @@ def test_committed_ledger_renders_and_names_its_date():
     assert last is not None
     assert f"as of {last.isoformat()}" in text
     assert text == render_readme.dashboard(ledger)
+
+
+def test_a_failed_hardening_item_renders_with_its_status(monkeypatch):
+    doc = {"items": [
+        {"id": "h-a", "repo": "x", "title": "a fix", "defect": "a defect",
+         "impact": 4, "confidence": 5, "effort": 1, "status": "shipped"},
+        {"id": "h-b", "repo": "y", "title": "a broken fix", "defect": "a defect",
+         "impact": 4, "confidence": 5, "effort": 1, "status": "failed"},
+    ]}
+    monkeypatch.setattr(render_readme, "load", lambda name: doc)
+    text = render_readme.render_hardening()
+    assert "## Closed" in text
+    assert "| failed | y | a broken fix |" in text
+    assert "| shipped | x | a fix |" in text
+    assert "## Done" not in text

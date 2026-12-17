@@ -186,9 +186,9 @@ def render_hardening() -> str:
         priority = i["impact"] * i["confidence"] / i["effort"]
         lines.append(f"| {priority:.1f} | {i['repo']} | {i['title']} | {i['defect']} |")
     if done:
-        lines += ["", "## Done", "", "| Repo | Fix |", "|---|---|"]
+        lines += ["", "## Closed", "", "| Status | Repo | Fix |", "|---|---|---|"]
         for i in done:
-            lines.append(f"| {i['repo']} | {i['title']} |")
+            lines.append(f"| {i['status']} | {i['repo']} | {i['title']} |")
     lines.append("")
     return "\n".join(lines)
 

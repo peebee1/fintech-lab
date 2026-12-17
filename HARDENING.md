@@ -6,29 +6,30 @@ Fixes to the repos people already see. Priority is impact x confidence / effort,
 | Priority | Repo | Fix | Defect |
 |---|---|---|---|
 
-## Done
+## Closed
 
-| Repo | Fix |
-|---|---|
-| peebee1 | Add the profile README on the peebee1 account |
-| shopping-concierge | Fix the wall-clock test that broke on its own |
-| angelone-smartapi | Make the test suite runnable from a clean checkout |
-| agentic-commerce-protocol-poc | Add CI to the ACP proof of concept |
-| shopping-concierge | Add CI to shopping-concierge |
-| agent-bazaar | Add CI and a frozen mock benchmark to agent-bazaar |
-| all | Add repository topics and sharper descriptions |
-| angelone-smartapi | Rewrite the Angel One README around risk, not returns |
-| agentic-commerce-protocol-poc | Make the ACP benchmark a committed results file |
-| shopping-concierge | Refresh the stale catalog and eval numbers |
-| angelone-smartapi | Decide what the public main branch of the trading agent should show |
-| angelone-smartapi | Decide what leaves the machine before the mandate branch is public |
-| angelone-smartapi | Stop the SDK from writing bearer tokens into logs |
-| shopping-concierge | Make the README's keyless evaluation number a gate |
-| fintech-lab | Make the lab re-derive its own committed numbers in CI |
-| fintech-lab | A new public repo passes the surface check until someone declares it |
-| fintech-lab | The dashboard measures its streak against the ledger, not against the clock |
-| fintech-lab | The gate could not read the test count it ran |
-| fintech-lab | The repro gate only re-derived the results files somebody listed |
-| fintech-lab | The secret scan skipped every file it exists to catch |
-| fintech-lab | A manifest entry could declare every output volatile and compare nothing |
-| fintech-lab | The three state files were never compared, and had drifted on 8 records |
+| Status | Repo | Fix |
+|---|---|---|
+| shipped | peebee1 | Add the profile README on the peebee1 account |
+| shipped | shopping-concierge | Fix the wall-clock test that broke on its own |
+| shipped | angelone-smartapi | Make the test suite runnable from a clean checkout |
+| shipped | agentic-commerce-protocol-poc | Add CI to the ACP proof of concept |
+| shipped | shopping-concierge | Add CI to shopping-concierge |
+| shipped | agent-bazaar | Add CI and a frozen mock benchmark to agent-bazaar |
+| shipped | all | Add repository topics and sharper descriptions |
+| shipped | angelone-smartapi | Rewrite the Angel One README around risk, not returns |
+| shipped | agentic-commerce-protocol-poc | Make the ACP benchmark a committed results file |
+| shipped | shopping-concierge | Refresh the stale catalog and eval numbers |
+| shipped | angelone-smartapi | Decide what the public main branch of the trading agent should show |
+| shipped | angelone-smartapi | Decide what leaves the machine before the mandate branch is public |
+| shipped | angelone-smartapi | Stop the SDK from writing bearer tokens into logs |
+| shipped | shopping-concierge | Make the README's keyless evaluation number a gate |
+| shipped | fintech-lab | Make the lab re-derive its own committed numbers in CI |
+| shipped | fintech-lab | A new public repo passes the surface check until someone declares it |
+| shipped | fintech-lab | The dashboard measures its streak against the ledger, not against the clock |
+| shipped | fintech-lab | The gate could not read the test count it ran |
+| shipped | fintech-lab | The repro gate only re-derived the results files somebody listed |
+| shipped | fintech-lab | The secret scan skipped every file it exists to catch |
+| shipped | fintech-lab | A manifest entry could declare every output volatile and compare nothing |
+| shipped | fintech-lab | The three state files were never compared, and had drifted on 8 records |
+| shipped | fintech-lab | A harden pick that failed its gate twice stayed in the hardening queue |
