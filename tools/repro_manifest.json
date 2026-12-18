@@ -267,5 +267,13 @@
         "byte": ["results/summary.json", "results/summary.md"]
       }
     ]
+  },
+  "artifacts/2026-12-18-funds-availability/": {
+    "steps": [
+      {
+        "argv": ["python", "-m", "avails.cli", "bench"],
+        "byte": ["results/summary.json", "results/summary.md"]
+      }
+    ]
   }
 }

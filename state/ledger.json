@@ -864,6 +864,22 @@
       },
       "url": "",
       "promoted": false
+    },
+    {
+      "date": "2026-12-18",
+      "id": "funds-availability",
+      "lane": "build",
+      "title": "Funds availability schedule and the five day hold that breaks it",
+      "thesis": "On 18,000 synthetic branch deposits worth $43,177,027.00 over 180 business days, a five business day hold on every check breaches Regulation CC on all 9,029 check deposits, leaves $12,663,969.57 unavailable when due (61.35 percent of check value), and holds 41,793,134.01 dollars-days more than the legal floor, while the legal floor leaves $66,673.33 of returned-check loss. The local day 2 and nonlocal day 5 table without the first $275 rule still breaches 7,958 deposits for $2,370,376.60; the regulation's own large-deposit and repeated-overdraft exceptions cut loss by $10,054.24 for 20,559,434.21 extra dollars-days and 890 notices, and a screen on observable account facts captures 83.05 percent of that saving for 6,989,997.94 extra dollars-days. Releasing everything next day adds $30,542.18 of loss.",
+      "path": "artifacts/2026-12-18-funds-availability/",
+      "theme": "banking",
+      "score": 4.6,
+      "tests": {
+        "passed": 36,
+        "failed": 0
+      },
+      "url": "https://github.com/peebee1/fintech-lab/tree/main/artifacts/2026-12-18-funds-availability",
+      "promoted": false
     }
   ],
   "parked": [],

@@ -45,3 +45,4 @@ Run `python3 tools/select.py` for the selector's pick, including the anti repeti
 | shipped | Settlement fails priced by carry, not by the fine | market-infra |
 | shipped | Financial crime alert triage against mixed regulatory clocks | compliance |
 | shipped | Rate lock hedging priced as a short option | mortgage |
+| shipped | Funds availability schedule and the five day hold that breaks it | banking |

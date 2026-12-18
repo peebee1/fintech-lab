@@ -673,6 +673,27 @@
       "added": "2026-12-16",
       "shipped": "2026-12-16",
       "artifact": "artifacts/2026-12-16-rate-lock-hedge/"
+    },
+    {
+      "id": "funds-availability",
+      "title": "Funds availability schedule and the five day hold that breaks it",
+      "thesis": "A deposit's availability is a date built from type, amount, cutoff, account age and overdraft history, not a hold period. One hold applied to every check is late on every check deposit.",
+      "theme": "banking",
+      "type": "artifact",
+      "status": "shipped",
+      "scores": {
+        "s1": 5,
+        "s2": 5,
+        "s3": 4,
+        "s4": 4,
+        "s5": 5,
+        "s6": 5,
+        "s7": 4
+      },
+      "notes": "Queue was empty: every backlog item was shipped or parked and every hardening item was shipped, so this was scored 4.60 and built in the same run. Shipped 2026-12-18, scored 4.60, promotion candidate. 18,000 synthetic branch deposits, $43,177,027.00 over 180 business days (2026-01-05 to 2026-09-17), 1,200 accounts, 9,029 checks ($20,641,645.67), 98 returned checks ($152,326.45), 583 customer-days over $6,725, 197 new-account customer-days. Rules: 12 CFR 229.10, 229.11(c), 229.12, 229.13(a)(b)(d)(g)(h), 229.2(g) business day calendar, 14:00 cutoff assumption. blanket_five breaches all 9,029 check deposits (100 percent), breach amount $12,663,969.57 (61.35 percent of check value), late $42,124,700.01 dollars-days, excess over legal $41,793,134.01 dollars-days, loss $7,696.48 against legal floor $66,673.33 (43.77 percent of returned value, 32.30 bps of check volume); legal float 83,950,475.67 dollars-days. Releasing everything next day adds $30,542.18 of loss and releases 40,773,448.67 dollars-days early. schedule_days_only breaches 7,958 deposits for $2,370,376.60 and $5,521,377.97 late dollars-days. exceptions_max saves $10,054.24 for 20,559,434.21 extra dollars-days and 890 notices (557 large groups, 280 overdraft groups); screened saves $8,350.45 (83.05 percent of the maximum saving) for 6,989,997.94 extra dollars-days (34.00 percent of max float, 0.1195 against 0.0489 cents saved per extra dollar-day); return-aware ceiling saves the same $10,054.24 at 233,548.03 extra dollars-days (1.14 percent of max float) with 21 notices. 36 tests, gate green at 1,481 python lines, both results files re-derived by tools/repro.py.",
+      "added": "2026-12-18",
+      "shipped": "2026-12-18",
+      "artifact": "artifacts/2026-12-18-funds-availability/"
     }
   ]
 }
