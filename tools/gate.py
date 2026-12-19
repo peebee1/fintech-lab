@@ -119,7 +119,7 @@ def check_size(base: Path) -> tuple[bool, str]:
 
 
 def check_results(base: Path) -> tuple[bool, str]:
-    for candidate in ("results", "bench", "eval"):
+    for candidate in repro.OUTPUT_DIRS:
         directory = base / candidate
         if directory.is_dir() and any(p.is_file() for p in directory.rglob("*")):
             return True, f"measured output in {candidate}/"

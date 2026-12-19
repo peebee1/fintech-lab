@@ -10,18 +10,17 @@ I build agentic commerce and payments systems for a living. This repo is the par
 work that can be made public: the primitives, the failure modes, and the measurements.
 
 <!-- DASHBOARD:START -->
-**54 ships** | **5 day streak** (best 6, as of 2026-12-18) | 31 new artifacts | 23 fixes to existing repos
+**55 ships** | **6 day streak** (best 6, as of 2026-12-19) | 31 new artifacts | 24 fixes to existing repos
 
-Latest: **Funds availability schedule and the five day hold that breaks it** (2026-12-18)
+Latest: **The repro coverage check walked results/ while the gate accepted bench/ and eval/** (2026-12-19)
 
-> On 18,000 synthetic branch deposits worth $43,177,027.00 over 180 business days, a five business day hold on every check breaches Regulation CC on all 9,029 check deposits, leaves $12,663,969.57 unavailable when due (61.35 percent of check value), and holds 41,793,134.01 dollars-days more than the legal floor, while the legal floor leaves $66,673.33 of returned-check loss. The local day 2 and nonlocal day 5 table without the first $275 rule still breaches 7,958 deposits for $2,370,376.60; the regulation's own large-deposit and repeated-overdraft exceptions cut loss by $10,054.24 for 20,559,434.21 extra dollars-days and 890 notices, and a screen on observable account facts captures 83.05 percent of that saving for 6,989,997.94 extra dollars-days. Releasing everything next day adds $30,542.18 of loss.
-
-[Code and results](https://github.com/peebee1/fintech-lab/tree/main/artifacts/2026-12-18-funds-availability)
+> G3 accepted three directories for measured output and the check that every committed output is declared enumerated one. A file under bench/ or eval/ that no manifest step declared passed the gate that exists to re-derive it.
 
 ## Shipped
 
 | Date | Artifact | Claim | Tests | Score |
 |---|---|---|---|---|
+| 2026-12-19 | [The repro coverage check walked results/ while the gate accepted bench/ and eval/](tools/repro.py) | G3 accepted three directories for measured output and the check that every committed output is declared enumerated one. A file under bench/ or eval/ that no manifest step declared passed the gate that exists to re-derive it. | 1313 passed | n/a |
 | 2026-12-18 | [Funds availability schedule and the five day hold that breaks it](artifacts/2026-12-18-funds-availability/) | On 18,000 synthetic branch deposits worth $43,177,027.00 over 180 business days, a five business day hold on every check breaches Regulation CC on all 9,029 check deposits, leaves $12,663,969.57 unavailable when due (61.35 percent of check value), and holds 41,793,134.01 dollars-days more than the legal floor, while the legal floor leaves $66,673.33 of returned-check loss. The local day 2 and nonlocal day 5 table without the first $275 rule still breaches 7,958 deposits for $2,370,376.60; the regulation's own large-deposit and repeated-overdraft exceptions cut loss by $10,054.24 for 20,559,434.21 extra dollars-days and 890 notices, and a screen on observable account facts captures 83.05 percent of that saving for 6,989,997.94 extra dollars-days. Releasing everything next day adds $30,542.18 of loss. | 36 passed | 4.60 |
 | 2026-12-17 | [A harden pick that failed its gate twice stayed in the hardening queue](tools/state_check.py) | state_check.py enforced the parked and failed rule on backlog.json only, so a harden pick recorded in ledger.failed stayed queued in hardening.json. A probe state directory printed PASS and the selector offered the failed id again at priority 20.0. The rule now runs on both queues, and HARDENING.md prints each closed item's status instead of calling everything Done. | 1273 passed | n/a |
 | 2026-12-16 | [A rate lock is a short option, and the hedge ratio only picks who pays](artifacts/2026-12-16-rate-lock-hedge/) | On 1,200 synthetic rate locks worth USD 435,615,789 over 75 days, the borrower's free walk option costs USD 1,003,618, 23.04 bps of volume and 30.7 percent of a 75 bp origination margin. A 100 percent hedge turns a 100 bp rally into a USD 25,029,493 loss and a 100 bp selloff into a USD 5,451,481 gain; the rung that survives both tails is 0.50 at USD 10,871,980 worst case, while the variance minimiser 0.75 leaves USD 17,950,737. No ratio changes the mean: all four policies sit within one standard error of the same option premium, and a daily delta hedge beats the static pull-through ratio by 3.8 percent of standard deviation, inside noise. | 34 passed | 4.55 |

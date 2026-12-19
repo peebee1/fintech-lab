@@ -880,6 +880,21 @@
       },
       "url": "https://github.com/peebee1/fintech-lab/tree/main/artifacts/2026-12-18-funds-availability",
       "promoted": false
+    },
+    {
+      "date": "2026-12-19",
+      "id": "h-repro-output-dirs",
+      "lane": "harden",
+      "title": "The repro coverage check walked results/ while the gate accepted bench/ and eval/",
+      "thesis": "G3 accepted three directories for measured output and the check that every committed output is declared enumerated one. A file under bench/ or eval/ that no manifest step declared passed the gate that exists to re-derive it.",
+      "path": "tools/repro.py",
+      "theme": "trust",
+      "score": null,
+      "tests": {
+        "passed": 1313
+      },
+      "url": "",
+      "promoted": false
     }
   ],
   "parked": [],

@@ -82,11 +82,11 @@ def test_committed_state_is_consistent():
     ledger_doc, backlog_doc, hardening_doc = state_check.load(ROOT / "state")
     assert state_check.state_problems(ledger_doc, backlog_doc, hardening_doc, root=ROOT) == []
     shipped = ledger_doc["shipped"]
-    assert len(shipped) == 53
-    assert sum(1 for s in shipped if s["lane"] == "build") == 30
-    assert sum(1 for s in shipped if s["lane"] == "harden") == 23
-    assert sum(1 for i in backlog_doc["items"] if i["status"] == "shipped") == 30
-    assert sum(1 for i in hardening_doc["items"] if i["status"] == "shipped") == 23
+    assert len(shipped) == 55
+    assert sum(1 for s in shipped if s["lane"] == "build") == 31
+    assert sum(1 for s in shipped if s["lane"] == "harden") == 24
+    assert sum(1 for i in backlog_doc["items"] if i["status"] == "shipped") == 31
+    assert sum(1 for i in hardening_doc["items"] if i["status"] == "shipped") == 24
 
 
 def test_a_build_row_with_no_queue_item_is_named():

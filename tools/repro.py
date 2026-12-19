@@ -40,7 +40,11 @@ ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = ROOT / "tools" / "repro_manifest.json"
 SKIP = shutil.ignore_patterns("__pycache__", "*.pyc", ".pytest_cache", ".venv")
 SKIP_PARTS = {"__pycache__", ".pytest_cache", ".venv", ".git", "node_modules"}
-OUTPUT_DIR = "results"
+# Every directory an artifact may put measured output in. gate.check_results accepts
+# these, so coverage has to enumerate the same set: while it walked only results/,
+# a committed file under bench/ or eval/ was a number no manifest step declared and
+# G3 passed on it.
+OUTPUT_DIRS = ("results", "bench", "eval")
 
 
 @dataclass
@@ -91,14 +95,15 @@ def coverage(artifact_dir: Path, entry: dict) -> tuple[list[str], list[str]]:
     base = Path(artifact_dir)
     declared = declared_paths(entry)
     on_disk: set[str] = set()
-    for directory in base.rglob(OUTPUT_DIR):
-        if not directory.is_dir():
-            continue
-        if any(part in SKIP_PARTS for part in directory.relative_to(base).parts):
-            continue
-        for path in directory.rglob("*"):
-            if path.is_file() and not any(part in SKIP_PARTS for part in path.parts):
-                on_disk.add(path.relative_to(base).as_posix())
+    for name in OUTPUT_DIRS:
+        for directory in base.rglob(name):
+            if not directory.is_dir():
+                continue
+            if any(part in SKIP_PARTS for part in directory.relative_to(base).parts):
+                continue
+            for path in directory.rglob("*"):
+                if path.is_file() and not any(part in SKIP_PARTS for part in path.parts):
+                    on_disk.add(path.relative_to(base).as_posix())
     undeclared = sorted(on_disk - declared)
     missing = sorted(rel for rel in declared if not (base / rel).is_file())
     return undeclared, missing
@@ -177,7 +182,8 @@ def reproduce(artifact_dir: Path, entry: dict, workdir: Path | None = None) -> R
     undeclared, missing = coverage(artifact_dir, entry)
     for rel in undeclared:
         report.failures.append(
-            f"{rel}: committed in results/ but no step declares it, so nothing re-derives it"
+            f"{rel}: committed in an output directory but no step declares it, "
+            "so nothing re-derives it"
         )
     for rel in missing:
         report.failures.append(f"{rel}: declared in the manifest but not committed")

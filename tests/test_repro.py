@@ -177,7 +177,7 @@ def test_committed_results_file_nobody_declares_fails(tmp_path: Path) -> None:
     report = repro.reproduce(art, ENTRY)
     assert not report.ok
     assert any(
-        "results/summary.md: committed in results/ but no step declares it" in f
+        "results/summary.md: committed in an output directory but no step declares it" in f
         for f in report.failures
     )
 
@@ -306,3 +306,35 @@ def test_every_manifest_entry_compares_at_least_one_file() -> None:
         if compared == 0:
             problems.append(key)
     assert problems == [], f"entries that compare nothing: {problems}"
+
+
+@pytest.mark.parametrize("name", repro.OUTPUT_DIRS)
+def test_coverage_walks_every_output_dir_the_gate_accepts(tmp_path: Path, name: str) -> None:
+    """gate.check_results accepts results/, bench/ and eval/ as measured output.
+
+    coverage() used to enumerate only results/, so a file committed under bench/ or
+    eval/ that no manifest step declared was invisible to G3.
+    """
+    art = make_artifact(tmp_path / name)
+    (art / name).mkdir(exist_ok=True)
+    (art / name / "stray.json").write_text("{}\n", encoding="utf-8")
+    undeclared, _ = repro.coverage(art, ENTRY)
+    assert f"{name}/stray.json" in undeclared
+
+
+def test_gate_g3_fails_on_an_undeclared_bench_file(tmp_path: Path) -> None:
+    import gate
+
+    art = make_artifact(tmp_path / "bench-art")
+    (art / "bench").mkdir()
+    (art / "bench" / "summary.json").write_text('{"net": 1}\n', encoding="utf-8")
+    (art / "bench" / "stray.csv").write_text("a,b\n", encoding="utf-8")
+    entry = {"steps": [{"argv": ["python", "emit.py"], "byte": ["bench/summary.json"]}]}
+    real_entry_for = gate.repro.entry_for
+    gate.repro.entry_for = lambda base, manifest: entry
+    try:
+        ok, detail = gate.check_reproducible(art)
+    finally:
+        gate.repro.entry_for = real_entry_for
+    assert not ok
+    assert "bench/stray.csv" in detail

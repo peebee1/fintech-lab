@@ -33,3 +33,4 @@ Fixes to the repos people already see. Priority is impact x confidence / effort,
 | shipped | fintech-lab | A manifest entry could declare every output volatile and compare nothing |
 | shipped | fintech-lab | The three state files were never compared, and had drifted on 8 records |
 | shipped | fintech-lab | A harden pick that failed its gate twice stayed in the hardening queue |
+| shipped | fintech-lab | The repro coverage check walked results/ while the gate accepted bench/ and eval/ |
