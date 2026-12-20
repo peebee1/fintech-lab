@@ -67,6 +67,16 @@
       "repo": "vendor-bank-change",
       "description": "Verify a vendor bank change on the event, not the amount. 120 synthetic payment diversions scored against eight accounts payable controls: an amount threshold catches 7.81 percent of the value, an event keyed callback catches 97.78 percent.",
       "topics": ["accounts-payable", "bec-fraud", "fintech", "fraud", "payments", "python", "security"]
+    },
+    {
+      "repo": "exchange-recon",
+      "description": "Retail order, fill, and position reconciliation against the exchange tape. Four policies scored on a 1,200 order synthetic session: reconciling the broker alone leaves 844 shares unexplained and reports zero breaks, a three way tape job closes the gap to zero and puts 87 percent of the exposure inside 60 review tickets.",
+      "topics": ["brokerage", "fintech", "market-data", "python", "reconciliation", "settlement", "trading"]
+    },
+    {
+      "repo": "agentpay-bench",
+      "description": "An open, deterministic benchmark for AI agents on payment operations",
+      "topics": ["agentic-commerce", "ai-agents", "benchmark", "fintech", "payments", "python"]
     }
   ]
 }
