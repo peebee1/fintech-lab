@@ -694,6 +694,27 @@
       "added": "2026-12-18",
       "shipped": "2026-12-18",
       "artifact": "artifacts/2026-12-18-funds-availability/"
+    },
+    {
+      "id": "beneficial-ownership",
+      "title": "Beneficial ownership at 25 percent is a path problem",
+      "thesis": "The customer's own ownership record lists companies, not people. The 25 percent test is a product along the chain, so a direct record check finds 256 of 1,134 owners and nobody at all for 420 of 600 customers.",
+      "theme": "kyc",
+      "type": "artifact",
+      "status": "shipped",
+      "scores": {
+        "s1": 5,
+        "s2": 4,
+        "s3": 4,
+        "s4": 5,
+        "s5": 5,
+        "s6": 5,
+        "s7": 4
+      },
+      "notes": "Queue was empty: every backlog item was shipped or parked and every hardening item was shipped, so this was scored 4.55 and built in the same run. Shipped 2026-12-21, promotion candidate. 600 synthetic customer entities, 1,357 holding entities, 4,423 ownership edges, 757 natural persons, 1,134 beneficial owners at or above 25 percent (1.89 per customer), chains up to 6 layers. Direct record only 256 owners (22.57 percent), 420 customers with no owner, 856 documents. One hop 591 (52.12 percent) for 1,705 documents; two hops 873 (76.98 percent) for 2,385; three hops 1,056 (93.12 percent) for 2,825, 6 customers still with no owner; full look through 1,134 (100 percent) for 3,091 documents (1,957 entity records, 261.1 percent more than direct). First visible by layer: 256, 335, 282, 183, 51, 24, 3, sums to 1,134. 17 owners sit exactly on 25.00 percent. Threshold sweep at full look through: 10 percent flags 1,495 names (+361) for 3,452 documents (+11.7 percent); 50 percent flags 422 (-712); 361 pairs between 10 and 25 percent hold 10.74 percent of the equity. Precision 100 percent on every rule by construction against exact rational closure, float gap 1.11e-16, shares sum error 2.22e-16. 29 tests, gate green at 999 python lines, both results files re-derived by tools/repro.py.",
+      "added": "2026-12-21",
+      "shipped": "2026-12-21",
+      "artifact": "artifacts/2026-12-21-beneficial-ownership/"
     }
   ]
 }

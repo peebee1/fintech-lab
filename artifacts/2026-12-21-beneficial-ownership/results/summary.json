@@ -1,0 +1,215 @@
+{
+  "book": {
+    "chains_by_depth": {
+      "0": 86,
+      "1": 116,
+      "2": 141,
+      "3": 142,
+      "4": 58,
+      "5": 41,
+      "6": 16
+    },
+    "customers": 600,
+    "customers_with_no_owner": 0,
+    "entities_total": 1957,
+    "holding_entities": 1357,
+    "max_chain": 6,
+    "mean_chain": 2.26,
+    "owners_exactly_on_line": 17,
+    "ownership_edges": 4423,
+    "persons_in_pool": 900,
+    "persons_named": 757,
+    "truth_owners": 1134,
+    "truth_owners_per_customer": 1.89
+  },
+  "closure": {
+    "max_float_exact_gap": 1.11e-16,
+    "max_sum_error": 2.22e-16
+  },
+  "discovery": [
+    {
+      "first_found": 256,
+      "policy": "direct record only"
+    },
+    {
+      "first_found": 335,
+      "policy": "one hop"
+    },
+    {
+      "first_found": 282,
+      "policy": "two hops"
+    },
+    {
+      "first_found": 183,
+      "policy": "three hops"
+    },
+    {
+      "first_found": 51,
+      "policy": "four hops"
+    },
+    {
+      "first_found": 24,
+      "policy": "five hops"
+    },
+    {
+      "first_found": 3,
+      "policy": "full look through"
+    }
+  ],
+  "near_line": {
+    "equity_held_pct_of_book": 10.74,
+    "pairs_10_to_25_pct": 361
+  },
+  "rules": [
+    {
+      "caught": 256,
+      "customers_missing": 490,
+      "customers_no_owner": 420,
+      "documents": 856,
+      "documents_per_customer": 1.43,
+      "entity_records": 600,
+      "extra_documents_pct": 0.0,
+      "pairs_found": 256,
+      "policy": "direct record only",
+      "precision_pct": 100.0,
+      "recall_pct": 22.57,
+      "steps": 0,
+      "truth_pairs": 1134,
+      "wrong": 0
+    },
+    {
+      "caught": 591,
+      "customers_missing": 345,
+      "customers_no_owner": 201,
+      "documents": 1705,
+      "documents_per_customer": 2.84,
+      "entity_records": 1114,
+      "extra_documents_pct": 99.2,
+      "pairs_found": 591,
+      "policy": "one hop",
+      "precision_pct": 100.0,
+      "recall_pct": 52.12,
+      "steps": 1,
+      "truth_pairs": 1134,
+      "wrong": 0
+    },
+    {
+      "caught": 873,
+      "customers_missing": 190,
+      "customers_no_owner": 58,
+      "documents": 2385,
+      "documents_per_customer": 3.98,
+      "entity_records": 1512,
+      "extra_documents_pct": 178.6,
+      "pairs_found": 873,
+      "policy": "two hops",
+      "precision_pct": 100.0,
+      "recall_pct": 76.98,
+      "steps": 2,
+      "truth_pairs": 1134,
+      "wrong": 0
+    },
+    {
+      "caught": 1056,
+      "customers_missing": 65,
+      "customers_no_owner": 6,
+      "documents": 2825,
+      "documents_per_customer": 4.71,
+      "entity_records": 1769,
+      "extra_documents_pct": 230.0,
+      "pairs_found": 1056,
+      "policy": "three hops",
+      "precision_pct": 100.0,
+      "recall_pct": 93.12,
+      "steps": 3,
+      "truth_pairs": 1134,
+      "wrong": 0
+    },
+    {
+      "caught": 1107,
+      "customers_missing": 25,
+      "customers_no_owner": 1,
+      "documents": 2991,
+      "documents_per_customer": 4.99,
+      "entity_records": 1884,
+      "extra_documents_pct": 249.4,
+      "pairs_found": 1107,
+      "policy": "four hops",
+      "precision_pct": 100.0,
+      "recall_pct": 97.62,
+      "steps": 4,
+      "truth_pairs": 1134,
+      "wrong": 0
+    },
+    {
+      "caught": 1131,
+      "customers_missing": 3,
+      "customers_no_owner": 0,
+      "documents": 3072,
+      "documents_per_customer": 5.12,
+      "entity_records": 1941,
+      "extra_documents_pct": 258.9,
+      "pairs_found": 1131,
+      "policy": "five hops",
+      "precision_pct": 100.0,
+      "recall_pct": 99.74,
+      "steps": 5,
+      "truth_pairs": 1134,
+      "wrong": 0
+    },
+    {
+      "caught": 1134,
+      "customers_missing": 0,
+      "customers_no_owner": 0,
+      "documents": 3091,
+      "documents_per_customer": 5.15,
+      "entity_records": 1957,
+      "extra_documents_pct": 261.1,
+      "pairs_found": 1134,
+      "policy": "full look through",
+      "precision_pct": 100.0,
+      "recall_pct": 100.0,
+      "steps": -1,
+      "truth_pairs": 1134,
+      "wrong": 0
+    }
+  ],
+  "seed": 20261221,
+  "threshold_sweep": [
+    {
+      "documents": 3527,
+      "extra_documents_pct": 14.1,
+      "names_beyond_legal_line": 436,
+      "persons_flagged": 1570,
+      "threshold_pct": 5.0
+    },
+    {
+      "documents": 3452,
+      "extra_documents_pct": 11.7,
+      "names_beyond_legal_line": 361,
+      "persons_flagged": 1495,
+      "threshold_pct": 10.0
+    },
+    {
+      "documents": 3343,
+      "extra_documents_pct": 8.2,
+      "names_beyond_legal_line": 252,
+      "persons_flagged": 1386,
+      "threshold_pct": 15.0
+    },
+    {
+      "documents": 3091,
+      "extra_documents_pct": 0.0,
+      "names_beyond_legal_line": 0,
+      "persons_flagged": 1134,
+      "threshold_pct": 25.0
+    },
+    {
+      "documents": 2379,
+      "extra_documents_pct": -23.0,
+      "names_beyond_legal_line": -712,
+      "persons_flagged": 422,
+      "threshold_pct": 50.0
+    }
+  ]
+}

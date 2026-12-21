@@ -2,7 +2,7 @@
   "version": 1,
   "repo": "peebee1/fintech-lab",
   "started": "2026-10-23",
-  "sequence": 33,
+  "sequence": 34,
   "shipped": [
     {
       "date": "2026-10-23",
@@ -897,6 +897,22 @@
         "passed": 1313
       },
       "url": "",
+      "promoted": false
+    },
+    {
+      "date": "2026-12-21",
+      "id": "beneficial-ownership",
+      "lane": "build",
+      "title": "Beneficial ownership at 25 percent is a path problem",
+      "thesis": "On 600 synthetic customer entities held through 1,357 holding companies, reading the customer's own ownership record finds 256 of 1,134 beneficial owners (22.57 percent) and finds nobody at all for 420 customers. One hop finds 591 (52.12 percent) for 1,705 documents, two hops 873 (76.98 percent), three hops 1,056 (93.12 percent) and a complete look through 1,134 for 3,091 documents, 261.1 percent more than the direct rule. The last 78 owners cost 266 more documents. 17 owners sit exactly on 25.00 percent, and 361 pairs between 10 and 25 percent hold 10.74 percent of the book's equity.",
+      "path": "artifacts/2026-12-21-beneficial-ownership/",
+      "theme": "kyc",
+      "score": 4.55,
+      "tests": {
+        "passed": 29,
+        "failed": 0
+      },
+      "url": "https://github.com/peebee1/fintech-lab/tree/main/artifacts/2026-12-21-beneficial-ownership",
       "promoted": false
     }
   ],

@@ -46,3 +46,4 @@ Run `python3 tools/select.py` for the selector's pick, including the anti repeti
 | shipped | Financial crime alert triage against mixed regulatory clocks | compliance |
 | shipped | Rate lock hedging priced as a short option | mortgage |
 | shipped | Funds availability schedule and the five day hold that breaks it | banking |
+| shipped | Beneficial ownership at 25 percent is a path problem | kyc |

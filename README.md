@@ -10,16 +10,19 @@ I build agentic commerce and payments systems for a living. This repo is the par
 work that can be made public: the primitives, the failure modes, and the measurements.
 
 <!-- DASHBOARD:START -->
-**55 ships** | **6 day streak** (best 6, as of 2026-12-19) | 31 new artifacts | 24 fixes to existing repos
+**56 ships** | **1 day streak** (best 6, as of 2026-12-21) | 32 new artifacts | 24 fixes to existing repos
 
-Latest: **The repro coverage check walked results/ while the gate accepted bench/ and eval/** (2026-12-19)
+Latest: **Beneficial ownership at 25 percent is a path problem** (2026-12-21)
 
-> G3 accepted three directories for measured output and the check that every committed output is declared enumerated one. A file under bench/ or eval/ that no manifest step declared passed the gate that exists to re-derive it.
+> On 600 synthetic customer entities held through 1,357 holding companies, reading the customer's own ownership record finds 256 of 1,134 beneficial owners (22.57 percent) and finds nobody at all for 420 customers. One hop finds 591 (52.12 percent) for 1,705 documents, two hops 873 (76.98 percent), three hops 1,056 (93.12 percent) and a complete look through 1,134 for 3,091 documents, 261.1 percent more than the direct rule. The last 78 owners cost 266 more documents. 17 owners sit exactly on 25.00 percent, and 361 pairs between 10 and 25 percent hold 10.74 percent of the book's equity.
+
+[Code and results](https://github.com/peebee1/fintech-lab/tree/main/artifacts/2026-12-21-beneficial-ownership)
 
 ## Shipped
 
 | Date | Artifact | Claim | Tests | Score |
 |---|---|---|---|---|
+| 2026-12-21 | [Beneficial ownership at 25 percent is a path problem](artifacts/2026-12-21-beneficial-ownership/) | On 600 synthetic customer entities held through 1,357 holding companies, reading the customer's own ownership record finds 256 of 1,134 beneficial owners (22.57 percent) and finds nobody at all for 420 customers. One hop finds 591 (52.12 percent) for 1,705 documents, two hops 873 (76.98 percent), three hops 1,056 (93.12 percent) and a complete look through 1,134 for 3,091 documents, 261.1 percent more than the direct rule. The last 78 owners cost 266 more documents. 17 owners sit exactly on 25.00 percent, and 361 pairs between 10 and 25 percent hold 10.74 percent of the book's equity. | 29 passed | 4.55 |
 | 2026-12-19 | [The repro coverage check walked results/ while the gate accepted bench/ and eval/](tools/repro.py) | G3 accepted three directories for measured output and the check that every committed output is declared enumerated one. A file under bench/ or eval/ that no manifest step declared passed the gate that exists to re-derive it. | 1313 passed | n/a |
 | 2026-12-18 | [Funds availability schedule and the five day hold that breaks it](artifacts/2026-12-18-funds-availability/) | On 18,000 synthetic branch deposits worth $43,177,027.00 over 180 business days, a five business day hold on every check breaches Regulation CC on all 9,029 check deposits, leaves $12,663,969.57 unavailable when due (61.35 percent of check value), and holds 41,793,134.01 dollars-days more than the legal floor, while the legal floor leaves $66,673.33 of returned-check loss. The local day 2 and nonlocal day 5 table without the first $275 rule still breaches 7,958 deposits for $2,370,376.60; the regulation's own large-deposit and repeated-overdraft exceptions cut loss by $10,054.24 for 20,559,434.21 extra dollars-days and 890 notices, and a screen on observable account facts captures 83.05 percent of that saving for 6,989,997.94 extra dollars-days. Releasing everything next day adds $30,542.18 of loss. | 36 passed | 4.60 |
 | 2026-12-17 | [A harden pick that failed its gate twice stayed in the hardening queue](tools/state_check.py) | state_check.py enforced the parked and failed rule on backlog.json only, so a harden pick recorded in ledger.failed stayed queued in hardening.json. A probe state directory printed PASS and the selector offered the failed id again at priority 20.0. The rule now runs on both queues, and HARDENING.md prints each closed item's status instead of calling everything Done. | 1273 passed | n/a |
