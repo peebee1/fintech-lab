@@ -256,6 +256,16 @@ def check_ledger(ledger_path: Path | None = None) -> tuple[bool, list[str], str]
     for entry in ledger.get("shipped", []):
         rel = entry.get("path", "")
         if not rel.startswith("artifacts/"):
+            # A build row that names no artifact is not a row to skip: it is a
+            # ship counted in the dashboard with no suite and no number. This
+            # loop used to skip it before recording the id, so a phantom build
+            # passed here while the ledger published one more ship than it
+            # could collect tests for.
+            if entry.get("lane") == "build":
+                failures.append(
+                    f"{entry['id']}: build ship has no artifact path under artifacts/, "
+                    "so no suite is checked for it"
+                )
             continue
         published.add(rel.rstrip("/"))
         base = (ROOT / rel).resolve()

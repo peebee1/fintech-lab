@@ -82,11 +82,16 @@ def test_committed_state_is_consistent():
     ledger_doc, backlog_doc, hardening_doc = state_check.load(ROOT / "state")
     assert state_check.state_problems(ledger_doc, backlog_doc, hardening_doc, root=ROOT) == []
     shipped = ledger_doc["shipped"]
-    assert len(shipped) == 56
+    assert len(shipped) == 57
     assert sum(1 for s in shipped if s["lane"] == "build") == 32
-    assert sum(1 for s in shipped if s["lane"] == "harden") == 24
+    assert sum(1 for s in shipped if s["lane"] == "harden") == 25
     assert sum(1 for i in backlog_doc["items"] if i["status"] == "shipped") == 32
-    assert sum(1 for i in hardening_doc["items"] if i["status"] == "shipped") == 24
+    assert sum(1 for i in hardening_doc["items"] if i["status"] == "shipped") == 25
+    assert all(
+        s.get("path", "").startswith("artifacts/")
+        for s in shipped
+        if s["lane"] == "build"
+    )
 
 
 def test_a_build_row_with_no_queue_item_is_named():
@@ -192,6 +197,31 @@ def test_a_ledger_path_that_does_not_exist_is_named(tmp_path):
         ledger(row), backlog(item), hardening(), root=tmp_path
     )
     assert any("does not exist" in p for p in problems)
+
+
+def test_a_build_row_with_no_artifact_path_is_named():
+    row = build_row(path="")
+    problems = state_check.state_problems(ledger(row), backlog(backlog_item()), hardening())
+    assert any(
+        "build ship thing has no artifact path" in p and "nothing publishes" in p
+        for p in problems
+    )
+
+
+def test_a_build_row_missing_the_path_key_is_named():
+    row = build_row()
+    del row["path"]
+    problems = state_check.state_problems(ledger(row), backlog(backlog_item()), hardening())
+    assert any("build ship thing has no artifact path" in p for p in problems)
+
+
+def test_a_build_row_pointing_outside_artifacts_is_named():
+    row = build_row(path="tools/repro.py")
+    problems = state_check.state_problems(ledger(row), backlog(backlog_item()), hardening())
+    assert any(
+        "points at tools/repro.py" in p and "not an artifact directory" in p
+        for p in problems
+    )
 
 
 def write_state(directory: Path, ledger_doc: dict, backlog_doc: dict, hardening_doc: dict):

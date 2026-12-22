@@ -124,6 +124,39 @@ def test_a_ledger_path_that_does_not_exist_is_named(tmp_path, monkeypatch) -> No
     assert "gone: directory artifacts/gone does not exist" in failures
 
 
+def test_a_build_row_with_no_artifact_path_is_named(tmp_path, monkeypatch) -> None:
+    monkeypatch.setattr(gate, "ROOT", tmp_path)
+    monkeypatch.setattr(gate, "collect_tests", lambda base: (5, ""))
+    ledger = ledger_with(tmp_path, [
+        {"id": "phantom", "lane": "build", "path": "", "tests": {"passed": 12}},
+    ])
+    ok, failures, _ = gate.check_ledger(ledger)
+    assert not ok
+    assert (
+        "phantom: build ship has no artifact path under artifacts/, "
+        "so no suite is checked for it"
+    ) in failures
+
+
+def test_a_build_row_with_a_missing_path_key_is_named(tmp_path, monkeypatch) -> None:
+    monkeypatch.setattr(gate, "ROOT", tmp_path)
+    ledger = ledger_with(tmp_path, [{"id": "phantom", "lane": "build"}])
+    ok, failures, _ = gate.check_ledger(ledger)
+    assert not ok
+    assert any("phantom: build ship has no artifact path" in f for f in failures)
+
+
+def test_a_harden_row_with_no_artifact_path_is_still_skipped(tmp_path, monkeypatch) -> None:
+    monkeypatch.setattr(gate, "ROOT", tmp_path)
+    ledger = ledger_with(tmp_path, [
+        {"id": "h-fix", "lane": "harden", "path": "", "tests": {"passed": 5}},
+        {"id": "h-tool", "lane": "harden", "path": "tools/repro.py", "tests": {"passed": 5}},
+    ])
+    ok, failures, detail = gate.check_ledger(ledger)
+    assert ok, failures
+    assert "0 of 0" in detail
+
+
 def test_a_missing_published_count_fails(tmp_path, monkeypatch) -> None:
     (tmp_path / "artifacts" / "x").mkdir(parents=True)
     monkeypatch.setattr(gate, "ROOT", tmp_path)
@@ -136,13 +169,11 @@ def test_a_missing_published_count_fails(tmp_path, monkeypatch) -> None:
 
 def test_every_artifact_is_in_the_ledger_and_has_a_suite() -> None:
     ledger = json.loads((ROOT / "state" / "ledger.json").read_text(encoding="utf-8"))
-    published = {
-        entry["path"].rstrip("/")
-        for entry in ledger["shipped"]
-        if entry.get("path", "").startswith("artifacts/")
-    }
+    builds = [entry for entry in ledger["shipped"] if entry.get("lane") == "build"]
+    published = {entry.get("path", "").rstrip("/") for entry in builds}
     on_disk = {f"artifacts/{p.name}" for p in (ROOT / "artifacts").iterdir() if p.is_dir()}
     assert published == on_disk
+    assert len(builds) == len(on_disk), "a build ship with no artifact directory is counted"
     assert all((ROOT / rel / "tests").is_dir() for rel in published)
 
 

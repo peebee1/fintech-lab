@@ -92,6 +92,23 @@ def state_problems(
                         f"ledger: {entry.get('id')} parked at {rel}, which does not exist"
                     )
 
+    # A build ship is a directory of code, a suite and a number. The path check
+    # above only ran on a non-empty path (`if rel and ...`), so a build row with
+    # no path at all passed here and gate.py --ledger skipped it like a harden
+    # row: the dashboard counted it as a ship and nothing collected its suite.
+    for row in build_rows:
+        rel = norm(row.get("path"))
+        if not rel:
+            problems.append(
+                f"ledger: build ship {row.get('id')} has no artifact path, "
+                "so nothing publishes its code or its number"
+            )
+        elif not rel.startswith("artifacts/"):
+            problems.append(
+                f"ledger: build ship {row.get('id')} points at {rel}, "
+                "not an artifact directory under artifacts/"
+            )
+
     backlog_items = backlog.get("items") or []
     backlog_shipped = [i for i in backlog_items if i.get("status") == "shipped"]
 
