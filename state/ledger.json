@@ -929,6 +929,22 @@
       },
       "url": "",
       "promoted": false
+    },
+    {
+      "date": "2026-12-23",
+      "id": "posting-order",
+      "lane": "build",
+      "title": "Posting order is a small part of the overdraft bill",
+      "thesis": "The same debits in a different order are the same money and a different fee bill: high to low posts the largest item first, then charges on the small items it drags under. On 1,200 synthetic accounts it is worth 2.3 percent of fees, a $150 buffer removes 74.1 percent, and a 36 percent credit line costs 161.9 times less.",
+      "path": "artifacts/2026-12-23-posting-order/",
+      "theme": "checking",
+      "score": 4.55,
+      "tests": {
+        "passed": 31,
+        "failed": 0
+      },
+      "url": "https://github.com/peebee1/fintech-lab/tree/main/artifacts/2026-12-23-posting-order",
+      "promoted": false
     }
   ],
   "parked": [],

@@ -715,6 +715,27 @@
       "added": "2026-12-21",
       "shipped": "2026-12-21",
       "artifact": "artifacts/2026-12-21-beneficial-ownership/"
+    },
+    {
+      "id": "posting-order",
+      "title": "Posting order is a small part of the overdraft bill",
+      "thesis": "The same debits in a different order are the same money and a different fee bill: high to low posts the largest item first, then charges on the small items it drags under. On 1,200 synthetic accounts it is worth 2.3 percent of fees, a $150 buffer removes 74.1 percent, and a 36 percent credit line costs 161.9 times less.",
+      "theme": "checking",
+      "type": "artifact",
+      "status": "shipped",
+      "scores": {
+        "s1": 5,
+        "s2": 4,
+        "s3": 4,
+        "s4": 5,
+        "s5": 5,
+        "s6": 5,
+        "s7": 4
+      },
+      "notes": "Queue was empty: every backlog item was shipped or parked and every hardening item was shipped, so this was scored against RUBRIC.md section 2 and built in the same run. Shipped 2026-12-23, scored 4.55. 1,200 synthetic checking accounts, 120 days, 263,563 presented items, $17,945,036.54 credits, $12,318,387.42 debits presented, median opening $1,916.81, mean monthly income $3,780.70. $35 per item paid below the buffer, 3 a day cap, $200 overdraft limit. High to low $69,580 (1,988 fees, 280 accounts charged, 223 account-days at cap, 4,643 returned items) against $68,040 chronological (1,944 fees) and $60,550 low to high: ordering is +$1,540, 2.3 percent. 61.7 percent of high to low fee dollars come from items under $20. A $150 buffer cuts the chronological bill 74.1 percent to $17,640; cap 1 cuts 23.6 percent to $52,010; cap 3 against no cap is worth $735, 1.1 percent. Limit sensitivity: ordering gap 6.8 percent at a $100 limit, 2.3 at $200, 1.1 at $400. Bottom opening-balance quintile pays 43.3 percent of fees, top two 8.8 percent. A 36 percent line on the same negative balances costs $420.32 against $68,040, 161.9 times less, and bounces 2,121 items against 4,438. Median negative spell 5 days, fees 59.9 percent of deepest shortfall, median annualized 4,156 percent, p90 18,127 percent. 31 tests, gate green at 1,197 python lines, both results files re-derived by tools/repro.py.",
+      "added": "2026-12-23",
+      "shipped": "2026-12-23",
+      "artifact": "artifacts/2026-12-23-posting-order/"
     }
   ]
 }

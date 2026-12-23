@@ -283,5 +283,13 @@
         "byte": ["results/summary.json", "results/summary.md"]
       }
     ]
+  },
+  "artifacts/2026-12-23-posting-order/": {
+    "steps": [
+      {
+        "argv": ["python", "-m", "posting.cli", "bench"],
+        "byte": ["results/summary.json", "results/summary.md"]
+      }
+    ]
   }
 }

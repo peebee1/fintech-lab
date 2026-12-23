@@ -1,0 +1,574 @@
+{
+  "book": {
+    "accounts": 1200,
+    "buffer_cents": 0,
+    "cap": 3,
+    "credit_cents": 1794503654,
+    "credits": 11816,
+    "days": 120,
+    "days_per_item": 1.83,
+    "debit_cents": 1231838742,
+    "debits": 251747,
+    "fee_cents": 3500,
+    "items": 263563,
+    "labels": {
+      "atm": 2186,
+      "card": 230088,
+      "gig": 1512,
+      "insurance": 2480,
+      "internet": 2364,
+      "loan": 2316,
+      "paycheck": 10304,
+      "phone": 2368,
+      "rent": 4800,
+      "repair": 425,
+      "streaming": 2320,
+      "utility": 2400
+    },
+    "limit_cents": 20000,
+    "median_opening_cents": 191681,
+    "monthly_income_cents": 378070,
+    "opening_cents": 229752794
+  },
+  "buffer_sweep": {
+    "buffer": [
+      {
+        "accounts_charged": 276,
+        "cap_days": 169,
+        "fee_count": 1944,
+        "fees_cents": 6804000,
+        "max_imbalance": 0,
+        "returned_count": 4438,
+        "value": 0
+      },
+      {
+        "accounts_charged": 264,
+        "cap_days": 125,
+        "fee_count": 1674,
+        "fees_cents": 5859000,
+        "max_imbalance": 0,
+        "returned_count": 4251,
+        "value": 2500
+      },
+      {
+        "accounts_charged": 249,
+        "cap_days": 92,
+        "fee_count": 1400,
+        "fees_cents": 4900000,
+        "max_imbalance": 0,
+        "returned_count": 4035,
+        "value": 5000
+      },
+      {
+        "accounts_charged": 224,
+        "cap_days": 27,
+        "fee_count": 896,
+        "fees_cents": 3136000,
+        "max_imbalance": 0,
+        "returned_count": 3572,
+        "value": 10000
+      },
+      {
+        "accounts_charged": 202,
+        "cap_days": 0,
+        "fee_count": 504,
+        "fees_cents": 1764000,
+        "max_imbalance": 0,
+        "returned_count": 2998,
+        "value": 15000
+      }
+    ],
+    "high_to_low": [
+      {
+        "accounts_charged": 280,
+        "cap_days": 223,
+        "fee_count": 1988,
+        "fees_cents": 6958000,
+        "max_imbalance": 0,
+        "returned_count": 4643,
+        "value": 0
+      },
+      {
+        "accounts_charged": 270,
+        "cap_days": 173,
+        "fee_count": 1724,
+        "fees_cents": 6034000,
+        "max_imbalance": 0,
+        "returned_count": 4434,
+        "value": 2500
+      },
+      {
+        "accounts_charged": 255,
+        "cap_days": 133,
+        "fee_count": 1474,
+        "fees_cents": 5159000,
+        "max_imbalance": 0,
+        "returned_count": 4281,
+        "value": 5000
+      },
+      {
+        "accounts_charged": 233,
+        "cap_days": 39,
+        "fee_count": 943,
+        "fees_cents": 3300500,
+        "max_imbalance": 0,
+        "returned_count": 3764,
+        "value": 10000
+      },
+      {
+        "accounts_charged": 212,
+        "cap_days": 0,
+        "fee_count": 537,
+        "fees_cents": 1879500,
+        "max_imbalance": 0,
+        "returned_count": 3184,
+        "value": 15000
+      }
+    ]
+  },
+  "cap_sweep": {
+    "chronological": [
+      {
+        "accounts_charged": 276,
+        "cap_days": 1486,
+        "fee_count": 1486,
+        "fees_cents": 5201000,
+        "max_imbalance": 0,
+        "returned_count": 3775,
+        "value": 1
+      },
+      {
+        "accounts_charged": 276,
+        "cap_days": 550,
+        "fee_count": 1853,
+        "fees_cents": 6485500,
+        "max_imbalance": 0,
+        "returned_count": 4286,
+        "value": 2
+      },
+      {
+        "accounts_charged": 276,
+        "cap_days": 169,
+        "fee_count": 1944,
+        "fees_cents": 6804000,
+        "max_imbalance": 0,
+        "returned_count": 4438,
+        "value": 3
+      },
+      {
+        "accounts_charged": 276,
+        "cap_days": 2,
+        "fee_count": 1965,
+        "fees_cents": 6877500,
+        "max_imbalance": 0,
+        "returned_count": 4463,
+        "value": 5
+      },
+      {
+        "accounts_charged": 276,
+        "cap_days": 0,
+        "fee_count": 1965,
+        "fees_cents": 6877500,
+        "max_imbalance": 0,
+        "returned_count": 4463,
+        "value": 99
+      }
+    ],
+    "high_to_low": [
+      {
+        "accounts_charged": 280,
+        "cap_days": 1473,
+        "fee_count": 1473,
+        "fees_cents": 5155500,
+        "max_imbalance": 0,
+        "returned_count": 3934,
+        "value": 1
+      },
+      {
+        "accounts_charged": 280,
+        "cap_days": 621,
+        "fee_count": 1878,
+        "fees_cents": 6573000,
+        "max_imbalance": 0,
+        "returned_count": 4515,
+        "value": 2
+      },
+      {
+        "accounts_charged": 280,
+        "cap_days": 223,
+        "fee_count": 1988,
+        "fees_cents": 6958000,
+        "max_imbalance": 0,
+        "returned_count": 4643,
+        "value": 3
+      },
+      {
+        "accounts_charged": 280,
+        "cap_days": 4,
+        "fee_count": 2032,
+        "fees_cents": 7112000,
+        "max_imbalance": 0,
+        "returned_count": 4697,
+        "value": 5
+      },
+      {
+        "accounts_charged": 280,
+        "cap_days": 0,
+        "fee_count": 2032,
+        "fees_cents": 7112000,
+        "max_imbalance": 0,
+        "returned_count": 4697,
+        "value": 99
+      }
+    ]
+  },
+  "credit_line": {
+    "apr_pct": 36.0,
+    "chrono_fees_cents": 6804000,
+    "chrono_times_interest": 161.9,
+    "h2l_fees_cents": 6958000,
+    "h2l_times_interest": 165.5,
+    "interest_cents": 42032.42
+  },
+  "episodes": {
+    "chronological": {
+      "censored": 17,
+      "episodes": 614,
+      "median_apr_pct": 4050.3,
+      "median_days": 5,
+      "median_fee_to_depth_pct": 60.6,
+      "p90_apr_pct": 16970.0,
+      "with_fee": 597
+    },
+    "high_to_low": {
+      "censored": 18,
+      "episodes": 614,
+      "median_apr_pct": 4155.5,
+      "median_days": 5,
+      "median_fee_to_depth_pct": 59.9,
+      "p90_apr_pct": 18127.0,
+      "with_fee": 596
+    }
+  },
+  "incidence": [
+    {
+      "accounts": 240,
+      "chrono_fees_cents": 2947000,
+      "h2l_fees_cents": 3013500,
+      "h2l_mean_fee_cents": 12556,
+      "mean_opening_cents": 51974,
+      "quintile": 1,
+      "share_of_h2l_pct": 43.3
+    },
+    {
+      "accounts": 240,
+      "chrono_fees_cents": 2418500,
+      "h2l_fees_cents": 2450000,
+      "h2l_mean_fee_cents": 10208,
+      "mean_opening_cents": 118216,
+      "quintile": 2,
+      "share_of_h2l_pct": 35.2
+    },
+    {
+      "accounts": 240,
+      "chrono_fees_cents": 822500,
+      "h2l_fees_cents": 882000,
+      "h2l_mean_fee_cents": 3675,
+      "mean_opening_cents": 195704,
+      "quintile": 3,
+      "share_of_h2l_pct": 12.7
+    },
+    {
+      "accounts": 240,
+      "chrono_fees_cents": 308000,
+      "h2l_fees_cents": 322000,
+      "h2l_mean_fee_cents": 1342,
+      "mean_opening_cents": 291409,
+      "quintile": 4,
+      "share_of_h2l_pct": 4.6
+    },
+    {
+      "accounts": 240,
+      "chrono_fees_cents": 308000,
+      "h2l_fees_cents": 290500,
+      "h2l_mean_fee_cents": 1210,
+      "mean_opening_cents": 300000,
+      "quintile": 5,
+      "share_of_h2l_pct": 4.2
+    }
+  ],
+  "invariants": {
+    "cap_binds": true,
+    "cap_days_at_cap": 223,
+    "credits_identical_across_policies": true,
+    "item_identity_breaks": 0,
+    "max_ledger_imbalance_cents": 0,
+    "posted_plus_returned_match_presented": true,
+    "presented_debits_cents": 1231838742
+  },
+  "limit_sweep": [
+    {
+      "chrono_fees_cents": 3283000,
+      "chrono_returned": 3597,
+      "delta_pct": 6.8,
+      "h2l_fees_cents": 3507000,
+      "h2l_returned": 3865,
+      "limit_cents": 10000
+    },
+    {
+      "chrono_fees_cents": 6804000,
+      "chrono_returned": 4438,
+      "delta_pct": 2.3,
+      "h2l_fees_cents": 6958000,
+      "h2l_returned": 4643,
+      "limit_cents": 20000
+    },
+    {
+      "chrono_fees_cents": 16054500,
+      "chrono_returned": 5538,
+      "delta_pct": 1.1,
+      "h2l_fees_cents": 16229500,
+      "h2l_returned": 5821,
+      "limit_cents": 40000
+    }
+  ],
+  "ordering": {
+    "buckets": [
+      {
+        "bucket": "under_20",
+        "chrono_cents": 4228000,
+        "chrono_count": 1208,
+        "delta_count": 18,
+        "h2l_cents": 4291000,
+        "h2l_count": 1226
+      },
+      {
+        "bucket": "20_to_100",
+        "chrono_cents": 1305500,
+        "chrono_count": 373,
+        "delta_count": 41,
+        "h2l_cents": 1449000,
+        "h2l_count": 414
+      },
+      {
+        "bucket": "100_plus",
+        "chrono_cents": 1270500,
+        "chrono_count": 363,
+        "delta_count": -15,
+        "h2l_cents": 1218000,
+        "h2l_count": 348
+      }
+    ],
+    "chrono_fee_count": 1944,
+    "chrono_fees_cents": 6804000,
+    "chrono_returned": 4438,
+    "chrono_returned_cents": 46153825,
+    "delta_cents": 154000,
+    "delta_pct": 2.3,
+    "h2l_fee_count": 1988,
+    "h2l_fees_cents": 6958000,
+    "h2l_returned": 4643,
+    "h2l_returned_cents": 46133218
+  },
+  "policies": [
+    {
+      "accounts_charged": 280,
+      "buffer_cents": 0,
+      "cap": 3,
+      "cap_days": 223,
+      "charged_pct": 23.33,
+      "consumer_cost_cents": 6958000.0,
+      "fee_count": 1988,
+      "fees_cents": 6958000,
+      "interest_cents": 0.0,
+      "label": "High to low, buffer $0, cap 3",
+      "negative_days": 3436,
+      "order": "high_to_low",
+      "policy": "h2l",
+      "posted_debits_cents": 1185705524,
+      "returned_cents": 46133218,
+      "returned_count": 4643
+    },
+    {
+      "accounts_charged": 276,
+      "buffer_cents": 0,
+      "cap": 3,
+      "cap_days": 169,
+      "charged_pct": 23.0,
+      "consumer_cost_cents": 6804000.0,
+      "fee_count": 1944,
+      "fees_cents": 6804000,
+      "interest_cents": 0.0,
+      "label": "Chronological, buffer $0, cap 3",
+      "negative_days": 3430,
+      "order": "chronological",
+      "policy": "chrono",
+      "posted_debits_cents": 1185684917,
+      "returned_cents": 46153825,
+      "returned_count": 4438
+    },
+    {
+      "accounts_charged": 264,
+      "buffer_cents": 0,
+      "cap": 3,
+      "cap_days": 84,
+      "charged_pct": 22.0,
+      "consumer_cost_cents": 6055000.0,
+      "fee_count": 1730,
+      "fees_cents": 6055000,
+      "interest_cents": 0.0,
+      "label": "Low to high, buffer $0, cap 3",
+      "negative_days": 3207,
+      "order": "low_to_high",
+      "policy": "l2h",
+      "posted_debits_cents": 1185057582,
+      "returned_cents": 46781160,
+      "returned_count": 3819
+    },
+    {
+      "accounts_charged": 255,
+      "buffer_cents": 5000,
+      "cap": 3,
+      "cap_days": 133,
+      "charged_pct": 21.25,
+      "consumer_cost_cents": 5159000.0,
+      "fee_count": 1474,
+      "fees_cents": 5159000,
+      "interest_cents": 0.0,
+      "label": "High to low, buffer $50, cap 3",
+      "negative_days": 3451,
+      "order": "high_to_low",
+      "policy": "h2l_b50",
+      "posted_debits_cents": 1187093613,
+      "returned_cents": 44745129,
+      "returned_count": 4281
+    },
+    {
+      "accounts_charged": 264,
+      "buffer_cents": 2500,
+      "cap": 3,
+      "cap_days": 125,
+      "charged_pct": 22.0,
+      "consumer_cost_cents": 5859000.0,
+      "fee_count": 1674,
+      "fees_cents": 5859000,
+      "interest_cents": 0.0,
+      "label": "Chronological, buffer $25, cap 3",
+      "negative_days": 3404,
+      "order": "chronological",
+      "policy": "chrono_b25",
+      "posted_debits_cents": 1186343159,
+      "returned_cents": 45495583,
+      "returned_count": 4251
+    },
+    {
+      "accounts_charged": 249,
+      "buffer_cents": 5000,
+      "cap": 3,
+      "cap_days": 92,
+      "charged_pct": 20.75,
+      "consumer_cost_cents": 4900000.0,
+      "fee_count": 1400,
+      "fees_cents": 4900000,
+      "interest_cents": 0.0,
+      "label": "Chronological, buffer $50, cap 3",
+      "negative_days": 3400,
+      "order": "chronological",
+      "policy": "chrono_b50",
+      "posted_debits_cents": 1187007988,
+      "returned_cents": 44830754,
+      "returned_count": 4035
+    },
+    {
+      "accounts_charged": 224,
+      "buffer_cents": 10000,
+      "cap": 3,
+      "cap_days": 27,
+      "charged_pct": 18.67,
+      "consumer_cost_cents": 3136000.0,
+      "fee_count": 896,
+      "fees_cents": 3136000,
+      "interest_cents": 0.0,
+      "label": "Chronological, buffer $100, cap 3",
+      "negative_days": 3355,
+      "order": "chronological",
+      "policy": "chrono_b100",
+      "posted_debits_cents": 1188441460,
+      "returned_cents": 43397282,
+      "returned_count": 3572
+    },
+    {
+      "accounts_charged": 276,
+      "buffer_cents": 0,
+      "cap": 1,
+      "cap_days": 1486,
+      "charged_pct": 23.0,
+      "consumer_cost_cents": 5201000.0,
+      "fee_count": 1486,
+      "fees_cents": 5201000,
+      "interest_cents": 0.0,
+      "label": "Chronological, buffer $0, cap 1",
+      "negative_days": 3333,
+      "order": "chronological",
+      "policy": "chrono_cap1",
+      "posted_debits_cents": 1186726908,
+      "returned_cents": 45111834,
+      "returned_count": 3775
+    },
+    {
+      "accounts_charged": 280,
+      "buffer_cents": 0,
+      "cap": 99,
+      "cap_days": 0,
+      "charged_pct": 23.33,
+      "consumer_cost_cents": 7112000.0,
+      "fee_count": 2032,
+      "fees_cents": 7112000,
+      "interest_cents": 0.0,
+      "label": "High to low, buffer $0, no cap",
+      "negative_days": 3454,
+      "order": "high_to_low",
+      "policy": "h2l_nocap",
+      "posted_debits_cents": 1185690225,
+      "returned_cents": 46148517,
+      "returned_count": 4697
+    },
+    {
+      "accounts_charged": 276,
+      "buffer_cents": 0,
+      "cap": 99,
+      "cap_days": 0,
+      "charged_pct": 23.0,
+      "consumer_cost_cents": 6877500.0,
+      "fee_count": 1965,
+      "fees_cents": 6877500,
+      "interest_cents": 0.0,
+      "label": "Chronological, buffer $0, no cap",
+      "negative_days": 3438,
+      "order": "chronological",
+      "policy": "chrono_nocap",
+      "posted_debits_cents": 1185638551,
+      "returned_cents": 46200191,
+      "returned_count": 4463
+    },
+    {
+      "accounts_charged": 0,
+      "buffer_cents": 0,
+      "cap": 0,
+      "cap_days": 0,
+      "charged_pct": 0.0,
+      "consumer_cost_cents": 42032.42,
+      "fee_count": 0,
+      "fees_cents": 0,
+      "interest_cents": 42032.42,
+      "label": "Chronological, 36 percent line",
+      "negative_days": 3226,
+      "order": "chronological",
+      "policy": "chrono_line",
+      "posted_debits_cents": 1190965323,
+      "returned_cents": 40873419,
+      "returned_count": 2121
+    }
+  ],
+  "seed": 20261223
+}

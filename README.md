@@ -10,16 +10,19 @@ I build agentic commerce and payments systems for a living. This repo is the par
 work that can be made public: the primitives, the failure modes, and the measurements.
 
 <!-- DASHBOARD:START -->
-**57 ships** | **2 day streak** (best 6, as of 2026-12-22) | 32 new artifacts | 25 fixes to existing repos
+**58 ships** | **3 day streak** (best 6, as of 2026-12-23) | 33 new artifacts | 25 fixes to existing repos
 
-Latest: **A build ship with no artifact path passed both checks** (2026-12-22)
+Latest: **Posting order is a small part of the overdraft bill** (2026-12-23)
 
-> The ledger counted a ship with no code behind it: state_check skipped an empty path and gate --ledger skipped any row outside artifacts/, so a build row with path empty passed both checks while the dashboard counted it as a ship and its published count was collected against nothing.
+> The same debits in a different order are the same money and a different fee bill: high to low posts the largest item first, then charges on the small items it drags under. On 1,200 synthetic accounts it is worth 2.3 percent of fees, a $150 buffer removes 74.1 percent, and a 36 percent credit line costs 161.9 times less.
+
+[Code and results](https://github.com/peebee1/fintech-lab/tree/main/artifacts/2026-12-23-posting-order)
 
 ## Shipped
 
 | Date | Artifact | Claim | Tests | Score |
 |---|---|---|---|---|
+| 2026-12-23 | [Posting order is a small part of the overdraft bill](artifacts/2026-12-23-posting-order/) | The same debits in a different order are the same money and a different fee bill: high to low posts the largest item first, then charges on the small items it drags under. On 1,200 synthetic accounts it is worth 2.3 percent of fees, a $150 buffer removes 74.1 percent, and a 36 percent credit line costs 161.9 times less. | 31 passed | 4.55 |
 | 2026-12-22 | [A build ship with no artifact path passed both checks](tools/state_check.py) | The ledger counted a ship with no code behind it: state_check skipped an empty path and gate --ledger skipped any row outside artifacts/, so a build row with path empty passed both checks while the dashboard counted it as a ship and its published count was collected against nothing. | 1348 passed | n/a |
 | 2026-12-21 | [Beneficial ownership at 25 percent is a path problem](artifacts/2026-12-21-beneficial-ownership/) | On 600 synthetic customer entities held through 1,357 holding companies, reading the customer's own ownership record finds 256 of 1,134 beneficial owners (22.57 percent) and finds nobody at all for 420 customers. One hop finds 591 (52.12 percent) for 1,705 documents, two hops 873 (76.98 percent), three hops 1,056 (93.12 percent) and a complete look through 1,134 for 3,091 documents, 261.1 percent more than the direct rule. The last 78 owners cost 266 more documents. 17 owners sit exactly on 25.00 percent, and 361 pairs between 10 and 25 percent hold 10.74 percent of the book's equity. | 29 passed | 4.55 |
 | 2026-12-19 | [The repro coverage check walked results/ while the gate accepted bench/ and eval/](tools/repro.py) | G3 accepted three directories for measured output and the check that every committed output is declared enumerated one. A file under bench/ or eval/ that no manifest step declared passed the gate that exists to re-derive it. | 1313 passed | n/a |
