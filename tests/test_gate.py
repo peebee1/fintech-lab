@@ -236,3 +236,63 @@ def test_a_secret_in_ordinary_python_is_still_found(tmp_path) -> None:
     ok, detail = gate.check_secrets(art)
     assert not ok
     assert "client.py" in detail
+
+
+def portability_artifact(tmp_path: Path, source: str) -> Path:
+    art = tmp_path / "art"
+    (art / "tests").mkdir(parents=True, exist_ok=True)
+    (art / "mod.py").write_text(source, encoding="utf-8")
+    return art
+
+
+def test_g6_names_the_dotted_import_form(tmp_path) -> None:
+    ok, detail = gate.check_portable(portability_artifact(tmp_path, "import urllib.request\n"))
+    assert not ok
+    assert "mod.py:urllib.request" in detail
+
+
+def test_g6_names_the_from_package_import_submodule_form(tmp_path) -> None:
+    """`from urllib import request` is the same module as `import urllib.request`."""
+    ok, detail = gate.check_portable(portability_artifact(tmp_path, "from urllib import request\n"))
+    assert not ok
+    assert "mod.py:urllib.request" in detail
+
+
+@pytest.mark.parametrize(
+    "call",
+    [
+        "importlib.import_module('requests')",
+        '__import__("requests")',
+        "importlib.import_module('urllib.request')",
+    ],
+)
+def test_g6_names_a_dynamic_import_from_a_constant_string(tmp_path, call: str) -> None:
+    source = f"import importlib\n\nclient = {call}\n"
+    ok, detail = gate.check_portable(portability_artifact(tmp_path, source))
+    assert not ok
+    assert "mod.py:" in detail
+
+
+def test_g6_still_passes_stdlib_urllib_neighbours(tmp_path) -> None:
+    """The fix may not ban the urllib package: url parsing is stdlib and offline."""
+    source = "from urllib.parse import urlparse\nimport json\n\nprint(urlparse('https://x').hostname)\n"
+    ok, detail = gate.check_portable(portability_artifact(tmp_path, source))
+    assert ok, detail
+
+
+def test_g6_does_not_fire_on_a_comment(tmp_path) -> None:
+    source = "# old code used from urllib import request\nimport json\n"
+    ok, detail = gate.check_portable(portability_artifact(tmp_path, source))
+    assert ok, detail
+
+
+def test_every_committed_artifact_still_passes_g6() -> None:
+    """Tightening the import patterns may not fail any ship already in the lab."""
+    artifacts = sorted(p for p in (ROOT / "artifacts").iterdir() if p.is_dir())
+    assert artifacts
+    failing = []
+    for art in artifacts:
+        ok, detail = gate.check_portable(art)
+        if not ok:
+            failing.append(f"{art.name}: {detail}")
+    assert failing == []

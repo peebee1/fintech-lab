@@ -145,6 +145,25 @@ def check_reproducible(base: Path) -> tuple[bool, str]:
     return True, f"{detail}, {report.compared} files re-derived from code{vol}{drift}"
 
 
+def _import_patterns(name: str) -> list[str]:
+    """Every static form that names module `name` in an import.
+
+    G6 matched only `import name` and `from name import ...`. The same module
+    written `from urllib import request`, and a constant string handed to
+    import_module or __import__, both passed the no-network gate, and no test
+    exercised the check at all.
+    """
+    escaped = re.escape(name)
+    patterns = [rf"^[ \t]*(?:import|from)[ \t]+{escaped}\b"]
+    if "." in name:
+        package, _, leaf = name.partition(".")
+        patterns.append(
+            rf"^[ \t]*from[ \t]+{re.escape(package)}[ \t]+import[ \t]+[\(\w, \t]*\b{re.escape(leaf)}\b"
+        )
+    patterns.append(rf"\b(?:import_module|__import__)[ \t]*\([ \t]*['\"]{escaped}['\"]")
+    return patterns
+
+
 def check_portable(base: Path) -> tuple[bool, str]:
     """A demo that needs the network is a demo that stops working. Tests and runtime only."""
     banned = ("requests", "httpx", "aiohttp", "urllib.request", "boto3", "openai", "anthropic")
@@ -154,7 +173,7 @@ def check_portable(base: Path) -> tuple[bool, str]:
             continue
         text = path.read_text(encoding="utf-8", errors="ignore")
         for name in banned:
-            if re.search(rf"^\s*(import|from)\s+{re.escape(name)}\b", text, re.MULTILINE):
+            if any(re.search(pattern, text, re.MULTILINE) for pattern in _import_patterns(name)):
                 hits.append(f"{path.name}:{name}")
     if hits:
         return False, "network or vendor dependency: " + ", ".join(hits[:4])

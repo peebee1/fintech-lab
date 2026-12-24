@@ -945,6 +945,22 @@
       },
       "url": "https://github.com/peebee1/fintech-lab/tree/main/artifacts/2026-12-23-posting-order",
       "promoted": false
+    },
+    {
+      "date": "2026-12-24",
+      "id": "h-gate-import-forms",
+      "lane": "harden",
+      "title": "The portability gate read one import form, and no test called it",
+      "thesis": "G6 banned a network client with one regex. The same module written from urllib import request, and a constant string handed to import_module, both printed portable, and no test ever called the check.",
+      "path": "tools/gate.py",
+      "theme": "trust",
+      "score": null,
+      "tests": {
+        "passed": 1387,
+        "failed": 0
+      },
+      "url": "",
+      "promoted": false
     }
   ],
   "parked": [],
