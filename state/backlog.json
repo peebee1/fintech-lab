@@ -736,6 +736,27 @@
       "added": "2026-12-23",
       "shipped": "2026-12-23",
       "artifact": "artifacts/2026-12-23-posting-order/"
+    },
+    {
+      "id": "chargeoff-recovery",
+      "title": "Charged-off recovery priced as a sell clock",
+      "thesis": "A charged-off account is worth more worked than sold, and the month to stop working it is a clock set by the recovery score band: on $32.19M of face, selling at charge-off collects 4.00 percent and a work-then-sell stop rule collects 6.86 percent.",
+      "theme": "collections",
+      "type": "artifact",
+      "status": "shipped",
+      "scores": {
+        "s1": 5,
+        "s2": 4,
+        "s3": 4,
+        "s4": 4,
+        "s5": 5,
+        "s6": 5,
+        "s7": 4
+      },
+      "notes": "Queue was empty: every backlog item was shipped or parked and every hardening item was shipped, so this was scored against RUBRIC.md section 2 and built in the same run. Shipped 2026-12-25, scored 4.40, promotion candidate. 15,000 synthetic charged-off accounts, $32,194,670.63 face, median $1,506.44, limitation periods 30 to 114 months (3, 4, 5, 6 and 10 year terms, 6 months delinquent at charge-off). Recovery hazard base at band 3: 0.45, 0.85 and 1.15 percent a month in house, standard and premium agency, with tau 18; fees 0, 26 and 34 percent; in-house cost $1.25 an account-month; sale price 4.0 cents times exp(-age/40) inside the limitation period and zero after; 8 percent discount. Sell at charge-off $1,287,786.83 (4.00 percent). In house $388,824.12 (1.21 percent; contact costs 74.63 cents per dollar collected). Standard agency $1,609,861.30 (5.00 percent), premium $1,942,407.05 (6.03 percent). Standard then sell at 6/12/24/36 months: $1,588,662.73, $1,706,828.85, $1,857,831.85, $1,830,299.12; the 36 month rung strands 1,940 accounts at their limitation period and loses $27,532.73 to the 24 month rung. Stop rule (premium, sell at the crossover) $2,208,738.71 (6.86 percent) against a Bellman expectation of $2,240,310.62, gap -1.41 percent; sells 12,466 accounts at the crossover and resolves 2,534. Sell month by band 1 to 5: 18, 31, 39, 46, 53 on a 5 year term; breakeven sale price 6.20, 8.38, 9.92, 11.63, 13.70 cents. Premium nets 20.66 percent more than standard per month (34 percent fee ceiling 45.3 percent before standard wins; standard would need a 20.7 percent higher collection rate). Limitation period caps bands 3 to 5 at a month 29 sale on a 3 year term. Sweeps: sale price 3 to 8 cents moves expected value 6.70 to 8.79 percent and at 8 cents all 2,196 band 1 accounts sell at charge-off; tau 12/24 gives 5.91/7.98 percent; discount 0/15 percent gives 7.68/6.48 percent. Three extra seeds: stop rule 6.75 to 7.05 percent of face, sell months unchanged at 18 and 53. 38 tests, gate green at 1,225 python lines, both results files re-derived by tools/repro.py.",
+      "added": "2026-12-25",
+      "shipped": "2026-12-25",
+      "artifact": "artifacts/2026-12-25-chargeoff-recovery/"
     }
   ]
 }

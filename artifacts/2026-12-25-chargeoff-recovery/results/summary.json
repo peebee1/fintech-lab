@@ -1,0 +1,499 @@
+{
+  "assumptions": {
+    "discount_rate": 0.08,
+    "fee": {
+      "inhouse": 0.0,
+      "premium": 0.34,
+      "standard": 0.26
+    },
+    "hazard_base": {
+      "inhouse": 0.0045,
+      "premium": 0.0115,
+      "standard": 0.0085
+    },
+    "horizon_months": 120,
+    "inhouse_cost_cents_month": 125,
+    "mean_settle": 0.55,
+    "sale_price0": 0.04,
+    "sale_tau_months": 40.0,
+    "tau_months": 18.0,
+    "voluntary_base": 0.0005
+  },
+  "book": {
+    "accounts": 15000,
+    "bands": {
+      "1": 2196,
+      "2": 3080,
+      "3": 4486,
+      "4": 3088,
+      "5": 2150
+    },
+    "mean_face_cents": 214631.14,
+    "mean_latent_mult": 1.0304,
+    "mean_settle_pct": 0.5493,
+    "median_face_cents": 150644.5,
+    "months_to_sol_max": 114,
+    "months_to_sol_median": 54,
+    "months_to_sol_min": 30,
+    "seed": 20261225,
+    "terms": {
+      "10": 1511,
+      "3": 2221,
+      "4": 3753,
+      "5": 5237,
+      "6": 2278
+    },
+    "total_face_cents": 3219467063
+  },
+  "clock": [
+    {
+      "accounts": 2196,
+      "band": 1,
+      "breakeven_sale_cents": 6.2,
+      "crossover": 18,
+      "mult": 0.55,
+      "value_pct": 4.59
+    },
+    {
+      "accounts": 3080,
+      "band": 2,
+      "breakeven_sale_cents": 8.38,
+      "crossover": 31,
+      "mult": 0.8,
+      "value_pct": 5.76
+    },
+    {
+      "accounts": 4486,
+      "band": 3,
+      "breakeven_sale_cents": 9.92,
+      "crossover": 39,
+      "mult": 1.0,
+      "value_pct": 6.78
+    },
+    {
+      "accounts": 3088,
+      "band": 4,
+      "breakeven_sale_cents": 11.63,
+      "crossover": 46,
+      "mult": 1.25,
+      "value_pct": 8.05
+    },
+    {
+      "accounts": 2150,
+      "band": 5,
+      "breakeven_sale_cents": 13.7,
+      "crossover": 53,
+      "mult": 1.6,
+      "value_pct": 9.8
+    }
+  ],
+  "invariants": {
+    "accounts": 15000,
+    "gross_collected_ordered_by_intensity": true,
+    "max_conservation_error_cents": 0.0,
+    "max_state_error": 0
+  },
+  "limit_period": [
+    {
+      "crossover": {
+        "1": 18,
+        "3": 29,
+        "5": 29
+      },
+      "months_to_sol": 30,
+      "term_years": 3,
+      "value_pct": {
+        "1": 4.59,
+        "3": 6.72,
+        "5": 9.41
+      },
+      "weight": 0.15
+    },
+    {
+      "crossover": {
+        "1": 18,
+        "3": 39,
+        "5": 41
+      },
+      "months_to_sol": 42,
+      "term_years": 4,
+      "value_pct": {
+        "1": 4.59,
+        "3": 6.78,
+        "5": 9.73
+      },
+      "weight": 0.25
+    },
+    {
+      "crossover": {
+        "1": 18,
+        "3": 39,
+        "5": 53
+      },
+      "months_to_sol": 54,
+      "term_years": 5,
+      "value_pct": {
+        "1": 4.59,
+        "3": 6.78,
+        "5": 9.8
+      },
+      "weight": 0.35
+    },
+    {
+      "crossover": {
+        "1": 18,
+        "3": 39,
+        "5": 55
+      },
+      "months_to_sol": 66,
+      "term_years": 6,
+      "value_pct": {
+        "1": 4.59,
+        "3": 6.78,
+        "5": 9.8
+      },
+      "weight": 0.15
+    },
+    {
+      "crossover": {
+        "1": 18,
+        "3": 39,
+        "5": 55
+      },
+      "months_to_sol": 114,
+      "term_years": 10,
+      "value_pct": {
+        "1": 4.59,
+        "3": 6.78,
+        "5": 9.8
+      },
+      "weight": 0.1
+    }
+  ],
+  "optimal": {
+    "expected_cents": 224031061.84,
+    "gap_pct": -1.41,
+    "no_band_expected_cents": 217897262.88,
+    "realized_cents": 220873870.65,
+    "sold_at_chargeoff": 0
+  },
+  "policies": [
+    {
+      "commission_cents": 0.0,
+      "cost_cents": 0.0,
+      "gross_collected_cents": 18332541.89,
+      "label": "Write off, no contact",
+      "net_cash_cents": 18332541.89,
+      "net_npv_cents": 16245335.1,
+      "open_at_horizon": 14847,
+      "policy": "write_off",
+      "reached_sol_open": 14869,
+      "resolved": 153,
+      "sale_proceeds_cents": 0.0,
+      "share_of_face_pct": 0.5,
+      "sold": 0,
+      "sold_at_chargeoff": 0,
+      "worked_account_months": 0
+    },
+    {
+      "commission_cents": 0.0,
+      "cost_cents": 0.0,
+      "gross_collected_cents": 0.0,
+      "label": "Sell at charge-off, 4 cents on the dollar",
+      "net_cash_cents": 128778682.52,
+      "net_npv_cents": 128778682.52,
+      "open_at_horizon": 0,
+      "policy": "sell_now",
+      "reached_sol_open": 0,
+      "resolved": 0,
+      "sale_proceeds_cents": 128778682.52,
+      "share_of_face_pct": 4.0,
+      "sold": 15000,
+      "sold_at_chargeoff": 15000,
+      "worked_account_months": 0
+    },
+    {
+      "commission_cents": 0.0,
+      "cost_cents": 97898625.0,
+      "gross_collected_cents": 131183346.22,
+      "label": "In-house contact until the limitation period",
+      "net_cash_cents": 33284721.22,
+      "net_npv_cents": 38882411.57,
+      "open_at_horizon": 13870,
+      "policy": "inhouse",
+      "reached_sol_open": 13891,
+      "resolved": 1130,
+      "sale_proceeds_cents": 0.0,
+      "share_of_face_pct": 1.21,
+      "sold": 0,
+      "sold_at_chargeoff": 0,
+      "worked_account_months": 784298
+    },
+    {
+      "commission_cents": 61021169.93,
+      "cost_cents": 0.0,
+      "gross_collected_cents": 236659494.84,
+      "label": "Place with a 26 percent agency until the limitation period",
+      "net_cash_cents": 175638324.91,
+      "net_npv_cents": 160986130.02,
+      "open_at_horizon": 12963,
+      "policy": "standard",
+      "reached_sol_open": 12983,
+      "resolved": 2037,
+      "sale_proceeds_cents": 0.0,
+      "share_of_face_pct": 5.0,
+      "sold": 0,
+      "sold_at_chargeoff": 0,
+      "worked_account_months": 746671
+    },
+    {
+      "commission_cents": 108138006.35,
+      "cost_cents": 0.0,
+      "gross_collected_cents": 319926789.79,
+      "label": "Place with a 34 percent agency until the limitation period",
+      "net_cash_cents": 211788783.44,
+      "net_npv_cents": 194240705.34,
+      "open_at_horizon": 12271,
+      "policy": "premium",
+      "reached_sol_open": 12290,
+      "resolved": 2729,
+      "sale_proceeds_cents": 0.0,
+      "share_of_face_pct": 6.03,
+      "sold": 0,
+      "sold_at_chargeoff": 0,
+      "worked_account_months": 717462
+    },
+    {
+      "commission_cents": 20330551.98,
+      "cost_cents": 0.0,
+      "gross_collected_cents": 78194430.71,
+      "label": "Standard agency 6 months, then sell",
+      "net_cash_cents": 163679109.47,
+      "net_npv_cents": 158866273.31,
+      "open_at_horizon": 0,
+      "policy": "std_6_sell",
+      "reached_sol_open": 0,
+      "resolved": 660,
+      "sale_proceeds_cents": 105815230.74,
+      "share_of_face_pct": 4.93,
+      "sold": 14340,
+      "sold_at_chargeoff": 0,
+      "worked_account_months": 88184
+    },
+    {
+      "commission_cents": 31987943.85,
+      "cost_cents": 0.0,
+      "gross_collected_cents": 123030553.27,
+      "label": "Standard agency 12 months, then sell",
+      "net_cash_cents": 179767369.7,
+      "net_npv_cents": 170682884.57,
+      "open_at_horizon": 0,
+      "policy": "std_12_sell",
+      "reached_sol_open": 0,
+      "resolved": 1075,
+      "sale_proceeds_cents": 88724760.28,
+      "share_of_face_pct": 5.3,
+      "sold": 13925,
+      "sold_at_chargeoff": 0,
+      "worked_account_months": 173115
+    },
+    {
+      "commission_cents": 48844914.53,
+      "cost_cents": 0.0,
+      "gross_collected_cents": 187865055.9,
+      "label": "Standard agency 24 months, then sell",
+      "net_cash_cents": 202227604.03,
+      "net_npv_cents": 185783185.48,
+      "open_at_horizon": 0,
+      "policy": "std_24_sell",
+      "reached_sol_open": 0,
+      "resolved": 1617,
+      "sale_proceeds_cents": 63207462.66,
+      "share_of_face_pct": 5.77,
+      "sold": 13383,
+      "sold_at_chargeoff": 0,
+      "worked_account_months": 336908
+    },
+    {
+      "commission_cents": 57099704.57,
+      "cost_cents": 0.0,
+      "gross_collected_cents": 220538162.01,
+      "label": "Standard agency 36 months, then sell",
+      "net_cash_cents": 202824369.61,
+      "net_npv_cents": 183029912.44,
+      "open_at_horizon": 1931,
+      "policy": "std_36_sell",
+      "reached_sol_open": 1940,
+      "resolved": 1884,
+      "sale_proceeds_cents": 39385912.17,
+      "share_of_face_pct": 5.69,
+      "sold": 11185,
+      "sold_at_chargeoff": 0,
+      "worked_account_months": 484216
+    },
+    {
+      "commission_cents": 41648406.87,
+      "cost_cents": 11084125.0,
+      "gross_collected_cents": 203554163.79,
+      "label": "In-house 6 months, then standard agency",
+      "net_cash_cents": 150821631.92,
+      "net_npv_cents": 136268702.01,
+      "open_at_horizon": 13235,
+      "policy": "inhouse_6_std",
+      "reached_sol_open": 13255,
+      "resolved": 1765,
+      "sale_proceeds_cents": 0.0,
+      "share_of_face_pct": 4.23,
+      "sold": 0,
+      "sold_at_chargeoff": 0,
+      "worked_account_months": 760980
+    },
+    {
+      "commission_cents": 101913429.45,
+      "cost_cents": 0.0,
+      "gross_collected_cents": 299745380.74,
+      "label": "Sell clock: premium agency, sell at the crossover",
+      "net_cash_cents": 243713100.46,
+      "net_npv_cents": 220873870.65,
+      "open_at_horizon": 0,
+      "policy": "optimal",
+      "reached_sol_open": 0,
+      "resolved": 2534,
+      "sale_proceeds_cents": 45881149.17,
+      "share_of_face_pct": 6.86,
+      "sold": 12466,
+      "sold_at_chargeoff": 0,
+      "worked_account_months": 467808
+    },
+    {
+      "commission_cents": 103492996.66,
+      "cost_cents": 0.0,
+      "gross_collected_cents": 304391166.64,
+      "label": "Same clock, one score band for the whole book",
+      "net_cash_cents": 242770099.5,
+      "net_npv_cents": 219324268.23,
+      "open_at_horizon": 0,
+      "policy": "optimal_no_band",
+      "reached_sol_open": 0,
+      "resolved": 2576,
+      "sale_proceeds_cents": 41871929.52,
+      "share_of_face_pct": 6.81,
+      "sold": 12424,
+      "sold_at_chargeoff": 0,
+      "worked_account_months": 499109
+    }
+  ],
+  "robustness": [
+    {
+      "band1_crossover": 18,
+      "band5_crossover": 53,
+      "optimal_cents": 228264031.52,
+      "optimal_expected_cents": 224943404.18,
+      "premium_cents": 203695962.82,
+      "seed": 20261226,
+      "sell_now_cents": 129442303.96,
+      "share_of_face_pct": 7.05,
+      "sold_at_chargeoff": 0,
+      "total_face_cents": 3236057599
+    },
+    {
+      "band1_crossover": 18,
+      "band5_crossover": 53,
+      "optimal_cents": 224309367.63,
+      "optimal_expected_cents": 225243163.88,
+      "premium_cents": 197854362.38,
+      "seed": 20261227,
+      "sell_now_cents": 130255058.48,
+      "share_of_face_pct": 6.89,
+      "sold_at_chargeoff": 0,
+      "total_face_cents": 3256376462
+    },
+    {
+      "band1_crossover": 18,
+      "band5_crossover": 53,
+      "optimal_cents": 219054813.23,
+      "optimal_expected_cents": 224976530.86,
+      "premium_cents": 195507729.01,
+      "seed": 20261228,
+      "sell_now_cents": 129831953.92,
+      "share_of_face_pct": 6.75,
+      "sold_at_chargeoff": 0,
+      "total_face_cents": 3245798848
+    }
+  ],
+  "seed": 20261225,
+  "sweeps": {
+    "discount": [
+      {
+        "expected_cents": 247312354.05,
+        "share_of_face_pct": 7.68,
+        "sold_at_chargeoff": 0,
+        "value": 0.0
+      },
+      {
+        "expected_cents": 224031061.84,
+        "share_of_face_pct": 6.96,
+        "sold_at_chargeoff": 0,
+        "value": 0.08
+      },
+      {
+        "expected_cents": 208528951.92,
+        "share_of_face_pct": 6.48,
+        "sold_at_chargeoff": 0,
+        "value": 0.15
+      }
+    ],
+    "sale_price": [
+      {
+        "expected_cents": 215751871.48,
+        "share_of_face_pct": 6.7,
+        "sold_at_chargeoff": 0,
+        "value": 0.03
+      },
+      {
+        "expected_cents": 224031061.84,
+        "share_of_face_pct": 6.96,
+        "sold_at_chargeoff": 0,
+        "value": 0.04
+      },
+      {
+        "expected_cents": 234440310.25,
+        "share_of_face_pct": 7.28,
+        "sold_at_chargeoff": 0,
+        "value": 0.05
+      },
+      {
+        "expected_cents": 247594830.25,
+        "share_of_face_pct": 7.69,
+        "sold_at_chargeoff": 0,
+        "value": 0.06
+      },
+      {
+        "expected_cents": 282914073.11,
+        "share_of_face_pct": 8.79,
+        "sold_at_chargeoff": 2196,
+        "value": 0.08
+      }
+    ],
+    "tau": [
+      {
+        "expected_cents": 190171781.73,
+        "share_of_face_pct": 5.91,
+        "sold_at_chargeoff": 0,
+        "value": 12.0
+      },
+      {
+        "expected_cents": 224031061.84,
+        "share_of_face_pct": 6.96,
+        "sold_at_chargeoff": 0,
+        "value": 18.0
+      },
+      {
+        "expected_cents": 256938197.04,
+        "share_of_face_pct": 7.98,
+        "sold_at_chargeoff": 0,
+        "value": 24.0
+      }
+    ]
+  }
+}

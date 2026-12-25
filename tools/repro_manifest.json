@@ -291,5 +291,13 @@
         "byte": ["results/summary.json", "results/summary.md"]
       }
     ]
+  },
+  "artifacts/2026-12-25-chargeoff-recovery/": {
+    "steps": [
+      {
+        "argv": ["python", "-m", "chargeoff.cli", "bench"],
+        "byte": ["results/summary.json", "results/summary.md"]
+      }
+    ]
   }
 }

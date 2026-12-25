@@ -10,16 +10,19 @@ I build agentic commerce and payments systems for a living. This repo is the par
 work that can be made public: the primitives, the failure modes, and the measurements.
 
 <!-- DASHBOARD:START -->
-**59 ships** | **4 day streak** (best 6, as of 2026-12-24) | 33 new artifacts | 26 fixes to existing repos
+**60 ships** | **5 day streak** (best 6, as of 2026-12-25) | 34 new artifacts | 26 fixes to existing repos
 
-Latest: **The portability gate read one import form, and no test called it** (2026-12-24)
+Latest: **A charged-off account is worth working, and the day to sell is a clock** (2026-12-25)
 
-> G6 banned a network client with one regex. The same module written from urllib import request, and a constant string handed to import_module, both printed portable, and no test ever called the check.
+> On 15,000 synthetic charged-off accounts and $32,194,670.63 of face value, selling at charge-off collects 4.00 percent. Working each account with a 34 percent agency and selling it in the month its remaining value falls to the buyer's price collects 6.86 percent, $2,208,738.71 against $1,287,786.83, and the sell month runs from 18 for the weakest score band to 53 for the strongest. The 26 percent agency is never optimal: its lower fee would need a 20.7 percent higher collection rate. The limitation period is a cliff that strands 1,940 accounts in a 36 month sell plan.
+
+[Code and results](https://github.com/peebee1/fintech-lab/tree/main/artifacts/2026-12-25-chargeoff-recovery)
 
 ## Shipped
 
 | Date | Artifact | Claim | Tests | Score |
 |---|---|---|---|---|
+| 2026-12-25 | [A charged-off account is worth working, and the day to sell is a clock](artifacts/2026-12-25-chargeoff-recovery/) | On 15,000 synthetic charged-off accounts and $32,194,670.63 of face value, selling at charge-off collects 4.00 percent. Working each account with a 34 percent agency and selling it in the month its remaining value falls to the buyer's price collects 6.86 percent, $2,208,738.71 against $1,287,786.83, and the sell month runs from 18 for the weakest score band to 53 for the strongest. The 26 percent agency is never optimal: its lower fee would need a 20.7 percent higher collection rate. The limitation period is a cliff that strands 1,940 accounts in a 36 month sell plan. | 38 passed | 4.40 |
 | 2026-12-24 | [The portability gate read one import form, and no test called it](tools/gate.py) | G6 banned a network client with one regex. The same module written from urllib import request, and a constant string handed to import_module, both printed portable, and no test ever called the check. | 1387 passed | n/a |
 | 2026-12-23 | [Posting order is a small part of the overdraft bill](artifacts/2026-12-23-posting-order/) | The same debits in a different order are the same money and a different fee bill: high to low posts the largest item first, then charges on the small items it drags under. On 1,200 synthetic accounts it is worth 2.3 percent of fees, a $150 buffer removes 74.1 percent, and a 36 percent credit line costs 161.9 times less. | 31 passed | 4.55 |
 | 2026-12-22 | [A build ship with no artifact path passed both checks](tools/state_check.py) | The ledger counted a ship with no code behind it: state_check skipped an empty path and gate --ledger skipped any row outside artifacts/, so a build row with path empty passed both checks while the dashboard counted it as a ship and its published count was collected against nothing. | 1348 passed | n/a |

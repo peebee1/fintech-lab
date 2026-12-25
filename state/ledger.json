@@ -2,7 +2,7 @@
   "version": 1,
   "repo": "peebee1/fintech-lab",
   "started": "2026-10-23",
-  "sequence": 34,
+  "sequence": 35,
   "shipped": [
     {
       "date": "2026-10-23",
@@ -960,6 +960,22 @@
         "failed": 0
       },
       "url": "",
+      "promoted": false
+    },
+    {
+      "date": "2026-12-25",
+      "id": "chargeoff-recovery",
+      "lane": "build",
+      "title": "A charged-off account is worth working, and the day to sell is a clock",
+      "thesis": "On 15,000 synthetic charged-off accounts and $32,194,670.63 of face value, selling at charge-off collects 4.00 percent. Working each account with a 34 percent agency and selling it in the month its remaining value falls to the buyer's price collects 6.86 percent, $2,208,738.71 against $1,287,786.83, and the sell month runs from 18 for the weakest score band to 53 for the strongest. The 26 percent agency is never optimal: its lower fee would need a 20.7 percent higher collection rate. The limitation period is a cliff that strands 1,940 accounts in a 36 month sell plan.",
+      "path": "artifacts/2026-12-25-chargeoff-recovery/",
+      "theme": "collections",
+      "score": 4.4,
+      "tests": {
+        "passed": 38,
+        "failed": 0
+      },
+      "url": "https://github.com/peebee1/fintech-lab/tree/main/artifacts/2026-12-25-chargeoff-recovery",
       "promoted": false
     }
   ],
