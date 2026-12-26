@@ -10,18 +10,17 @@ I build agentic commerce and payments systems for a living. This repo is the par
 work that can be made public: the primitives, the failure modes, and the measurements.
 
 <!-- DASHBOARD:START -->
-**60 ships** | **5 day streak** (best 6, as of 2026-12-25) | 34 new artifacts | 26 fixes to existing repos
+**61 ships** | **6 day streak** (best 6, as of 2026-12-26) | 34 new artifacts | 27 fixes to existing repos
 
-Latest: **A charged-off account is worth working, and the day to sell is a clock** (2026-12-25)
+Latest: **The repro gate never looked at what the command produced** (2026-12-26)
 
-> On 15,000 synthetic charged-off accounts and $32,194,670.63 of face value, selling at charge-off collects 4.00 percent. Working each account with a 34 percent agency and selling it in the month its remaining value falls to the buyer's price collects 6.86 percent, $2,208,738.71 against $1,287,786.83, and the sell month runs from 18 for the weakest score band to 53 for the strongest. The 26 percent agency is never optimal: its lower fee would need a 20.7 percent higher collection rate. The limitation period is a cliff that strands 1,940 accounts in a 36 month sell plan.
-
-[Code and results](https://github.com/peebee1/fintech-lab/tree/main/artifacts/2026-12-25-chargeoff-recovery)
+> coverage() compared the committed tree with the manifest and the comparing loops read only declared paths, so a results file the command writes and nobody commits left the published record incomplete while G3 printed PASS. The produced tree was the third side of a check that had already been repaired twice.
 
 ## Shipped
 
 | Date | Artifact | Claim | Tests | Score |
 |---|---|---|---|---|
+| 2026-12-26 | [The repro gate never looked at what the command produced](tools/repro.py) | coverage() compared the committed tree with the manifest and the comparing loops read only declared paths, so a results file the command writes and nobody commits left the published record incomplete while G3 printed PASS. The produced tree was the third side of a check that had already been repaired twice. | 1429 passed | n/a |
 | 2026-12-25 | [A charged-off account is worth working, and the day to sell is a clock](artifacts/2026-12-25-chargeoff-recovery/) | On 15,000 synthetic charged-off accounts and $32,194,670.63 of face value, selling at charge-off collects 4.00 percent. Working each account with a 34 percent agency and selling it in the month its remaining value falls to the buyer's price collects 6.86 percent, $2,208,738.71 against $1,287,786.83, and the sell month runs from 18 for the weakest score band to 53 for the strongest. The 26 percent agency is never optimal: its lower fee would need a 20.7 percent higher collection rate. The limitation period is a cliff that strands 1,940 accounts in a 36 month sell plan. | 38 passed | 4.40 |
 | 2026-12-24 | [The portability gate read one import form, and no test called it](tools/gate.py) | G6 banned a network client with one regex. The same module written from urllib import request, and a constant string handed to import_module, both printed portable, and no test ever called the check. | 1387 passed | n/a |
 | 2026-12-23 | [Posting order is a small part of the overdraft bill](artifacts/2026-12-23-posting-order/) | The same debits in a different order are the same money and a different fee bill: high to low posts the largest item first, then charges on the small items it drags under. On 1,200 synthetic accounts it is worth 2.3 percent of fees, a $150 buffer removes 74.1 percent, and a 36 percent credit line costs 161.9 times less. | 31 passed | 4.55 |

@@ -82,11 +82,11 @@ def test_committed_state_is_consistent():
     ledger_doc, backlog_doc, hardening_doc = state_check.load(ROOT / "state")
     assert state_check.state_problems(ledger_doc, backlog_doc, hardening_doc, root=ROOT) == []
     shipped = ledger_doc["shipped"]
-    assert len(shipped) == 60
+    assert len(shipped) == 61
     assert sum(1 for s in shipped if s["lane"] == "build") == 34
-    assert sum(1 for s in shipped if s["lane"] == "harden") == 26
+    assert sum(1 for s in shipped if s["lane"] == "harden") == 27
     assert sum(1 for i in backlog_doc["items"] if i["status"] == "shipped") == 34
-    assert sum(1 for i in hardening_doc["items"] if i["status"] == "shipped") == 26
+    assert sum(1 for i in hardening_doc["items"] if i["status"] == "shipped") == 27
     assert all(
         s.get("path", "").startswith("artifacts/")
         for s in shipped

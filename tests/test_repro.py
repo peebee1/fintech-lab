@@ -338,3 +338,71 @@ def test_gate_g3_fails_on_an_undeclared_bench_file(tmp_path: Path) -> None:
         gate.repro.entry_for = real_entry_for
     assert not ok
     assert "bench/stray.csv" in detail
+
+
+def add_extra_output(art: Path, rel: str = "results/extra.json") -> None:
+    """Point the artifact's command at a second results file nobody committed."""
+    extra_parent = (art / rel).parent
+    emit = (art / "emit.py").read_text(encoding="utf-8")
+    emit += (
+        "\n"
+        f"extra = Path({str(extra_parent.relative_to(art))!r})\n"
+        "extra.mkdir(parents=True, exist_ok=True)\n"
+        f"(Path({rel!r})).write_text(json.dumps({{\"unpublished\": 99}}, indent=2) + \"\\n\")\n"
+    )
+    (art / "emit.py").write_text(emit, encoding="utf-8")
+
+
+def test_file_the_command_writes_but_nobody_commits_fails(tmp_path: Path) -> None:
+    """coverage() compares the committed tree with the manifest; the produced set was a third side.
+
+    A command that starts writing a results file nobody commits leaves the published
+    record incomplete, and neither the declared loops nor coverage() can see it.
+    """
+    art = make_artifact(tmp_path)
+    add_extra_output(art)
+    report = repro.reproduce(art, ENTRY)
+    assert not report.ok
+    assert (
+        "results/extra.json: produced by the command but not committed, "
+        "so the published results are incomplete"
+    ) in report.failures, report.failures
+    assert report.compared == 2
+
+
+def test_gate_g3_fails_on_a_produced_but_uncommitted_file(tmp_path: Path) -> None:
+    import gate
+
+    art = make_artifact(tmp_path)
+    add_extra_output(art)
+    real_entry_for = gate.repro.entry_for
+    gate.repro.entry_for = lambda base, manifest: ENTRY
+    try:
+        ok, detail = gate.check_reproducible(art)
+    finally:
+        gate.repro.entry_for = real_entry_for
+    assert not ok
+    assert "results/extra.json: produced by the command but not committed" in detail
+
+
+def test_produced_file_in_a_nested_output_directory_is_caught(tmp_path: Path) -> None:
+    art = make_artifact(tmp_path)
+    add_extra_output(art, "bench/tables/legs.csv")
+    report = repro.reproduce(art, ENTRY)
+    assert not report.ok
+    assert any(
+        f.startswith("bench/tables/legs.csv: produced by the command but not committed")
+        for f in report.failures
+    ), report.failures
+
+
+def test_an_undeclared_file_already_committed_is_reported_once(tmp_path: Path) -> None:
+    """The mirror case must not double count: committed and produced is one undeclared file."""
+    art = make_artifact(tmp_path)
+    add_extra_output(art)
+    (art / "results" / "extra.json").write_text('{"unpublished": 99}\n', encoding="utf-8")
+    report = repro.reproduce(art, ENTRY)
+    assert not report.ok
+    undeclared = [f for f in report.failures if "no step declares it" in f]
+    produced = [f for f in report.failures if "produced by the command" in f]
+    assert len(undeclared) == 1 and produced == [], report.failures

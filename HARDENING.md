@@ -36,3 +36,4 @@ Fixes to the repos people already see. Priority is impact x confidence / effort,
 | shipped | fintech-lab | The repro coverage check walked results/ while the gate accepted bench/ and eval/ |
 | shipped | fintech-lab | A build ship with no artifact path passed both checks |
 | shipped | fintech-lab | The portability gate read one import form, and no test called it |
+| shipped | fintech-lab | The repro gate never looked at what the command produced |

@@ -977,6 +977,22 @@
       },
       "url": "https://github.com/peebee1/fintech-lab/tree/main/artifacts/2026-12-25-chargeoff-recovery",
       "promoted": false
+    },
+    {
+      "date": "2026-12-26",
+      "id": "h-repro-produced-files",
+      "lane": "harden",
+      "title": "The repro gate never looked at what the command produced",
+      "thesis": "coverage() compared the committed tree with the manifest and the comparing loops read only declared paths, so a results file the command writes and nobody commits left the published record incomplete while G3 printed PASS. The produced tree was the third side of a check that had already been repaired twice.",
+      "path": "tools/repro.py",
+      "theme": "trust",
+      "score": null,
+      "tests": {
+        "passed": 1429,
+        "failed": 0
+      },
+      "url": "",
+      "promoted": false
     }
   ],
   "parked": [],

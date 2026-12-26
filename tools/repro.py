@@ -85,6 +85,27 @@ def declared_paths(entry: dict) -> set[str]:
     return declared
 
 
+def output_files(base: Path) -> set[str]:
+    """Every committed file under any directory gate.check_results accepts.
+
+    One definition of "measured output" for both directions of the check: the files
+    on disk a step must declare, and the files the command writes into a scratch
+    copy that must be committed.
+    """
+    base = Path(base)
+    found: set[str] = set()
+    for name in OUTPUT_DIRS:
+        for directory in base.rglob(name):
+            if not directory.is_dir():
+                continue
+            if any(part in SKIP_PARTS for part in directory.relative_to(base).parts):
+                continue
+            for path in directory.rglob("*"):
+                if path.is_file() and not any(part in SKIP_PARTS for part in path.parts):
+                    found.add(path.relative_to(base).as_posix())
+    return found
+
+
 def coverage(artifact_dir: Path, entry: dict) -> tuple[list[str], list[str]]:
     """Committed results files no step declares, and declared files that are gone.
 
@@ -94,16 +115,7 @@ def coverage(artifact_dir: Path, entry: dict) -> tuple[list[str], list[str]]:
     """
     base = Path(artifact_dir)
     declared = declared_paths(entry)
-    on_disk: set[str] = set()
-    for name in OUTPUT_DIRS:
-        for directory in base.rglob(name):
-            if not directory.is_dir():
-                continue
-            if any(part in SKIP_PARTS for part in directory.relative_to(base).parts):
-                continue
-            for path in directory.rglob("*"):
-                if path.is_file() and not any(part in SKIP_PARTS for part in path.parts):
-                    on_disk.add(path.relative_to(base).as_posix())
+    on_disk = output_files(base)
     undeclared = sorted(on_disk - declared)
     missing = sorted(rel for rel in declared if not (base / rel).is_file())
     return undeclared, missing
@@ -251,6 +263,19 @@ def reproduce(artifact_dir: Path, entry: dict, workdir: Path | None = None) -> R
                     report.failures.append(f"{rel}: produced but not committed")
                     continue
                 report.volatile += 1
+        # The third set: the command ran in a scratch copy and wrote a results file
+        # nobody committed and no step declares. coverage() compares the committed
+        # tree with the manifest, so it cannot see this, and the comparing loops
+        # above only look at declared paths: the code would produce a file the
+        # published record never carries and G3 still printed PASS.
+        if report.ran:
+            declared = declared_paths(entry)
+            committed = output_files(artifact_dir)
+            for rel in sorted(output_files(work) - declared - committed):
+                report.failures.append(
+                    f"{rel}: produced by the command but not committed, "
+                    "so the published results are incomplete"
+                )
     finally:
         if workdir is None:
             shutil.rmtree(tmp, ignore_errors=True)
