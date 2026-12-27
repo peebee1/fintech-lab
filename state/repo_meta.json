@@ -77,6 +77,11 @@
       "repo": "agentpay-bench",
       "description": "An open, deterministic benchmark for AI agents on payment operations",
       "topics": ["agentic-commerce", "ai-agents", "benchmark", "fintech", "payments", "python"]
+    },
+    {
+      "repo": "agent-credit",
+      "description": "Credit between agents that never know who owes whom. A $200 net debit cap admits 97.84 percent of the value where a gross outflow cap admits 21.26 percent at the same worst case loss, and multilateral netting removes 94.59 percent of the flow on 3,000 synthetic obligations.",
+      "topics": ["agentic-commerce", "ai-agents", "clearing", "credit", "fintech", "netting", "payments", "python"]
     }
   ]
 }

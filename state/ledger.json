@@ -198,7 +198,10 @@
         "failed": 0
       },
       "url": "https://github.com/peebee1/fintech-lab/tree/main/artifacts/2026-10-30-agent-credit",
-      "promoted": false
+      "promoted": true,
+      "promoted_url": "https://github.com/peebee1/agent-credit",
+      "promoted_date": "2026-12-27",
+      "promoted_tests": 44
     },
     {
       "date": "2026-10-31",
