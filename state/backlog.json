@@ -757,6 +757,27 @@
       "added": "2026-12-25",
       "shipped": "2026-12-25",
       "artifact": "artifacts/2026-12-25-chargeoff-recovery/"
+    },
+    {
+      "id": "garnishment-cap",
+      "title": "Wage garnishment withholding engine audited against one wrong rule at a time",
+      "thesis": "The 25 percent cap is two caps: 25 percent of disposable earnings above 30 times the minimum wage for consumer debt, and 50 to 65 percent for support orders. A payroll engine that breaks one of those rules either over-withholds from the worker or leaves court-ordered support unwithheld.",
+      "theme": "payroll",
+      "type": "artifact",
+      "status": "shipped",
+      "scores": {
+        "s1": 5,
+        "s2": 4,
+        "s3": 4,
+        "s4": 4,
+        "s5": 5,
+        "s6": 5,
+        "s7": 4
+      },
+      "notes": "Queue was empty: every backlog item was shipped or parked and every hardening item was shipped, so this was scored against RUBRIC.md section 2 and built in the same run. Shipped 2026-12-28, scored 4.40, promotion candidate. 2,500 workers, 52 weekly paychecks, 130,000 checks, $91,243,011.05 gross, $78,198,507.69 disposable earnings, $70,657,135.24 take-home, median weekly gross $572.00. 173 workers carry a consumer debt order (201 orders, 28 workers with two), 103 a support order (103), 46 both. Statutory engine withholds $1,046,200.46 ($847,724.46 support, $198,476.00 consumer debt) against $1,356,137.67 requested. One 25 percent cap on disposable earnings with the floor across all orders under-withholds child support by $318,939.92 on 3,372 paychecks across 88 workers; without the floor $303,639.36 on 3,343. 25 percent of gross over-withholds $31,760.00 on 1,334 paychecks from 105 workers, 16.0 percent above the statutory consumer debt bill. Dropping the 30 times $7.25 floor over-withholds $17,515.32 on 577 paychecks from 32 workers. Capping each consumer debt order separately over-withholds $7,017.40 on 109 paychecks from 10 workers. Take-home pay as the base moves withholding both ways: short $14,181.80 on 869 paychecks and over $14,012.28 on 484, net -$169.52. Support tier mix 50/55/60/65: 38/6/52/7 workers; the tier cap binds on 895 paychecks and removes $164,200.36 from requests. Where both orders apply, 436 paychecks across 36 workers, mean 65.3 percent of disposable withheld, max 85.0 percent, 372 paychecks above 50 percent and 202 above 65. Floor: 272 paychecks fully exempt, 330 in the partial band, 602 affected, $17,515.32 removed; at a $15.00 minimum wage 1,469 of 2,257 consumer debt paychecks are exempt and consumer debt withholding falls from $198,476.00 to $97,624.93 on the same order schedule. Cap sweep 15/20/25/30/35 percent: $136,807.02, $173,014.03, $198,476.00, $215,039.52, $223,965.62. All 8 policies scored on one frozen statutory schedule; 0 identity, split, above-request, cap or floor breaks. 42 tests, gate green at 1,480 python lines, both results files re-derived by tools/repro.py. S2 scored 4, not 5, because the errors are exact dollar differences by rule rather than a labelled classification, and federal law only: state overlays are not modelled.",
+      "added": "2026-12-28",
+      "shipped": "2026-12-28",
+      "artifact": "artifacts/2026-12-28-garnishment-cap/"
     }
   ]
 }

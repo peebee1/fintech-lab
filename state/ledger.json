@@ -996,6 +996,22 @@
       },
       "url": "",
       "promoted": false
+    },
+    {
+      "date": "2026-12-28",
+      "id": "garnishment-cap",
+      "lane": "build",
+      "title": "The 25 percent garnishment cap is two caps, and neither is on gross",
+      "thesis": "A payroll engine that applies one 25 percent cap to every order leaves $318,939.92 of court-ordered child support unwithheld across 88 workers, one that prices the cap on gross over-withholds $31,760.00 from 105 workers, and one that drops the 30 times minimum wage floor over-withholds $17,515.32 from 32 workers. On the 436 paychecks where a support order and a consumer debt order meet, the two caps do not share a ceiling: the statutory engine withholds a mean 65.3 percent of disposable earnings and up to 85.0 percent. 2,500 synthetic workers, 130,000 weekly paychecks.",
+      "path": "artifacts/2026-12-28-garnishment-cap/",
+      "theme": "payroll",
+      "score": 4.4,
+      "tests": {
+        "passed": 42,
+        "failed": 0
+      },
+      "url": "https://github.com/peebee1/fintech-lab/tree/main/artifacts/2026-12-28-garnishment-cap",
+      "promoted": false
     }
   ],
   "parked": [],

@@ -299,5 +299,13 @@
         "byte": ["results/summary.json", "results/summary.md"]
       }
     ]
+  },
+  "artifacts/2026-12-28-garnishment-cap/": {
+    "steps": [
+      {
+        "argv": ["python", "-m", "garnish.cli", "bench"],
+        "byte": ["results/summary.json", "results/summary.md"]
+      }
+    ]
   }
 }

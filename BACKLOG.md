@@ -49,3 +49,4 @@ Run `python3 tools/select.py` for the selector's pick, including the anti repeti
 | shipped | Beneficial ownership at 25 percent is a path problem | kyc |
 | shipped | Posting order is a small part of the overdraft bill | checking |
 | shipped | Charged-off recovery priced as a sell clock | collections |
+| shipped | Wage garnishment withholding engine audited against one wrong rule at a time | payroll |

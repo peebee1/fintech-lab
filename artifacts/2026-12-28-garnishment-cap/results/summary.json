@@ -1,0 +1,437 @@
+{
+  "binds": {
+    "creditor_cap_binding_checks": 1334,
+    "floor_exempt_checks": 272,
+    "floor_partial_checks": 330,
+    "multi_creditor_checks": 121,
+    "multi_creditor_headroom_binding_checks": 118,
+    "stacked_support_creditor_checks": 436,
+    "support_cap_binding_checks": 895
+  },
+  "book": {
+    "both_workers": 46,
+    "checks": 130000,
+    "creditor_orders": 201,
+    "creditor_workers": 173,
+    "disposable_cents": 7819850769,
+    "floor_cents": 21750,
+    "gross_cents": 9124301105,
+    "median_disposable_cents": 50683,
+    "median_disposable_share_bp": 8837,
+    "median_gross_cents": 57200,
+    "median_net_share_bp": 9078,
+    "min_wage_cents": 725,
+    "multi_creditor_workers": 28,
+    "net_cents": 7065713524,
+    "support_orders": 103,
+    "support_workers": 103,
+    "weeks": 52,
+    "workers": 2500
+  },
+  "cap_sweep": [
+    {
+      "cap_bps": 1500,
+      "creditor_withheld_cents": 13680702,
+      "max_share_bp": 7499,
+      "over_50_checks": 794,
+      "support_cents": 84772446,
+      "withheld_cents": 98453148
+    },
+    {
+      "cap_bps": 2000,
+      "creditor_withheld_cents": 17301403,
+      "max_share_bp": 7999,
+      "over_50_checks": 838,
+      "support_cents": 84772446,
+      "withheld_cents": 102073849
+    },
+    {
+      "cap_bps": 2500,
+      "creditor_withheld_cents": 19847600,
+      "max_share_bp": 8499,
+      "over_50_checks": 872,
+      "support_cents": 84772446,
+      "withheld_cents": 104620046
+    },
+    {
+      "cap_bps": 3000,
+      "creditor_withheld_cents": 21503952,
+      "max_share_bp": 8999,
+      "over_50_checks": 872,
+      "support_cents": 84772446,
+      "withheld_cents": 106276398
+    },
+    {
+      "cap_bps": 3500,
+      "creditor_withheld_cents": 22396562,
+      "max_share_bp": 8999,
+      "over_50_checks": 872,
+      "support_cents": 84772446,
+      "withheld_cents": 107169008
+    }
+  ],
+  "creditor_cap": {
+    "binding_checks": 1334,
+    "blocked_cents": 14573685,
+    "requested_cents": 34421285,
+    "withheld_cents": 19847600
+  },
+  "floor": {
+    "cap": {
+      "checks": 1655,
+      "no_floor_cents": 18566704,
+      "requested_cents": 25710977,
+      "withheld_cents": 18566704,
+      "workers": 158
+    },
+    "exempt": {
+      "checks": 272,
+      "no_floor_cents": 1014563,
+      "requested_cents": 3365456,
+      "withheld_cents": 0,
+      "workers": 17
+    },
+    "floor_cents": 21750,
+    "partial": {
+      "checks": 330,
+      "no_floor_cents": 2017865,
+      "requested_cents": 5344852,
+      "withheld_cents": 1280896,
+      "workers": 29
+    },
+    "partial_upper_cents": 29000
+  },
+  "floor_sweep": [
+    {
+      "cap_checks": 1655,
+      "creditor_no_floor_cents": 21599132,
+      "creditor_requested_cents": 34421285,
+      "creditor_withheld_cents": 19847600,
+      "exempt_checks": 272,
+      "floor_cents": 21750,
+      "min_wage_cents": 725,
+      "partial_checks": 330
+    },
+    {
+      "cap_checks": 1115,
+      "creditor_no_floor_cents": 21599132,
+      "creditor_requested_cents": 34421285,
+      "creditor_withheld_cents": 16777182,
+      "exempt_checks": 622,
+      "floor_cents": 30000,
+      "min_wage_cents": 1000,
+      "partial_checks": 520
+    },
+    {
+      "cap_checks": 656,
+      "creditor_no_floor_cents": 21599132,
+      "creditor_requested_cents": 34421285,
+      "creditor_withheld_cents": 13950383,
+      "exempt_checks": 1008,
+      "floor_cents": 36000,
+      "min_wage_cents": 1200,
+      "partial_checks": 593
+    },
+    {
+      "cap_checks": 442,
+      "creditor_no_floor_cents": 21599132,
+      "creditor_requested_cents": 34421285,
+      "creditor_withheld_cents": 9762493,
+      "exempt_checks": 1469,
+      "floor_cents": 45000,
+      "min_wage_cents": 1500,
+      "partial_checks": 346
+    }
+  ],
+  "invariants": {
+    "disposable_identity_breaks": 0,
+    "net_identity_breaks": 0,
+    "policy_runs": 8,
+    "split_breaks": 0,
+    "statutory_above_requested_breaks": 0,
+    "statutory_creditor_over_cap_breaks": 0,
+    "statutory_floor_violations": 0,
+    "statutory_support_over_cap_breaks": 0,
+    "withheld_above_requested_breaks": 0
+  },
+  "minimum_wage_cents": 725,
+  "multi_creditor": {
+    "checks": 121,
+    "headroom_binding_checks": 118,
+    "per_order_extra_cents": 701740,
+    "workers": 11
+  },
+  "policies": [
+    {
+      "active_checks": 5727,
+      "audit": {
+        "creditor_over_cents": 11441958,
+        "creditor_over_checks": 1232,
+        "creditor_under_cents": 339373,
+        "creditor_under_checks": 66,
+        "net_difference_cents": 21900005,
+        "support_over_cents": 10797420,
+        "support_over_checks": 895,
+        "support_under_cents": 0,
+        "support_under_checks": 0,
+        "workers_creditor_over": 100,
+        "workers_over": 121,
+        "workers_support_under": 0,
+        "workers_under": 0,
+        "worst_over": {
+          "cents": 32745,
+          "policy_withheld_cents": 42500,
+          "statutory_withheld_cents": 9755,
+          "week": 36,
+          "worker": "W1263"
+        },
+        "worst_under": null
+      },
+      "creditor_cents": 30950185,
+      "label": "Orders as served, no CCPA cap",
+      "policy": "as_served",
+      "support_cents": 95569866,
+      "withheld_cents": 126520051
+    },
+    {
+      "active_checks": 5727,
+      "audit": {
+        "creditor_over_cents": 3176000,
+        "creditor_over_checks": 1334,
+        "creditor_under_cents": 0,
+        "creditor_under_checks": 0,
+        "net_difference_cents": 3176000,
+        "support_over_cents": 0,
+        "support_over_checks": 0,
+        "support_under_cents": 0,
+        "support_under_checks": 0,
+        "workers_creditor_over": 105,
+        "workers_over": 105,
+        "workers_support_under": 0,
+        "workers_under": 0,
+        "worst_over": {
+          "cents": 11011,
+          "policy_withheld_cents": 56894,
+          "statutory_withheld_cents": 45883,
+          "week": 37,
+          "worker": "W0318"
+        },
+        "worst_under": null
+      },
+      "creditor_cents": 23023600,
+      "label": "Support statutory, creditor cap on gross",
+      "policy": "creditor_gross",
+      "support_cents": 84772446,
+      "withheld_cents": 107796046
+    },
+    {
+      "active_checks": 5727,
+      "audit": {
+        "creditor_over_cents": 1401228,
+        "creditor_over_checks": 484,
+        "creditor_under_cents": 1418180,
+        "creditor_under_checks": 869,
+        "net_difference_cents": -16952,
+        "support_over_cents": 0,
+        "support_over_checks": 0,
+        "support_under_cents": 0,
+        "support_under_checks": 0,
+        "workers_creditor_over": 29,
+        "workers_over": 29,
+        "workers_support_under": 0,
+        "workers_under": 91,
+        "worst_over": {
+          "cents": 5432,
+          "policy_withheld_cents": 5432,
+          "statutory_withheld_cents": 0,
+          "week": 23,
+          "worker": "W0434"
+        },
+        "worst_under": {
+          "cents": 4283,
+          "policy_withheld_cents": 15450,
+          "statutory_withheld_cents": 19733,
+          "week": 23,
+          "worker": "W0846"
+        }
+      },
+      "creditor_cents": 19830648,
+      "label": "Support statutory, creditor cap on take-home pay",
+      "policy": "creditor_takehome",
+      "support_cents": 84772446,
+      "withheld_cents": 104603094
+    },
+    {
+      "active_checks": 5727,
+      "audit": {
+        "creditor_over_cents": 1751532,
+        "creditor_over_checks": 577,
+        "creditor_under_cents": 0,
+        "creditor_under_checks": 0,
+        "net_difference_cents": 1751532,
+        "support_over_cents": 0,
+        "support_over_checks": 0,
+        "support_under_cents": 0,
+        "support_under_checks": 0,
+        "workers_creditor_over": 32,
+        "workers_over": 32,
+        "workers_support_under": 0,
+        "workers_under": 0,
+        "worst_over": {
+          "cents": 5432,
+          "policy_withheld_cents": 5432,
+          "statutory_withheld_cents": 0,
+          "week": 23,
+          "worker": "W0434"
+        },
+        "worst_under": null
+      },
+      "creditor_cents": 21599132,
+      "label": "Support statutory, creditor cap on disposable earnings, no floor",
+      "policy": "creditor_no_floor",
+      "support_cents": 84772446,
+      "withheld_cents": 106371578
+    },
+    {
+      "active_checks": 5727,
+      "audit": {
+        "creditor_over_cents": 701740,
+        "creditor_over_checks": 109,
+        "creditor_under_cents": 0,
+        "creditor_under_checks": 0,
+        "net_difference_cents": 701740,
+        "support_over_cents": 0,
+        "support_over_checks": 0,
+        "support_under_cents": 0,
+        "support_under_checks": 0,
+        "workers_creditor_over": 10,
+        "workers_over": 10,
+        "workers_support_under": 0,
+        "workers_under": 0,
+        "worst_over": {
+          "cents": 11526,
+          "policy_withheld_cents": 24055,
+          "statutory_withheld_cents": 12529,
+          "week": 23,
+          "worker": "W1504"
+        },
+        "worst_under": null
+      },
+      "creditor_cents": 20549340,
+      "label": "Support statutory, creditor cap applied per order",
+      "policy": "creditor_per_order",
+      "support_cents": 84772446,
+      "withheld_cents": 105321786
+    },
+    {
+      "active_checks": 5727,
+      "audit": {
+        "creditor_over_cents": 0,
+        "creditor_over_checks": 0,
+        "creditor_under_cents": 2514345,
+        "creditor_under_checks": 260,
+        "net_difference_cents": -34408337,
+        "support_over_cents": 0,
+        "support_over_checks": 0,
+        "support_under_cents": 31893992,
+        "support_under_checks": 3372,
+        "workers_creditor_over": 0,
+        "workers_over": 0,
+        "workers_support_under": 88,
+        "workers_under": 88,
+        "worst_over": null,
+        "worst_under": {
+          "cents": 36621,
+          "policy_withheld_cents": 19902,
+          "statutory_withheld_cents": 56523,
+          "week": 7,
+          "worker": "W2222"
+        }
+      },
+      "creditor_cents": 17333255,
+      "label": "One 25 percent cap on disposable earnings with the floor, support included",
+      "policy": "single_cap_floor",
+      "support_cents": 52878454,
+      "withheld_cents": 70211709
+    },
+    {
+      "active_checks": 5727,
+      "audit": {
+        "creditor_over_cents": 1397862,
+        "creditor_over_checks": 450,
+        "creditor_under_cents": 2512383,
+        "creditor_under_checks": 260,
+        "net_difference_cents": -31478457,
+        "support_over_cents": 0,
+        "support_over_checks": 0,
+        "support_under_cents": 30363936,
+        "support_under_checks": 3343,
+        "workers_creditor_over": 26,
+        "workers_over": 26,
+        "workers_support_under": 87,
+        "workers_under": 88,
+        "worst_over": {
+          "cents": 5432,
+          "policy_withheld_cents": 5432,
+          "statutory_withheld_cents": 0,
+          "week": 23,
+          "worker": "W0434"
+        },
+        "worst_under": {
+          "cents": 36621,
+          "policy_withheld_cents": 19902,
+          "statutory_withheld_cents": 56523,
+          "week": 7,
+          "worker": "W2222"
+        }
+      },
+      "creditor_cents": 18733079,
+      "label": "One 25 percent cap on disposable earnings, no floor, support included",
+      "policy": "single_cap",
+      "support_cents": 54408510,
+      "withheld_cents": 73141589
+    },
+    {
+      "active_checks": 5727,
+      "audit": null,
+      "creditor_cents": 19847600,
+      "label": "Statutory: separate caps, one aggregate creditor cap",
+      "policy": "statutory",
+      "support_cents": 84772446,
+      "withheld_cents": 104620046
+    }
+  ],
+  "seed": 20261228,
+  "stacking": {
+    "checks": 436,
+    "creditor_cents": 3327344,
+    "max_share_bp": 8499,
+    "mean_share_bp": 6530,
+    "over_50_checks": 372,
+    "over_60_checks": 238,
+    "over_65_checks": 202,
+    "over_75_checks": 121,
+    "support_cents": 7578907,
+    "withheld_cents": 10906251,
+    "workers": 36
+  },
+  "support": {
+    "cap_binds": {
+      "checks": 895,
+      "requested_cents": 34120604,
+      "short_cents": 16420036,
+      "withheld_cents": 17700568
+    },
+    "cap_workers": {
+      "50": 38,
+      "55": 6,
+      "60": 52,
+      "65": 7
+    },
+    "checks": 3906,
+    "max_share_bp": 6499,
+    "requested_cents": 101192482,
+    "withheld_cents": 84772446,
+    "workers": 103
+  }
+}
