@@ -31,9 +31,10 @@ wrong assumption about the rule.
 The fifth result is the one a payroll product manager should remember. A support
 order and a consumer debt order are two separate caps, so they do not share a
 ceiling. On the 436 paychecks where both apply, the statutory engine withholds a
-mean 65.3 percent of disposable earnings and as much as 85.0 percent: 36 workers
-lose more than half of disposable earnings to the two orders together. Federal
-law permits it; some states are tighter, which this bench does not model.
+mean 65.3 percent of disposable earnings and as much as 85.0 percent, and on 372
+of those paychecks it withholds more than half. 36 workers have both orders
+active in the same week. Federal law permits it; some states are tighter, which
+this bench does not model.
 
 ## Design
 
