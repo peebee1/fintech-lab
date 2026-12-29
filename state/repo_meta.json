@@ -82,6 +82,11 @@
       "repo": "agent-credit",
       "description": "Credit between agents that never know who owes whom. A $200 net debit cap admits 97.84 percent of the value where a gross outflow cap admits 21.26 percent at the same worst case loss, and multilateral netting removes 94.59 percent of the flow on 3,000 synthetic obligations.",
       "topics": ["agentic-commerce", "ai-agents", "clearing", "credit", "fintech", "netting", "payments", "python"]
+    },
+    {
+      "repo": "stale-authority",
+      "description": "A dollar limit on what an AI agent can spend after you revoke it. At equal status checks, a USD 250 lease lets through 13 times less money than a cache lifetime on ten synthetic weeks, and 1.6 times less when no key was stolen.",
+      "topics": ["agentic-commerce", "ai-agents", "authorization", "delegation", "fintech", "payments", "python", "revocation"]
     }
   ]
 }
