@@ -1012,6 +1012,22 @@
       },
       "url": "https://github.com/peebee1/fintech-lab/tree/main/artifacts/2026-12-28-garnishment-cap",
       "promoted": false
+    },
+    {
+      "date": "2026-12-29",
+      "id": "h-one-ship-per-artifact",
+      "lane": "harden",
+      "title": "Two ledger rows can claim one artifact and both checks call it a pass",
+      "thesis": "The state check compared ids and the gate checked each artifact path alone, so one directory counted as two ships passed both while the gate detail read 36 of 35 published counts agree.",
+      "path": "tools/state_check.py",
+      "theme": "trust",
+      "score": null,
+      "tests": {
+        "passed": 1475,
+        "failed": 0
+      },
+      "url": "",
+      "promoted": false
     }
   ],
   "parked": [],

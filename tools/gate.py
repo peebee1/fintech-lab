@@ -269,6 +269,7 @@ def check_ledger(ledger_path: Path | None = None) -> tuple[bool, list[str], str]
     ledger = json.loads(path.read_text(encoding="utf-8"))
     failures: list[str] = []
     published: set[str] = set()
+    claimed_by: dict[str, str] = {}
     agreed = 0
     total = 0
 
@@ -286,7 +287,19 @@ def check_ledger(ledger_path: Path | None = None) -> tuple[bool, list[str], str]
                     "so no suite is checked for it"
                 )
             continue
-        published.add(rel.rstrip("/"))
+        key = rel.rstrip("/")
+        published.add(key)
+        if key in claimed_by:
+            # Two rows, two ids, one directory: each row was checked on its own
+            # and both passed, so the published ship count went up by one while
+            # the artifacts tree did not. The detail line even read more
+            # agreeing counts than published paths.
+            failures.append(
+                f"{entry['id']}: points at {key}, already published by "
+                f"{claimed_by[key]}, so one artifact is counted twice"
+            )
+            continue
+        claimed_by[key] = entry["id"]
         base = (ROOT / rel).resolve()
         recorded = (entry.get("tests") or {}).get("passed")
         if not base.is_dir():

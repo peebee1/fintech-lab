@@ -72,6 +72,19 @@ def state_problems(
     ids = [s.get("id") for s in shipped]
     for dup in sorted({i for i in ids if ids.count(i) > 1}):
         problems.append(f"ledger: duplicate id {dup}")
+
+    # Two rows under different ids can claim one artifact directory. Both checks
+    # only looked at ids and at each path alone, so a second build row pointing
+    # at an artifact another ship already claims passed state_check and
+    # gate --ledger (which printed more agreeing counts than published paths)
+    # while the dashboard counted one directory as two ships.
+    cited = [norm(s.get("path")) for s in build_rows]
+    for dup in sorted({p for p in cited if p and cited.count(p) > 1}):
+        which = [s.get("id") for s in build_rows if norm(s.get("path")) == dup]
+        problems.append(
+            f"ledger: build ships {', '.join(which)} all point at {dup}, "
+            f"so one artifact is counted {len(which)} times"
+        )
     for row in shipped:
         if row.get("lane") not in LANES:
             problems.append(f"ledger: {row.get('id')} has unknown lane {row.get('lane')!r}")
@@ -140,6 +153,15 @@ def state_problems(
             )
 
     harden_items = hardening.get("items") or []
+    # One id, one row, in both queues: a duplicated id in either queue passed this
+    # check and the selector offered the same item twice.
+    for name, items in (("backlog", backlog_items), ("hardening", harden_items)):
+        qids = [i.get("id") for i in items]
+        for dup in sorted({i for i in qids if i and qids.count(i) > 1}):
+            problems.append(
+                f"{name}: id {dup} appears {qids.count(dup)} times, "
+                "so the queue offers one item under two rows"
+            )
     harden_by_id = {i.get("id"): i for i in harden_items}
     for row in harden_rows:
         item = harden_by_id.get(row.get("id"))

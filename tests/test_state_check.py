@@ -82,11 +82,11 @@ def test_committed_state_is_consistent():
     ledger_doc, backlog_doc, hardening_doc = state_check.load(ROOT / "state")
     assert state_check.state_problems(ledger_doc, backlog_doc, hardening_doc, root=ROOT) == []
     shipped = ledger_doc["shipped"]
-    assert len(shipped) == 62
+    assert len(shipped) == 63
     assert sum(1 for s in shipped if s["lane"] == "build") == 35
-    assert sum(1 for s in shipped if s["lane"] == "harden") == 27
+    assert sum(1 for s in shipped if s["lane"] == "harden") == 28
     assert sum(1 for i in backlog_doc["items"] if i["status"] == "shipped") == 35
-    assert sum(1 for i in hardening_doc["items"] if i["status"] == "shipped") == 27
+    assert sum(1 for i in hardening_doc["items"] if i["status"] == "shipped") == 28
     assert all(
         s.get("path", "").startswith("artifacts/")
         for s in shipped
@@ -222,6 +222,31 @@ def test_a_build_row_pointing_outside_artifacts_is_named():
         "points at tools/repro.py" in p and "not an artifact directory" in p
         for p in problems
     )
+
+
+def test_two_build_rows_claiming_one_artifact_are_named():
+    rows = [build_row(id="one"), build_row(id="two")]
+    items = [
+        backlog_item(id="one", artifact="artifacts/2026-12-01-thing/"),
+        backlog_item(id="two", artifact="artifacts/2026-12-01-thing/"),
+    ]
+    problems = state_check.state_problems(ledger(*rows), backlog(*items), hardening())
+    assert problems == [
+        "ledger: build ships one, two all point at artifacts/2026-12-01-thing, "
+        "so one artifact is counted 2 times"
+    ]
+
+
+def test_a_duplicate_id_in_the_backlog_queue_is_named():
+    item = backlog_item(id="dup", status="queued")
+    problems = state_check.state_problems(ledger(), backlog(item, dict(item)), hardening())
+    assert any("backlog: id dup appears 2 times" in p for p in problems)
+
+
+def test_a_duplicate_id_in_the_hardening_queue_is_named():
+    item = hardening_item(id="h-dup", status="queued", shipped="")
+    problems = state_check.state_problems(ledger(), backlog(), hardening(item, dict(item)))
+    assert any("hardening: id h-dup appears 2 times" in p for p in problems)
 
 
 def write_state(directory: Path, ledger_doc: dict, backlog_doc: dict, hardening_doc: dict):

@@ -167,6 +167,23 @@ def test_a_missing_published_count_fails(tmp_path, monkeypatch) -> None:
     assert any("no tests.passed recorded" in f for f in failures)
 
 
+def test_two_ledger_rows_claiming_one_artifact_fail(tmp_path, monkeypatch) -> None:
+    (tmp_path / "artifacts" / "x").mkdir(parents=True)
+    monkeypatch.setattr(gate, "ROOT", tmp_path)
+    monkeypatch.setattr(gate, "collect_tests", lambda base: (31, ""))
+    ledger = ledger_with(tmp_path, [
+        {"id": "x", "path": "artifacts/x/", "tests": {"passed": 31}},
+        {"id": "x-again", "path": "artifacts/x", "tests": {"passed": 31}},
+    ])
+    ok, failures, detail = gate.check_ledger(ledger)
+    assert not ok
+    assert (
+        "x-again: points at artifacts/x, already published by x, "
+        "so one artifact is counted twice"
+    ) in failures
+    assert detail == "1 of 1 published counts agree, 31 artifact tests collected"
+
+
 def test_every_artifact_is_in_the_ledger_and_has_a_suite() -> None:
     ledger = json.loads((ROOT / "state" / "ledger.json").read_text(encoding="utf-8"))
     builds = [entry for entry in ledger["shipped"] if entry.get("lane") == "build"]

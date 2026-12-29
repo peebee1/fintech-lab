@@ -37,3 +37,4 @@ Fixes to the repos people already see. Priority is impact x confidence / effort,
 | shipped | fintech-lab | A build ship with no artifact path passed both checks |
 | shipped | fintech-lab | The portability gate read one import form, and no test called it |
 | shipped | fintech-lab | The repro gate never looked at what the command produced |
+| shipped | fintech-lab | Two ledger rows can claim one artifact and both checks call it a pass |
