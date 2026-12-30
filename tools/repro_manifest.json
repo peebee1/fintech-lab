@@ -307,5 +307,13 @@
         "byte": ["results/summary.json", "results/summary.md"]
       }
     ]
+  },
+  "artifacts/2026-12-30-wash-sales/": {
+    "steps": [
+      {
+        "argv": ["python", "-m", "wash.cli", "bench"],
+        "byte": ["results/summary.json", "results/summary.md"]
+      }
+    ]
   }
 }

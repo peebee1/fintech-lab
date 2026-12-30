@@ -50,3 +50,4 @@ Run `python3 tools/select.py` for the selector's pick, including the anti repeti
 | shipped | Posting order is a small part of the overdraft bill | checking |
 | shipped | Charged-off recovery priced as a sell clock | collections |
 | shipped | Wage garnishment withholding engine audited against one wrong rule at a time | payroll |
+| shipped | Wash sale cost basis engine audited against seven wrong rules | tax |

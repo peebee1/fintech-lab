@@ -1,0 +1,855 @@
+{
+  "binds": {
+    "detected_sales": 1533,
+    "drip_disallowed": 2179630,
+    "forward_drip_disallowed": 0,
+    "forward_prior_disallowed": 0,
+    "ira_blind_ira_disallowed": 0,
+    "ira_permanent": 60603921,
+    "label_sales": 1533,
+    "late_disallowed": 93184770,
+    "no_basis_dropped": 301890958,
+    "open_bump_cents": 141084526,
+    "partial_disallowed": 66663700,
+    "prior_disallowed": 46805310,
+    "recovered_cents": 235773021,
+    "same_day_disallowed": 168024137,
+    "tack_flips": 639,
+    "whole_partial_disallowed": 109
+  },
+  "book": {
+    "buys": 5584,
+    "classes": {
+      "drip": {
+        "loss_sales": 128,
+        "sales": 226,
+        "window_shares": 1560
+      },
+      "ira": {
+        "loss_sales": 133,
+        "sales": 294,
+        "window_shares": 61772
+      },
+      "late": {
+        "loss_sales": 195,
+        "sales": 378,
+        "window_shares": 80363
+      },
+      "partial": {
+        "loss_sales": 286,
+        "sales": 549,
+        "window_shares": 59787
+      },
+      "prior": {
+        "loss_sales": 204,
+        "sales": 403,
+        "window_shares": 42937
+      },
+      "same_day": {
+        "loss_sales": 389,
+        "sales": 737,
+        "window_shares": 151550
+      },
+      "wait": {
+        "loss_sales": 692,
+        "sales": 1345,
+        "window_shares": 0
+      }
+    },
+    "days": 756,
+    "end": "2025-11-25",
+    "gain_cents": 962160037,
+    "loss_cents": 741146827,
+    "loss_sales": 2027,
+    "securities": 24,
+    "sell_value_cents": 9218356566,
+    "sells": 3932,
+    "shares_bought": 1115248,
+    "shares_sold": 827497,
+    "start": "2023-01-03",
+    "taxpayers": 400,
+    "trades": 9516
+  },
+  "classes": [
+    {
+      "cls": "wait",
+      "detected": 0,
+      "disallowed": 0,
+      "expected_shares": 0,
+      "loss_sales": 795,
+      "matched_shares": 0,
+      "sales": 1345,
+      "share_bp": 0
+    },
+    {
+      "cls": "same_day",
+      "detected": 441,
+      "disallowed": 168024137,
+      "expected_shares": 86522,
+      "loss_sales": 441,
+      "matched_shares": 86522,
+      "sales": 737,
+      "share_bp": 3841
+    },
+    {
+      "cls": "partial",
+      "detected": 323,
+      "disallowed": 66663700,
+      "expected_shares": 35008,
+      "loss_sales": 323,
+      "matched_shares": 35008,
+      "sales": 549,
+      "share_bp": 1524
+    },
+    {
+      "cls": "late",
+      "detected": 233,
+      "disallowed": 93184770,
+      "expected_shares": 47492,
+      "loss_sales": 233,
+      "matched_shares": 47492,
+      "sales": 378,
+      "share_bp": 2130
+    },
+    {
+      "cls": "ira",
+      "detected": 154,
+      "disallowed": 60603921,
+      "expected_shares": 31190,
+      "loss_sales": 154,
+      "matched_shares": 31190,
+      "sales": 294,
+      "share_bp": 1385
+    },
+    {
+      "cls": "prior",
+      "detected": 238,
+      "disallowed": 46805310,
+      "expected_shares": 23668,
+      "loss_sales": 238,
+      "matched_shares": 23668,
+      "sales": 403,
+      "share_bp": 1070
+    },
+    {
+      "cls": "drip",
+      "detected": 144,
+      "disallowed": 2179630,
+      "expected_shares": 956,
+      "loss_sales": 144,
+      "matched_shares": 956,
+      "sales": 226,
+      "share_bp": 50
+    }
+  ],
+  "invariants": {
+    "basis_identity_breaks": 0,
+    "book_pnl_mismatch": 0,
+    "disallowed_identity_breaks": 0,
+    "label_share_breaks": 0,
+    "policy_runs": 8,
+    "realized_total_mismatch": 0,
+    "reconciliation_breaks": 0
+  },
+  "policies": [
+    {
+      "basis_added": 0,
+      "classes": {
+        "drip": {
+          "detected": 0,
+          "disallowed": 0,
+          "expected_shares": 851,
+          "loss_sales": 128,
+          "matched_shares": 0,
+          "sales": 226
+        },
+        "ira": {
+          "detected": 0,
+          "disallowed": 0,
+          "expected_shares": 28017,
+          "loss_sales": 133,
+          "matched_shares": 0,
+          "sales": 294
+        },
+        "late": {
+          "detected": 0,
+          "disallowed": 0,
+          "expected_shares": 42738,
+          "loss_sales": 195,
+          "matched_shares": 0,
+          "sales": 378
+        },
+        "partial": {
+          "detected": 0,
+          "disallowed": 0,
+          "expected_shares": 31850,
+          "loss_sales": 286,
+          "matched_shares": 0,
+          "sales": 549
+        },
+        "prior": {
+          "detected": 0,
+          "disallowed": 0,
+          "expected_shares": 20772,
+          "loss_sales": 204,
+          "matched_shares": 0,
+          "sales": 403
+        },
+        "same_day": {
+          "detected": 0,
+          "disallowed": 0,
+          "expected_shares": 78948,
+          "loss_sales": 389,
+          "matched_shares": 0,
+          "sales": 737
+        },
+        "wait": {
+          "detected": 0,
+          "disallowed": 0,
+          "expected_shares": 0,
+          "loss_sales": 692,
+          "matched_shares": 0,
+          "sales": 1345
+        }
+      },
+      "detected_sales": 0,
+      "disallowed": 0,
+      "disallowed_shares": 0,
+      "dropped": 0,
+      "extra_tax_cents": -82288886,
+      "gains": 962160037,
+      "label": "No wash sale rule",
+      "label_sales": 1335,
+      "label_share_diff": 203176,
+      "labeled_exact": 2597,
+      "long_term": 55513684,
+      "loss_sales": 2027,
+      "losses_allowed": 741146827,
+      "missed_disallowed_cents": 437461468,
+      "missed_sales": 1533,
+      "net_taxable": 221013210,
+      "open_bump": 0,
+      "permanent": 0,
+      "policy": "ignore",
+      "realized_economic": 221013210,
+      "recovered": 0,
+      "sales": 3932,
+      "shares_sold": 827497,
+      "short_term": 165499526,
+      "tack_flips": 0,
+      "tax_cents": 90173390
+    },
+    {
+      "basis_added": 319314837,
+      "classes": {
+        "drip": {
+          "detected": 0,
+          "disallowed": 0,
+          "expected_shares": 919,
+          "loss_sales": 140,
+          "matched_shares": 0,
+          "sales": 226
+        },
+        "ira": {
+          "detected": 150,
+          "disallowed": 59572737,
+          "expected_shares": 31168,
+          "loss_sales": 150,
+          "matched_shares": 31168,
+          "sales": 294
+        },
+        "late": {
+          "detected": 219,
+          "disallowed": 90090539,
+          "expected_shares": 46668,
+          "loss_sales": 219,
+          "matched_shares": 46668,
+          "sales": 378
+        },
+        "partial": {
+          "detected": 315,
+          "disallowed": 65411201,
+          "expected_shares": 34784,
+          "loss_sales": 315,
+          "matched_shares": 34784,
+          "sales": 549
+        },
+        "prior": {
+          "detected": 0,
+          "disallowed": 0,
+          "expected_shares": 23109,
+          "loss_sales": 227,
+          "matched_shares": 0,
+          "sales": 403
+        },
+        "same_day": {
+          "detected": 432,
+          "disallowed": 163813097,
+          "expected_shares": 85850,
+          "loss_sales": 432,
+          "matched_shares": 85850,
+          "sales": 737
+        },
+        "wait": {
+          "detected": 0,
+          "disallowed": 0,
+          "expected_shares": 0,
+          "loss_sales": 767,
+          "matched_shares": 0,
+          "sales": 1345
+        }
+      },
+      "detected_sales": 1116,
+      "disallowed": 378887574,
+      "disallowed_shares": 198470,
+      "dropped": 0,
+      "extra_tax_cents": -12042491,
+      "gains": 921299235,
+      "label": "Looks forward only, day 0 to day 30",
+      "label_sales": 1483,
+      "label_share_diff": 24028,
+      "labeled_exact": 3565,
+      "long_term": -11386821,
+      "loss_sales": 2250,
+      "losses_allowed": 528113487,
+      "missed_disallowed_cents": 58573894,
+      "missed_sales": 417,
+      "net_taxable": 393185748,
+      "open_bump": 112599801,
+      "permanent": 59572737,
+      "policy": "forward_only",
+      "realized_economic": 221013210,
+      "recovered": 206715036,
+      "sales": 3932,
+      "shares_sold": 827497,
+      "short_term": 404572569,
+      "tack_flips": 461,
+      "tax_cents": 160419785
+    },
+    {
+      "basis_added": 243655319,
+      "classes": {
+        "drip": {
+          "detected": 4,
+          "disallowed": 37917,
+          "expected_shares": 894,
+          "loss_sales": 136,
+          "matched_shares": 17,
+          "sales": 226
+        },
+        "ira": {
+          "detected": 146,
+          "disallowed": 57572386,
+          "expected_shares": 30753,
+          "loss_sales": 146,
+          "matched_shares": 30753,
+          "sales": 294
+        },
+        "late": {
+          "detected": 211,
+          "disallowed": 84529594,
+          "expected_shares": 45920,
+          "loss_sales": 211,
+          "matched_shares": 45920,
+          "sales": 378
+        },
+        "partial": {
+          "detected": 1,
+          "disallowed": 109,
+          "expected_shares": 34339,
+          "loss_sales": 306,
+          "matched_shares": 1,
+          "sales": 549
+        },
+        "prior": {
+          "detected": 0,
+          "disallowed": 0,
+          "expected_shares": 22735,
+          "loss_sales": 222,
+          "matched_shares": 0,
+          "sales": 403
+        },
+        "same_day": {
+          "detected": 415,
+          "disallowed": 159087699,
+          "expected_shares": 83930,
+          "loss_sales": 415,
+          "matched_shares": 83930,
+          "sales": 737
+        },
+        "wait": {
+          "detected": 0,
+          "disallowed": 0,
+          "expected_shares": 0,
+          "loss_sales": 738,
+          "matched_shares": 0,
+          "sales": 1345
+        }
+      },
+      "detected_sales": 777,
+      "disallowed": 301227705,
+      "disallowed_shares": 160621,
+      "dropped": 0,
+      "extra_tax_cents": -23943798,
+      "gains": 931338736,
+      "label": "Disallows only a full replacement",
+      "label_sales": 1436,
+      "label_share_diff": 57950,
+      "labeled_exact": 3273,
+      "long_term": -3613299,
+      "loss_sales": 2174,
+      "losses_allowed": 567322859,
+      "missed_disallowed_cents": 136233763,
+      "missed_sales": 756,
+      "net_taxable": 364015877,
+      "open_bump": 85430281,
+      "permanent": 57572386,
+      "policy": "whole_only",
+      "realized_economic": 221013210,
+      "recovered": 158225038,
+      "sales": 3932,
+      "shares_sold": 827497,
+      "short_term": 367629176,
+      "tack_flips": 298,
+      "tax_cents": 148518478
+    },
+    {
+      "basis_added": 376857547,
+      "classes": {
+        "drip": {
+          "detected": 144,
+          "disallowed": 2179630,
+          "expected_shares": 956,
+          "loss_sales": 144,
+          "matched_shares": 956,
+          "sales": 226
+        },
+        "ira": {
+          "detected": 0,
+          "disallowed": 0,
+          "expected_shares": 31190,
+          "loss_sales": 154,
+          "matched_shares": 0,
+          "sales": 294
+        },
+        "late": {
+          "detected": 233,
+          "disallowed": 93184770,
+          "expected_shares": 47492,
+          "loss_sales": 233,
+          "matched_shares": 47492,
+          "sales": 378
+        },
+        "partial": {
+          "detected": 323,
+          "disallowed": 66663700,
+          "expected_shares": 35008,
+          "loss_sales": 323,
+          "matched_shares": 35008,
+          "sales": 549
+        },
+        "prior": {
+          "detected": 238,
+          "disallowed": 46805310,
+          "expected_shares": 23668,
+          "loss_sales": 238,
+          "matched_shares": 23668,
+          "sales": 403
+        },
+        "same_day": {
+          "detected": 441,
+          "disallowed": 168024137,
+          "expected_shares": 86522,
+          "loss_sales": 441,
+          "matched_shares": 86522,
+          "sales": 737
+        },
+        "wait": {
+          "detected": 0,
+          "disallowed": 0,
+          "expected_shares": 0,
+          "loss_sales": 795,
+          "matched_shares": 0,
+          "sales": 1345
+        }
+      },
+      "detected_sales": 1379,
+      "disallowed": 376857547,
+      "disallowed_shares": 193646,
+      "dropped": 0,
+      "extra_tax_cents": -24726400,
+      "gains": 915732260,
+      "label": "Sees the taxable account only",
+      "label_sales": 1533,
+      "label_share_diff": 31190,
+      "labeled_exact": 3778,
+      "long_term": -34753658,
+      "loss_sales": 2328,
+      "losses_allowed": 553634524,
+      "missed_disallowed_cents": 60603921,
+      "missed_sales": 154,
+      "net_taxable": 362097736,
+      "open_bump": 141084526,
+      "permanent": 0,
+      "policy": "ira_blind",
+      "realized_economic": 221013210,
+      "recovered": 235773021,
+      "sales": 3932,
+      "shares_sold": 827497,
+      "short_term": 396851394,
+      "tack_flips": 639,
+      "tax_cents": 147735876
+    },
+    {
+      "basis_added": 0,
+      "classes": {
+        "drip": {
+          "detected": 128,
+          "disallowed": 1561274,
+          "expected_shares": 851,
+          "loss_sales": 128,
+          "matched_shares": 851,
+          "sales": 226
+        },
+        "ira": {
+          "detected": 133,
+          "disallowed": 45230308,
+          "expected_shares": 28017,
+          "loss_sales": 133,
+          "matched_shares": 28017,
+          "sales": 294
+        },
+        "late": {
+          "detected": 195,
+          "disallowed": 72541458,
+          "expected_shares": 42738,
+          "loss_sales": 195,
+          "matched_shares": 42738,
+          "sales": 378
+        },
+        "partial": {
+          "detected": 286,
+          "disallowed": 53457020,
+          "expected_shares": 31850,
+          "loss_sales": 286,
+          "matched_shares": 31850,
+          "sales": 549
+        },
+        "prior": {
+          "detected": 204,
+          "disallowed": 36790589,
+          "expected_shares": 20772,
+          "loss_sales": 204,
+          "matched_shares": 20772,
+          "sales": 403
+        },
+        "same_day": {
+          "detected": 389,
+          "disallowed": 137540617,
+          "expected_shares": 78948,
+          "loss_sales": 389,
+          "matched_shares": 78948,
+          "sales": 737
+        },
+        "wait": {
+          "detected": 0,
+          "disallowed": 0,
+          "expected_shares": 0,
+          "loss_sales": 692,
+          "matched_shares": 0,
+          "sales": 1345
+        }
+      },
+      "detected_sales": 1335,
+      "disallowed": 347121266,
+      "disallowed_shares": 203176,
+      "dropped": 301890958,
+      "extra_tax_cents": 59336590,
+      "gains": 962160037,
+      "label": "Disallows the loss, drops the basis step up",
+      "label_sales": 1335,
+      "label_share_diff": 0,
+      "labeled_exact": 3932,
+      "long_term": 94155958,
+      "loss_sales": 2027,
+      "losses_allowed": 394025561,
+      "missed_disallowed_cents": 90340202,
+      "missed_sales": 198,
+      "net_taxable": 568134476,
+      "open_bump": 0,
+      "permanent": 45230308,
+      "policy": "no_basis_add",
+      "realized_economic": 221013210,
+      "recovered": 0,
+      "sales": 3932,
+      "shares_sold": 827497,
+      "short_term": 473978518,
+      "tack_flips": 0,
+      "tax_cents": 231798866
+    },
+    {
+      "basis_added": 376857547,
+      "classes": {
+        "drip": {
+          "detected": 144,
+          "disallowed": 2179630,
+          "expected_shares": 956,
+          "loss_sales": 144,
+          "matched_shares": 956,
+          "sales": 226
+        },
+        "ira": {
+          "detected": 154,
+          "disallowed": 60603921,
+          "expected_shares": 31190,
+          "loss_sales": 154,
+          "matched_shares": 31190,
+          "sales": 294
+        },
+        "late": {
+          "detected": 233,
+          "disallowed": 93184770,
+          "expected_shares": 47492,
+          "loss_sales": 233,
+          "matched_shares": 47492,
+          "sales": 378
+        },
+        "partial": {
+          "detected": 323,
+          "disallowed": 66663700,
+          "expected_shares": 35008,
+          "loss_sales": 323,
+          "matched_shares": 35008,
+          "sales": 549
+        },
+        "prior": {
+          "detected": 238,
+          "disallowed": 46805310,
+          "expected_shares": 23668,
+          "loss_sales": 238,
+          "matched_shares": 23668,
+          "sales": 403
+        },
+        "same_day": {
+          "detected": 441,
+          "disallowed": 168024137,
+          "expected_shares": 86522,
+          "loss_sales": 441,
+          "matched_shares": 86522,
+          "sales": 737
+        },
+        "wait": {
+          "detected": 0,
+          "disallowed": 0,
+          "expected_shares": 0,
+          "loss_sales": 795,
+          "matched_shares": 0,
+          "sales": 1345
+        }
+      },
+      "detected_sales": 1533,
+      "disallowed": 437461468,
+      "disallowed_shares": 224836,
+      "dropped": 0,
+      "extra_tax_cents": 0,
+      "gains": 915732260,
+      "label": "Adds basis, does not tack the holding period",
+      "label_sales": 1533,
+      "label_share_diff": 0,
+      "labeled_exact": 3932,
+      "long_term": 94155958,
+      "loss_sales": 2328,
+      "losses_allowed": 493030603,
+      "missed_disallowed_cents": 0,
+      "missed_sales": 0,
+      "net_taxable": 422701657,
+      "open_bump": 141084526,
+      "permanent": 60603921,
+      "policy": "no_tack",
+      "realized_economic": 221013210,
+      "recovered": 235773021,
+      "sales": 3932,
+      "shares_sold": 827497,
+      "short_term": 328545699,
+      "tack_flips": 0,
+      "tax_cents": 172462276
+    },
+    {
+      "basis_added": 437461468,
+      "classes": {
+        "drip": {
+          "detected": 144,
+          "disallowed": 2179630,
+          "expected_shares": 956,
+          "loss_sales": 144,
+          "matched_shares": 956,
+          "sales": 226
+        },
+        "ira": {
+          "detected": 154,
+          "disallowed": 60603921,
+          "expected_shares": 31190,
+          "loss_sales": 154,
+          "matched_shares": 31190,
+          "sales": 294
+        },
+        "late": {
+          "detected": 233,
+          "disallowed": 93184770,
+          "expected_shares": 47492,
+          "loss_sales": 233,
+          "matched_shares": 47492,
+          "sales": 378
+        },
+        "partial": {
+          "detected": 323,
+          "disallowed": 66663700,
+          "expected_shares": 35008,
+          "loss_sales": 323,
+          "matched_shares": 35008,
+          "sales": 549
+        },
+        "prior": {
+          "detected": 238,
+          "disallowed": 46805310,
+          "expected_shares": 23668,
+          "loss_sales": 238,
+          "matched_shares": 23668,
+          "sales": 403
+        },
+        "same_day": {
+          "detected": 441,
+          "disallowed": 168024137,
+          "expected_shares": 86522,
+          "loss_sales": 441,
+          "matched_shares": 86522,
+          "sales": 737
+        },
+        "wait": {
+          "detected": 0,
+          "disallowed": 0,
+          "expected_shares": 0,
+          "loss_sales": 795,
+          "matched_shares": 0,
+          "sales": 1345
+        }
+      },
+      "detected_sales": 1533,
+      "disallowed": 437461468,
+      "disallowed_shares": 224836,
+      "dropped": 0,
+      "extra_tax_cents": 0,
+      "gains": 915732260,
+      "label": "IRA replacement treated as deferred basis",
+      "label_sales": 1533,
+      "label_share_diff": 0,
+      "labeled_exact": 3932,
+      "long_term": -10433178,
+      "loss_sales": 2328,
+      "losses_allowed": 493030603,
+      "missed_disallowed_cents": 0,
+      "missed_sales": 0,
+      "net_taxable": 422701657,
+      "open_bump": 201688447,
+      "permanent": 0,
+      "policy": "ira_as_deferred",
+      "realized_economic": 221013210,
+      "recovered": 235773021,
+      "sales": 3932,
+      "shares_sold": 827497,
+      "short_term": 433134835,
+      "tack_flips": 639,
+      "tax_cents": 172462276
+    },
+    {
+      "basis_added": 376857547,
+      "classes": {
+        "drip": {
+          "detected": 144,
+          "disallowed": 2179630,
+          "expected_shares": 956,
+          "loss_sales": 144,
+          "matched_shares": 956,
+          "sales": 226
+        },
+        "ira": {
+          "detected": 154,
+          "disallowed": 60603921,
+          "expected_shares": 31190,
+          "loss_sales": 154,
+          "matched_shares": 31190,
+          "sales": 294
+        },
+        "late": {
+          "detected": 233,
+          "disallowed": 93184770,
+          "expected_shares": 47492,
+          "loss_sales": 233,
+          "matched_shares": 47492,
+          "sales": 378
+        },
+        "partial": {
+          "detected": 323,
+          "disallowed": 66663700,
+          "expected_shares": 35008,
+          "loss_sales": 323,
+          "matched_shares": 35008,
+          "sales": 549
+        },
+        "prior": {
+          "detected": 238,
+          "disallowed": 46805310,
+          "expected_shares": 23668,
+          "loss_sales": 238,
+          "matched_shares": 23668,
+          "sales": 403
+        },
+        "same_day": {
+          "detected": 441,
+          "disallowed": 168024137,
+          "expected_shares": 86522,
+          "loss_sales": 441,
+          "matched_shares": 86522,
+          "sales": 737
+        },
+        "wait": {
+          "detected": 0,
+          "disallowed": 0,
+          "expected_shares": 0,
+          "loss_sales": 795,
+          "matched_shares": 0,
+          "sales": 1345
+        }
+      },
+      "detected_sales": 1533,
+      "disallowed": 437461468,
+      "disallowed_shares": 224836,
+      "dropped": 0,
+      "extra_tax_cents": 0,
+      "gains": 915732260,
+      "label": "Statutory: 61 day window, partial matching, basis step up, holding tack, IRA permanent",
+      "label_sales": 1533,
+      "label_share_diff": 0,
+      "labeled_exact": 3932,
+      "long_term": -10433178,
+      "loss_sales": 2328,
+      "losses_allowed": 493030603,
+      "missed_disallowed_cents": 0,
+      "missed_sales": 0,
+      "net_taxable": 422701657,
+      "open_bump": 141084526,
+      "permanent": 60603921,
+      "policy": "statutory",
+      "realized_economic": 221013210,
+      "recovered": 235773021,
+      "sales": 3932,
+      "shares_sold": 827497,
+      "short_term": 433134835,
+      "tack_flips": 639,
+      "tax_cents": 172462276
+    }
+  ],
+  "rate_bp": 4080,
+  "seed": 20261230,
+  "window_days": 30
+}

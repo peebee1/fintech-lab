@@ -1028,6 +1028,22 @@
       },
       "url": "",
       "promoted": false
+    },
+    {
+      "date": "2026-12-30",
+      "id": "wash-sales",
+      "lane": "build",
+      "title": "A wash sale is a 61 day window, and the first 30 days come before the sale",
+      "thesis": "On 400 synthetic taxpayers, 3,932 sales and $92,183,565.66 sold, the statutory engine disallows $4,374,614.68 of $7,411,468.27 realized losses (59.02%) across 1,533 sales: $2,357,730.21 recovered inside the horizon, $1,410,845.26 still in open lots and $606,039.21 permanent in an IRA. A forward-only engine misses the $489,849.40 sitting in the 30 days before the sale, whole-replacement-only disallows $1.09 of the $666,637.00 partial class, a taxable-account-only engine allows all $606,039.21, dropping the basis step up loses $3,018,909.58 of basis and raises net taxable by $1,454,328.19, and the holding tack reclassifies 639 sales moving $1,045,891.36 from the short-term to the long-term column. 30 tests, gate green at 1,215 python lines, both results files re-derived by tools/repro.py.",
+      "path": "artifacts/2026-12-30-wash-sales/",
+      "theme": "tax",
+      "score": 4.6,
+      "tests": {
+        "passed": 30,
+        "failed": 0
+      },
+      "url": "https://github.com/peebee1/fintech-lab/tree/main/artifacts/2026-12-30-wash-sales",
+      "promoted": false
     }
   ],
   "parked": [],

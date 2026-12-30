@@ -10,16 +10,19 @@ I build agentic commerce and payments systems for a living. This repo is the par
 work that can be made public: the primitives, the failure modes, and the measurements.
 
 <!-- DASHBOARD:START -->
-**63 ships** | **2 day streak** (best 6, as of 2026-12-29) | 35 new artifacts | 28 fixes to existing repos
+**64 ships** | **3 day streak** (best 6, as of 2026-12-30) | 36 new artifacts | 28 fixes to existing repos
 
-Latest: **Two ledger rows can claim one artifact and both checks call it a pass** (2026-12-29)
+Latest: **A wash sale is a 61 day window, and the first 30 days come before the sale** (2026-12-30)
 
-> The state check compared ids and the gate checked each artifact path alone, so one directory counted as two ships passed both while the gate detail read 36 of 35 published counts agree.
+> On 400 synthetic taxpayers, 3,932 sales and $92,183,565.66 sold, the statutory engine disallows $4,374,614.68 of $7,411,468.27 realized losses (59.02%) across 1,533 sales: $2,357,730.21 recovered inside the horizon, $1,410,845.26 still in open lots and $606,039.21 permanent in an IRA. A forward-only engine misses the $489,849.40 sitting in the 30 days before the sale, whole-replacement-only disallows $1.09 of the $666,637.00 partial class, a taxable-account-only engine allows all $606,039.21, dropping the basis step up loses $3,018,909.58 of basis and raises net taxable by $1,454,328.19, and the holding tack reclassifies 639 sales moving $1,045,891.36 from the short-term to the long-term column. 30 tests, gate green at 1,215 python lines, both results files re-derived by tools/repro.py.
+
+[Code and results](https://github.com/peebee1/fintech-lab/tree/main/artifacts/2026-12-30-wash-sales)
 
 ## Shipped
 
 | Date | Artifact | Claim | Tests | Score |
 |---|---|---|---|---|
+| 2026-12-30 | [A wash sale is a 61 day window, and the first 30 days come before the sale](artifacts/2026-12-30-wash-sales/) | On 400 synthetic taxpayers, 3,932 sales and $92,183,565.66 sold, the statutory engine disallows $4,374,614.68 of $7,411,468.27 realized losses (59.02%) across 1,533 sales: $2,357,730.21 recovered inside the horizon, $1,410,845.26 still in open lots and $606,039.21 permanent in an IRA. A forward-only engine misses the $489,849.40 sitting in the 30 days before the sale, whole-replacement-only disallows $1.09 of the $666,637.00 partial class, a taxable-account-only engine allows all $606,039.21, dropping the basis step up loses $3,018,909.58 of basis and raises net taxable by $1,454,328.19, and the holding tack reclassifies 639 sales moving $1,045,891.36 from the short-term to the long-term column. 30 tests, gate green at 1,215 python lines, both results files re-derived by tools/repro.py. | 30 passed | 4.60 |
 | 2026-12-29 | [Two ledger rows can claim one artifact and both checks call it a pass](tools/state_check.py) | The state check compared ids and the gate checked each artifact path alone, so one directory counted as two ships passed both while the gate detail read 36 of 35 published counts agree. | 1475 passed | n/a |
 | 2026-12-28 | [The 25 percent garnishment cap is two caps, and neither is on gross](artifacts/2026-12-28-garnishment-cap/) | A payroll engine that applies one 25 percent cap to every order leaves $318,939.92 of court-ordered child support unwithheld across 88 workers, one that prices the cap on gross over-withholds $31,760.00 from 105 workers, and one that drops the 30 times minimum wage floor over-withholds $17,515.32 from 32 workers. On the 436 paychecks where a support order and a consumer debt order meet, the two caps do not share a ceiling: the statutory engine withholds a mean 65.3 percent of disposable earnings and up to 85.0 percent. 2,500 synthetic workers, 130,000 weekly paychecks. | 42 passed | 4.40 |
 | 2026-12-26 | [The repro gate never looked at what the command produced](tools/repro.py) | coverage() compared the committed tree with the manifest and the comparing loops read only declared paths, so a results file the command writes and nobody commits left the published record incomplete while G3 printed PASS. The produced tree was the third side of a check that had already been repaired twice. | 1429 passed | n/a |

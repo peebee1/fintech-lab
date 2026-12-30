@@ -778,6 +778,27 @@
       "added": "2026-12-28",
       "shipped": "2026-12-28",
       "artifact": "artifacts/2026-12-28-garnishment-cap/"
+    },
+    {
+      "id": "wash-sales",
+      "title": "Wash sale cost basis engine audited against seven wrong rules",
+      "thesis": "A wash sale is a 61 day window, not a question about the future: 30 days before the sale and 30 days after it, partial replacements count, the disallowed loss moves into the replacement basis, and an IRA replacement makes it permanent.",
+      "theme": "tax",
+      "type": "artifact",
+      "status": "shipped",
+      "scores": {
+        "s1": 5,
+        "s2": 5,
+        "s3": 4,
+        "s4": 4,
+        "s5": 5,
+        "s6": 5,
+        "s7": 4
+      },
+      "notes": "Queue was empty: every backlog item was shipped or parked and every hardening item was shipped, so this was scored against RUBRIC.md section 2 and built in the same run. Shipped 2026-12-30, scored 4.60, promotion candidate. 400 synthetic taxpayers, 24 securities, 756 business days, 9,516 trades, 3,932 sales, 827,497 shares, $92,183,565.66 sold, unadjusted realized losses $7,411,468.27 on 2,027 sales, gains $9,621,600.37. Statutory engine disallows $4,374,614.68 (59.02% of losses) on 1,533 sales and 224,836 shares: recovered $2,357,730.21 (53.90%), open $1,410,845.26 (32.25%), permanent IRA $606,039.21 (13.85%). Class split: same_day $1,680,241.37 (38.41%), late $931,847.70 (21.30%), partial $666,637.00 (15.24%), ira $606,039.21 (13.85%), prior $468,053.10 (10.70%), drip $21,796.30 (0.50%), wait $0. Forward-only misses prior $468,053.10 and drip $21,796.30, $489,849.40, 11.2% of the disallowance; whole-replacement-only disallows $1.09 of partial (1 of 323 sales); taxable-only allows the $606,039.21 IRA class and its net taxable is $247,264.00 lower in tax; no basis step up drops $3,018,909.58 of basis and raises net taxable by $1,454,328.19 ($593,365.90); no tack leaves net taxable unchanged but moves $1,045,891.36 from short-term to long-term across 639 sales; IRA as deferred reports $0 permanent and $2,016,884.47 open. Reconciled: statutory net taxable $4,227,016.57 minus no-rule $2,210,132.10 equals open plus permanent $2,016,884.47 to the cent; 3,932 of 3,932 sale labels match matched shares. 30 tests, gate green at 1,215 python lines, both results files re-derived by tools/repro.py. S3 scored 4 (tax engines exist in vendor docs; the measured comparison is new), S7 scored 4 (tax lot accounting is adjacent to the lab thesis). S2 scored 5 because the generator injects the replacement shares per sale and the engine must reproduce every label.",
+      "added": "2026-12-30",
+      "shipped": "2026-12-30",
+      "artifact": "artifacts/2026-12-30-wash-sales/"
     }
   ]
 }
