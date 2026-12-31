@@ -313,3 +313,72 @@ def test_every_committed_artifact_still_passes_g6() -> None:
         if not ok:
             failing.append(f"{art.name}: {detail}")
     assert failing == []
+
+
+def front_end_artifact(tmp_path: Path, name: str, source: str) -> Path:
+    art = tmp_path / "art"
+    (art / "tests").mkdir(parents=True, exist_ok=True)
+    (art / name).write_text(source, encoding="utf-8")
+    return art
+
+
+@pytest.mark.parametrize(
+    "call, label",
+    [
+        ("await fetch('https://api.example.com/v1/prices')", "fetch()"),
+        ("const xhr = new XMLHttpRequest()", "XMLHttpRequest"),
+        ("const ws = new WebSocket('wss://stream.example.com')", "WebSocket"),
+        ("const es = new EventSource('/events')", "EventSource"),
+        ("navigator.sendBeacon('/log', 'x')", "sendBeacon"),
+    ],
+)
+def test_g6_reads_a_network_call_in_the_shipped_javascript(tmp_path, call: str, label: str) -> None:
+    """The ES module an artifact ships is code the gate must read, not only *.py."""
+    art = front_end_artifact(tmp_path, "ui.mjs", f"export function run() {{\n  {call}\n}}\n")
+    ok, detail = gate.check_portable(art)
+    assert not ok
+    assert f"ui.mjs:{label}" in detail
+
+
+def test_g6_names_a_vendor_package_imported_by_the_javascript(tmp_path) -> None:
+    art = front_end_artifact(tmp_path, "app.js", "import OpenAI from 'openai';\n")
+    ok, detail = gate.check_portable(art)
+    assert not ok
+    assert "app.js:openai" in detail
+
+
+def test_g6_names_a_remote_module_import(tmp_path) -> None:
+    art = front_end_artifact(
+        tmp_path, "app.mjs", "import { x } from 'https://cdn.example.com/lib.mjs';\n"
+    )
+    ok, detail = gate.check_portable(art)
+    assert not ok
+    assert "https://cdn.example.com/lib.mjs" in detail
+
+
+def test_g6_names_a_remote_script_or_stylesheet_in_the_page(tmp_path) -> None:
+    page = (
+        '<script src="https://cdn.example.com/app.js"></script>\n'
+        '<link rel="stylesheet" href="https://cdn.example.com/app.css">\n'
+    )
+    ok, detail = gate.check_portable(front_end_artifact(tmp_path, "index.html", page))
+    assert not ok
+    assert "index.html:remote script" in detail
+    assert "index.html:remote stylesheet" in detail
+
+
+def test_g6_still_passes_local_and_node_imports(tmp_path) -> None:
+    """A relative import, a node builtin and a local script tag all resolve offline."""
+    art = front_end_artifact(
+        tmp_path,
+        "policy.mjs",
+        "import { evaluate } from './policy.mjs';\n"
+        "import { readFileSync } from 'node:fs';\n"
+        "export const page = '<a href=\"https://github.com/peebee1/fintech-lab\">code</a>';\n",
+    )
+    (art / "index.html").write_text(
+        '<script type="module" src="./policy.mjs"></script>\n', encoding="utf-8"
+    )
+    ok, detail = gate.check_portable(art)
+    assert ok, detail
+

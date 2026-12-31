@@ -1044,6 +1044,22 @@
       },
       "url": "https://github.com/peebee1/fintech-lab/tree/main/artifacts/2026-12-30-wash-sales",
       "promoted": false
+    },
+    {
+      "date": "2026-12-31",
+      "id": "h-gate-frontend-portability",
+      "lane": "harden",
+      "title": "The portability gate read only the Python and never the page the lab ships",
+      "thesis": "G6 walked *.py while the lab's UI artifact ships 434 lines of ES modules and HTML its own tests run through node, so a fetch() in the module that ships passed as portable.",
+      "path": "tools/gate.py",
+      "theme": "trust",
+      "score": null,
+      "tests": {
+        "passed": 1514,
+        "failed": 0
+      },
+      "url": "",
+      "promoted": false
     }
   ],
   "parked": [],

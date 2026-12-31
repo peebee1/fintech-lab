@@ -164,17 +164,70 @@ def _import_patterns(name: str) -> list[str]:
     return patterns
 
 
+JS_SUFFIXES = {".js", ".mjs"}
+MARKUP_SUFFIXES = {".html", ".htm"}
+JS_NETWORK = [
+    (r"\bfetch\s*\(", "fetch()"),
+    (r"\bXMLHttpRequest\b", "XMLHttpRequest"),
+    (r"\bnew\s+WebSocket\s*\(", "WebSocket"),
+    (r"\bnew\s+EventSource\s*\(", "EventSource"),
+    (r"\bnavigator\.sendBeacon\s*\(", "sendBeacon"),
+]
+MARKUP_REMOTE = [
+    (r"<script[^>]*\bsrc\s*=\s*['\"]https?://", "remote script"),
+    (r"<link[^>]*\bhref\s*=\s*['\"]https?://", "remote stylesheet"),
+]
+
+
+def _js_imports(text: str) -> list[str]:
+    """Bare and remote module specifiers in a JS module.
+
+    A relative path, an absolute path and a node: builtin resolve offline, the same
+    way stdlib Python does. Any other specifier names a package or a host, which is
+    the vendor dependency G6 bans.
+    """
+    out: list[str] = []
+    pattern = r"""(?:\bfrom\s*|\bimport\s*\(?\s*)['"]([^'"]+)['"]"""
+    for match in re.finditer(pattern, text):
+        spec = match.group(1)
+        if not spec.startswith((".", "/", "node:")):
+            if spec not in out:
+                out.append(spec)
+    return out
+
+
 def check_portable(base: Path) -> tuple[bool, str]:
-    """A demo that needs the network is a demo that stops working. Tests and runtime only."""
+    """A demo that needs the network is a demo that stops working. Tests and runtime only.
+
+    The walk read *.py only, so the ES modules and page an artifact ships were never
+    opened: the UI artifact's 5 front end files, the same module its pytest drives
+    through node, passed G6 with a fetch() in them. Python imports, JS network calls
+    and imports, and remote script tags are all read now.
+    """
     banned = ("requests", "httpx", "aiohttp", "urllib.request", "boto3", "openai", "anthropic")
     hits = []
-    for path in base.rglob("*.py"):
-        if any(part in SKIP_DIRS for part in path.parts):
+    for path in sorted(base.rglob("*")):
+        if not path.is_file() or any(part in SKIP_DIRS for part in path.parts):
             continue
+        suffix = path.suffix.lower()
+        if suffix != ".py" and suffix not in JS_SUFFIXES and suffix not in MARKUP_SUFFIXES:
+            continue
+        rel = path.relative_to(base).as_posix()
         text = path.read_text(encoding="utf-8", errors="ignore")
-        for name in banned:
-            if any(re.search(pattern, text, re.MULTILINE) for pattern in _import_patterns(name)):
-                hits.append(f"{path.name}:{name}")
+        if suffix == ".py":
+            for name in banned:
+                if any(re.search(pattern, text, re.MULTILINE) for pattern in _import_patterns(name)):
+                    hits.append(f"{rel}:{name}")
+        elif suffix in JS_SUFFIXES:
+            for pattern, label in JS_NETWORK:
+                if re.search(pattern, text):
+                    hits.append(f"{rel}:{label}")
+            for spec in _js_imports(text):
+                hits.append(f"{rel}:{spec}")
+        else:
+            for pattern, label in MARKUP_REMOTE:
+                if re.search(pattern, text, re.IGNORECASE):
+                    hits.append(f"{rel}:{label}")
     if hits:
         return False, "network or vendor dependency: " + ", ".join(hits[:4])
     return True, "no network or vendor dependencies in code"
