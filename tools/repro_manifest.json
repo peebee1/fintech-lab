@@ -315,5 +315,13 @@
         "byte": ["results/summary.json", "results/summary.md"]
       }
     ]
+  },
+  "artifacts/2027-01-01-dividend-due-bills/": {
+    "steps": [
+      {
+        "argv": ["python", "-m", "duebill.cli", "bench"],
+        "byte": ["results/summary.json", "results/summary.md"]
+      }
+    ]
   }
 }

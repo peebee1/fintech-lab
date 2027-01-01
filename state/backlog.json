@@ -799,6 +799,27 @@
       "added": "2026-12-30",
       "shipped": "2026-12-30",
       "artifact": "artifacts/2026-12-30-wash-sales/"
+    },
+    {
+      "id": "dividend-due-bills",
+      "title": "Dividend due bills on a T+1 register",
+      "thesis": "Under T+1 the ex-date is the record date: a failed delivery that misses the record date pays the seller and owes the buyer a due bill, and a register-only engine reports a clean payout.",
+      "theme": "corporate-actions",
+      "type": "artifact",
+      "status": "shipped",
+      "scores": {
+        "s1": 5,
+        "s2": 5,
+        "s3": 4,
+        "s4": 5,
+        "s5": 5,
+        "s6": 5,
+        "s7": 4
+      },
+      "notes": "Queue was empty: every backlog item was shipped or parked and every hardening item was shipped, so this was scored against RUBRIC.md section 2 and built in the same run. Shipped 2027-01-01, scored 4.75, promotion candidate. 400 synthetic holders, 60,000,000 shares, 780 business days (2024-01-02 to 2026-12-28), 47,997 trades, 2,473 failed deliveries (5 percent, 2 to 12 business day delay), 12 quarterly dividends worth $354,000,000.00, 19 failed deliveries still open at the horizon. FINRA Rule 11140(b)(1) as amended for T+1 (effective May 28, 2024) puts the ex-date on the record date. register_only misallocates $313,138.00 (9 bp) across 302 of 400 recipients, 540 holder-events, worst $9,500.00; night_before (settled through record day - 1) $1,193,892.00 (34 bp) across all 400 recipients, 2,018 holder-events; t2_entitlement (owned through record day - 2) $969,304.00 (27 bp) across 399 recipients; trade_date and due_bill_register $0.00, trade_date advances $323,682.00 of cash. Due bills: 291 failed cum-dividend deliveries crossing a record date, gross $323,682.00 (0.09 percent of the dividend), net after per-holder netting 269 payments and $313,138.00 moved, saving $10,544.00; net equals the register-only leak to the cent. Sweep at 0, 2, 5, 10 percent: register_only $0, $108,234.00, $313,138.00, $539,724.00; night_before $974,344.00, $1,054,346.00, $1,193,892.00, $1,397,532.00; t2_entitlement $974,344.00, $970,778.00, $969,304.00, $976,382.00; due_bill_register $0 at every rate. Zero-fail control proves the register leak is the fail class and the night-before error is a calendar bug. All 7 invariants zero over 4,800 holder-events. 32 tests, gate green at 1,104 python lines, both results files re-derived by tools/repro.py. S2 scored 5 because the fail schedule is generated and the engine reproduces the due bill set with the identity holding per holder-event to the cent. S3 scored 4 because due bills are established practice; the measured five-policy comparison is new. S7 scored 4 (market infrastructure is adjacent to the lab thesis).",
+      "added": "2027-01-01",
+      "shipped": "2027-01-01",
+      "artifact": "artifacts/2027-01-01-dividend-due-bills/"
     }
   ]
 }

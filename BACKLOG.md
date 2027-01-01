@@ -51,3 +51,4 @@ Run `python3 tools/select.py` for the selector's pick, including the anti repeti
 | shipped | Charged-off recovery priced as a sell clock | collections |
 | shipped | Wage garnishment withholding engine audited against one wrong rule at a time | payroll |
 | shipped | Wash sale cost basis engine audited against seven wrong rules | tax |
+| shipped | Dividend due bills on a T+1 register | corporate-actions |

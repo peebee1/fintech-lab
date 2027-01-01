@@ -1060,6 +1060,22 @@
       },
       "url": "",
       "promoted": false
+    },
+    {
+      "date": "2027-01-01",
+      "id": "dividend-due-bills",
+      "lane": "build",
+      "title": "Dividend entitlements on a T+1 register, audited against four wrong policies",
+      "thesis": "Under T+1 the ex-date is the record date, so a failed delivery that misses the record date pays the seller and owes the buyer a due bill. On 400 holders and $354,000,000.00 of dividends, a register-only engine misallocates $313,138.00 to 302 recipients while its own totals balance, and the two T+2 habits cost $1,193,892.00 and $969,304.00.",
+      "path": "artifacts/2027-01-01-dividend-due-bills/",
+      "theme": "corporate-actions",
+      "score": 4.75,
+      "tests": {
+        "passed": 32,
+        "failed": 0
+      },
+      "url": "https://github.com/peebee1/fintech-lab/tree/main/artifacts/2027-01-01-dividend-due-bills",
+      "promoted": false
     }
   ],
   "parked": [],

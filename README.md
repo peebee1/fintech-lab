@@ -10,16 +10,19 @@ I build agentic commerce and payments systems for a living. This repo is the par
 work that can be made public: the primitives, the failure modes, and the measurements.
 
 <!-- DASHBOARD:START -->
-**65 ships** | **4 day streak** (best 6, as of 2026-12-31) | 36 new artifacts | 29 fixes to existing repos
+**66 ships** | **5 day streak** (best 6, as of 2027-01-01) | 37 new artifacts | 29 fixes to existing repos
 
-Latest: **The portability gate read only the Python and never the page the lab ships** (2026-12-31)
+Latest: **Dividend entitlements on a T+1 register, audited against four wrong policies** (2027-01-01)
 
-> G6 walked *.py while the lab's UI artifact ships 434 lines of ES modules and HTML its own tests run through node, so a fetch() in the module that ships passed as portable.
+> Under T+1 the ex-date is the record date, so a failed delivery that misses the record date pays the seller and owes the buyer a due bill. On 400 holders and $354,000,000.00 of dividends, a register-only engine misallocates $313,138.00 to 302 recipients while its own totals balance, and the two T+2 habits cost $1,193,892.00 and $969,304.00.
+
+[Code and results](https://github.com/peebee1/fintech-lab/tree/main/artifacts/2027-01-01-dividend-due-bills)
 
 ## Shipped
 
 | Date | Artifact | Claim | Tests | Score |
 |---|---|---|---|---|
+| 2027-01-01 | [Dividend entitlements on a T+1 register, audited against four wrong policies](artifacts/2027-01-01-dividend-due-bills/) | Under T+1 the ex-date is the record date, so a failed delivery that misses the record date pays the seller and owes the buyer a due bill. On 400 holders and $354,000,000.00 of dividends, a register-only engine misallocates $313,138.00 to 302 recipients while its own totals balance, and the two T+2 habits cost $1,193,892.00 and $969,304.00. | 32 passed | 4.75 |
 | 2026-12-31 | [The portability gate read only the Python and never the page the lab ships](tools/gate.py) | G6 walked *.py while the lab's UI artifact ships 434 lines of ES modules and HTML its own tests run through node, so a fetch() in the module that ships passed as portable. | 1514 passed | n/a |
 | 2026-12-30 | [A wash sale is a 61 day window, and the first 30 days come before the sale](artifacts/2026-12-30-wash-sales/) | On 400 synthetic taxpayers, 3,932 sales and $92,183,565.66 sold, the statutory engine disallows $4,374,614.68 of $7,411,468.27 realized losses (59.02%) across 1,533 sales: $2,357,730.21 recovered inside the horizon, $1,410,845.26 still in open lots and $606,039.21 permanent in an IRA. A forward-only engine misses the $489,849.40 sitting in the 30 days before the sale, whole-replacement-only disallows $1.09 of the $666,637.00 partial class, a taxable-account-only engine allows all $606,039.21, dropping the basis step up loses $3,018,909.58 of basis and raises net taxable by $1,454,328.19, and the holding tack reclassifies 639 sales moving $1,045,891.36 from the short-term to the long-term column. 30 tests, gate green at 1,215 python lines, both results files re-derived by tools/repro.py. | 30 passed | 4.60 |
 | 2026-12-29 | [Two ledger rows can claim one artifact and both checks call it a pass](tools/state_check.py) | The state check compared ids and the gate checked each artifact path alone, so one directory counted as two ships passed both while the gate detail read 36 of 35 published counts agree. | 1475 passed | n/a |
