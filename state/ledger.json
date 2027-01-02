@@ -1076,6 +1076,22 @@
       },
       "url": "https://github.com/peebee1/fintech-lab/tree/main/artifacts/2027-01-01-dividend-due-bills",
       "promoted": false
+    },
+    {
+      "date": "2027-01-02",
+      "id": "h-gate-import-parser",
+      "lane": "harden",
+      "title": "The portability gate read imports with a line regex the same import could walk past",
+      "thesis": "G6 read Python imports one token per line, so import json, requests, import os; import requests, import http.client and import socket all printed portable, while a docstring usage line that read import requests failed the check. Python is parsed with ast now and every imported module is read.",
+      "path": "tools/gate.py",
+      "theme": "trust",
+      "score": null,
+      "tests": {
+        "passed": 1555,
+        "failed": 0
+      },
+      "url": "",
+      "promoted": false
     }
   ],
   "parked": [],

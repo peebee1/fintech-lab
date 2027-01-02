@@ -39,3 +39,4 @@ Fixes to the repos people already see. Priority is impact x confidence / effort,
 | shipped | fintech-lab | The repro gate never looked at what the command produced |
 | shipped | fintech-lab | Two ledger rows can claim one artifact and both checks call it a pass |
 | shipped | fintech-lab | The portability gate read only the Python and never the page the lab ships |
+| shipped | fintech-lab | The portability gate read imports with a line regex the same import could walk past |

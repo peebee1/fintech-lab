@@ -303,6 +303,58 @@ def test_g6_does_not_fire_on_a_comment(tmp_path) -> None:
     assert ok, detail
 
 
+def test_g6_reads_a_second_module_on_the_same_import_line(tmp_path) -> None:
+    """The line patterns read the token after `import` and stopped at the comma."""
+    ok, detail = gate.check_portable(portability_artifact(tmp_path, "import json, requests\n"))
+    assert not ok
+    assert "mod.py:requests" in detail
+
+
+def test_g6_reads_two_import_statements_on_one_line(tmp_path) -> None:
+    ok, detail = gate.check_portable(portability_artifact(tmp_path, "import os; import requests\n"))
+    assert not ok
+    assert "mod.py:requests" in detail
+
+
+@pytest.mark.parametrize(
+    "source, label",
+    [
+        ("import http.client\n", "http.client"),
+        ("from http import client\n", "http.client"),
+        ("import socket\n", "socket"),
+        ("from requests.adapters import HTTPAdapter\n", "requests"),
+    ],
+)
+def test_g6_names_the_stdlib_http_stack_and_dotted_from_imports(
+    tmp_path, source: str, label: str
+) -> None:
+    ok, detail = gate.check_portable(portability_artifact(tmp_path, source))
+    assert not ok
+    assert f"mod.py:{label}" in detail
+
+
+def test_g6_does_not_read_an_import_in_a_docstring(tmp_path) -> None:
+    """A usage example in a docstring is text, not an import."""
+    source = '"""\nUsage:\n\n    import requests\n"""\nimport json\n'
+    ok, detail = gate.check_portable(portability_artifact(tmp_path, source))
+    assert ok, detail
+
+
+def test_g6_still_passes_a_relative_import_named_like_a_banned_package(tmp_path) -> None:
+    source = "from . import requests\nfrom .requests import get\nimport json\n"
+    ok, detail = gate.check_portable(portability_artifact(tmp_path, source))
+    assert ok, detail
+
+
+def test_g6_falls_back_to_line_patterns_when_the_file_does_not_parse(tmp_path) -> None:
+    source = "import requests\nthis line is not python (\n"
+    ok, detail = gate.check_portable(portability_artifact(tmp_path, source))
+    assert not ok
+    assert "mod.py:requests" in detail
+    ok, detail = gate.check_portable(portability_artifact(tmp_path, "import json\nnot python (\n"))
+    assert ok, detail
+
+
 def test_every_committed_artifact_still_passes_g6() -> None:
     """Tightening the import patterns may not fail any ship already in the lab."""
     artifacts = sorted(p for p in (ROOT / "artifacts").iterdir() if p.is_dir())

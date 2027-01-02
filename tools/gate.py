@@ -14,6 +14,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import ast
 import json
 import re
 import subprocess
@@ -146,12 +147,15 @@ def check_reproducible(base: Path) -> tuple[bool, str]:
 
 
 def _import_patterns(name: str) -> list[str]:
-    """Every static form that names module `name` in an import.
+    """Line patterns that name module `name` in an import. Fallback for unparseable files.
 
     G6 matched only `import name` and `from name import ...`. The same module
     written `from urllib import request`, and a constant string handed to
     import_module or __import__, both passed the no-network gate, and no test
-    exercised the check at all.
+    exercised the check at all. The patterns still read only the token directly
+    after import or from, so `import json, requests` and `import os; import
+    requests` slipped past them, and a docstring line that began with `import
+    requests` was read as an import.
     """
     escaped = re.escape(name)
     patterns = [rf"^[ \t]*(?:import|from)[ \t]+{escaped}\b"]
@@ -162,6 +166,61 @@ def _import_patterns(name: str) -> list[str]:
         )
     patterns.append(rf"\b(?:import_module|__import__)[ \t]*\([ \t]*['\"]{escaped}['\"]")
     return patterns
+
+
+def _python_modules(text: str) -> set[str] | None:
+    """Every module path a Python file imports, from the parse tree.
+
+    A line regex cannot tell an import from a docstring, and it reads only the
+    first name after `import`. The tree has both: Import covers `import json,
+    requests`, ImportFrom covers `from urllib import request` and `from http
+    import client`, and a call to import_module or __import__ with a constant
+    string is read as the module it names. Returns None when the file does not
+    parse, so the caller falls back to the line patterns.
+    """
+    try:
+        tree = ast.parse(text.lstrip("\ufeff"))
+    except (SyntaxError, ValueError):
+        return None
+    found: set[str] = set()
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Import):
+            found.update(alias.name for alias in node.names)
+        elif isinstance(node, ast.ImportFrom):
+            if node.level:
+                continue  # relative import of a module inside the artifact
+            base = node.module or ""
+            if base:
+                found.add(base)
+            for alias in node.names:
+                if alias.name != "*":
+                    found.add(f"{base}.{alias.name}" if base else alias.name)
+        elif isinstance(node, ast.Call):
+            func = node.func
+            called = (
+                func.id if isinstance(func, ast.Name)
+                else func.attr if isinstance(func, ast.Attribute)
+                else ""
+            )
+            if called in {"import_module", "__import__"} and node.args:
+                first = node.args[0]
+                if isinstance(first, ast.Constant) and isinstance(first.value, str):
+                    found.add(first.value)
+    return found
+
+
+def _python_import_hits(text: str, banned: tuple[str, ...]) -> list[str]:
+    """Which banned modules a Python file imports, by tree first and patterns second."""
+    modules = _python_modules(text)
+    if modules is None:
+        return [
+            name for name in banned
+            if any(re.search(pattern, text, re.MULTILINE) for pattern in _import_patterns(name))
+        ]
+    return [
+        name for name in banned
+        if any(module == name or module.startswith(name + ".") for module in modules)
+    ]
 
 
 JS_SUFFIXES = {".js", ".mjs"}
@@ -204,7 +263,10 @@ def check_portable(base: Path) -> tuple[bool, str]:
     through node, passed G6 with a fetch() in them. Python imports, JS network calls
     and imports, and remote script tags are all read now.
     """
-    banned = ("requests", "httpx", "aiohttp", "urllib.request", "boto3", "openai", "anthropic")
+    banned = (
+        "requests", "httpx", "aiohttp", "urllib.request", "http.client", "urllib3",
+        "socket", "boto3", "openai", "anthropic",
+    )
     hits = []
     for path in sorted(base.rglob("*")):
         if not path.is_file() or any(part in SKIP_DIRS for part in path.parts):
@@ -215,9 +277,8 @@ def check_portable(base: Path) -> tuple[bool, str]:
         rel = path.relative_to(base).as_posix()
         text = path.read_text(encoding="utf-8", errors="ignore")
         if suffix == ".py":
-            for name in banned:
-                if any(re.search(pattern, text, re.MULTILINE) for pattern in _import_patterns(name)):
-                    hits.append(f"{rel}:{name}")
+            for name in _python_import_hits(text, banned):
+                hits.append(f"{rel}:{name}")
         elif suffix in JS_SUFFIXES:
             for pattern, label in JS_NETWORK:
                 if re.search(pattern, text):
